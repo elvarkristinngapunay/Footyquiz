@@ -77,7 +77,13 @@
     const alt = LOWER[en.toLowerCase()];                       // THE SAME TEXT IN CAPITALS (or any other case)
     if (alt && DATA[alt][c]) { const t = DATA[alt][c]; return en === en.toUpperCase() ? t.toUpperCase() : t; }
     for (const p of PATS) { const m = en.match(p.re); if (m && DATA[p.k][c]) return fill(DATA[p.k][c], m.slice(1)); }
-    return countryText(en);
+    const ct = countryText(en); if (ct) return ct;
+    if (en.includes(' · ')) {                                  // "Midfielder · England": each part on its own
+      const parts = en.split(' · '); let any = false;
+      const out = parts.map(x => { const r = lookup(x); if (r !== undefined) any = true; return r === undefined ? x : r; });
+      if (any) return out.join(' · ');
+    }
+    return undefined;
   }
 
   const textMem = new WeakMap(), unitMem = new WeakMap(), attrMem = new WeakMap();

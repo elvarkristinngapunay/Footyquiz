@@ -3940,6 +3940,9 @@ function clubItemsHTML(list, small){
   return list.rows.map(c => item(clubBadgeHTML(c), c.n, c.c)).join('') + (list.nat ? item(natBadgeHTML(list.nat.flag), list.nat.n, list.nat.country) : '');
 }
 
+// the player's position as a person: "Midfield" is the area of the pitch, "Midfielder" is the player (the data uses short labels)
+const POS_FULL = {'Midfield':'Midfielder','Attacking Mid':'Attacking Midfielder','Defensive Mid':'Defensive Midfielder','Left Mid':'Left Midfielder','Right Mid':'Right Midfielder','Centre Back':'Centre-Back','Right Back':'Right-Back','Left Back':'Left-Back'};
+const posName = p => POS_FULL[p] || p;
 function makeCard(p,val,isLeft){
   const textColor=p.tc||"#fff";
   let clubBreakdown='';
@@ -3957,7 +3960,7 @@ function makeCard(p,val,isLeft){
   <div class="pcard" id="${isLeft?"leftCard":"rightCard"}">
     <div class="avatar">${generateKitSVG(p.name, p.kit) || `<div style="width:76px;height:76px;border-radius:50%;background:${p.color};color:${textColor};display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.5rem;">${p.initials}</div>`}</div>
     <div class="pname">${p.name}</div>
-    <div class="ppos">${p.pos}</div>
+    <div class="ppos">${posName(p.pos)}</div>
     <div class="pnat">${p.nat}</div>
     <div class="stat-block">
       ${val!==null
@@ -6621,7 +6624,7 @@ function aucRenderHeader(){
   const p = aucCurrentPlayer;
   document.getElementById('aucPlayerAvatar').innerHTML = aucAvatarHTML(p);
   document.getElementById('aucPlayerName').textContent = p.name;
-  document.getElementById('aucPlayerMeta').textContent = p.pos + ' · ' + p.nat;
+  document.getElementById('aucPlayerMeta').textContent = posName(p.pos) + ' · ' + p.nat;
 
   aucRenderHighBid();
 }
@@ -6982,8 +6985,8 @@ document.addEventListener('load', function(e){
 <script src="data/i18n-1.js?v=2"></script>
 <script src="data/i18n-2.js?v=2"></script>
 <script src="data/i18n-3.js?v=2"></script>
-<script src="data/i18n-4.js?v=3"></script>
+<script src="data/i18n-4.js?v=4"></script>
 <script src="data/i18n-5.js?v=1"></script>
-<script src="i18n.js?v=6"></script>
+<script src="i18n.js?v=7"></script>
 </body>
 </html>
