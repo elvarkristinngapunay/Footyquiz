@@ -600,3 +600,15 @@ a.dc-btn{text-decoration:none;display:inline-block;}
 #iceGameScreen{display:none;flex-direction:column;align-items:center;padding:0 12px 24px;}
 @media(max-width:640px){html #iceGameScreen{padding-top:56px !important;}}
 html #iceGameScreen div:has(> .mb-statbox){max-width:560px;margin-left:auto;margin-right:auto;}
+
+/* ── language button (i18n.js) ── */
+#langWrap{position:relative;}
+.lang-btn .lf{margin-right:5px;}
+.lang-menu{display:none;position:absolute;right:0;top:calc(100% + 8px);z-index:1500;min-width:170px;background:var(--bl-ink);border:3px solid #fff;border-radius:14px;box-shadow:5px 5px 0 rgba(2,50,22,0.75);padding:6px;}
+.lang-menu.open{display:block;}
+.lang-menu button{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;color:#fff;font-family:'Anton',sans-serif;letter-spacing:1px;font-size:0.9rem;text-align:left;padding:7px 10px;border-radius:9px;cursor:pointer;}
+.lang-menu button:hover{background:#12301f;}
+.lang-menu button.on{background:var(--bl-a);color:var(--bl-ink);}
+.lang-menu .lf{font-size:1.15rem;line-height:1;}
+.lang-btn .lf{margin-right:4px;font-size:1.05rem;line-height:1;}
+.lang-btn .lc{font-size:0.7rem;opacity:0.8;}

@@ -1,5 +1,5 @@
-// Íslenska hornið — Higher or Lower with players from Besta deildin (the Icelandic top flight), counted from 1992 on.
-// Numbers come from KSÍ (data/iceland.js, built by tools/build-iceland.mjs). Three decks × three categories, all in Icelandic.
+// Icelandic Corner — Higher or Lower with players from Besta deildin (the Icelandic top flight), counted from 1992 on.
+// Numbers come from KSÍ (data/iceland.js, built by tools/build-iceland.mjs). Three decks × three categories. The text is English here like everywhere else; i18n.js shows it in the chosen language.
 // The game screen is the regular Higher or Lower (same markup and styles as #gameScreen), only without the kit pictures.
 (function () {
   'use strict';
@@ -11,14 +11,14 @@
   };
   const snd = n => { try { if (typeof window[n] === 'function') window[n](); } catch (e) { /* sound is optional */ } };
   const CATS = {
-    m: { name: 'Mörk', label: 'Mörk í efstu deild', icon: '⚽', min: 20 },
-    g: { name: 'Leikir', label: 'Leikir í efstu deild', icon: '👟', min: 100 },
-    c: { name: 'Spjöld', label: 'Spjöld í efstu deild', icon: '🟨', min: 15 }
+    m: { name: 'Goals', label: 'Goals in the top flight', icon: '⚽', min: 20 },
+    g: { name: 'Games', label: 'Games in the top flight', icon: '👟', min: 100 },
+    c: { name: 'Cards', label: 'Cards in the top flight', icon: '🟨', min: 15 }
   };
   const DECKS = {
-    legends: { name: 'Goðsagnir', sub: 'Þeir 30 efstu í hverjum flokki frá 1992' },
-    era: { name: '20. öldin', sub: 'Byrjuðu í efstu deild 1992–1999' },
-    modern: { name: 'Modern', sub: 'Byrjuðu í efstu deild 2000–2008' }
+    legends: { name: 'Legends', sub: 'The top 30 in each category since 1992' },
+    era: { name: '20th century', sub: 'Started in the top flight 1992–1999' },
+    modern: { name: 'Modern', sub: 'Started in the top flight 2000–2008' }
   };
   const IDX = { g: 1, m: 2, c: 3 };                                         // position of a category in a club row [name, games, goals, cards]
   const clubNames = p => (p.k || []).slice(0, 3).map(x => x[0]).join(' · ');
@@ -56,12 +56,12 @@
   function showMenu() {
     if (S) clearTimeout(S.timer); S = null;
     $('iceGameScreen').style.display = 'none'; $('iceScreen').style.display = 'flex';
-    setBackBtn('← Til baka', window.showLanding);
-    $('iceBody').innerHTML = `<div class="dc-eyebrow">BESTA DEILDIN FRÁ ${ICE_DATA.from}</div><div class="dc-title">Íslenska hornið</div>
-      <div class="dc-sub">Hærra eða lægra með íslenskum fótboltamönnum</div>
+    setBackBtn('← Back', window.showLanding);
+    $('iceBody').innerHTML = `<div class="dc-eyebrow">TOP FLIGHT SINCE ${ICE_DATA.from}</div><div class="dc-title">Icelandic Corner</div>
+      <div class="dc-sub">Higher or lower with Icelandic footballers</div>
       ${Object.entries(DECKS).map(([k, d]) => `<div class="dc-card ice-deck"><div class="dc-card-t"><b>${d.name}</b><small>${d.sub}</small></div>
         <div class="ice-cats">${Object.entries(CATS).map(([c, v]) => `<button class="dc-btn" data-d="${k}" data-c="${c}">${v.name}${best(k, c) ? ` · ${best(k, c)}` : ''}</button>`).join('')}</div></div>`).join('')}
-      <div class="dc-note">Tölurnar eru frá KSÍ: leikir, mörk og spjöld (gul og rauð saman) í efstu deild karla frá og með ${ICE_DATA.from} til ${ICE_DATA.season}. Talan á hnappnum er besta röðin þín.</div>`;
+      <div class="dc-note">The numbers are from KSÍ: games, goals and cards (yellow and red together) in the men's top flight from ${ICE_DATA.from} to ${ICE_DATA.season}. The number on a button is your best streak.</div>`;
     $('iceBody').querySelectorAll('.ice-cats .dc-btn').forEach(b => { b.onclick = () => { snd('playClick'); startGame(b.dataset.d, b.dataset.c); }; });
     window.scrollTo(0, 0);
   }
@@ -75,11 +75,11 @@
     S.right = pickNext(S.left);
     $('iceScreen').style.display = 'none';
     const g = $('iceGameScreen');
-    g.innerHTML = `<div class="mp-eyebrow" style="font-family:'Anton',sans-serif;font-size:0.75rem;color:#555;letter-spacing:4px;margin-bottom:2px;text-align:center;">ÍSLENSKA HORNIÐ</div>
-      <div class="mp-hilo" style="font-family:'Anton',sans-serif;font-size:clamp(2.4rem,10vw,4rem);letter-spacing:2px;line-height:1;text-align:center;margin-bottom:20px;"><span style="color:#4ade80;">HÆRRA</span> <span style="color:#888;font-size:0.6em;">eða</span> <span style="color:#ef4444;">LÆGRA</span></div>
+    g.innerHTML = `<div class="mp-eyebrow" style="font-family:'Anton',sans-serif;font-size:0.75rem;color:#555;letter-spacing:4px;margin-bottom:2px;text-align:center;">ICELANDIC CORNER</div>
+      <div class="mp-hilo" style="font-family:'Anton',sans-serif;font-size:clamp(2.4rem,10vw,4rem);letter-spacing:2px;line-height:1;text-align:center;margin-bottom:20px;"><span style="color:#4ade80;">HIGHER</span> <span style="color:#888;font-size:0.6em;">or</span> <span style="color:#ef4444;">LOWER</span></div>
       <div style="display:flex;gap:12px;justify-content:center;align-items:stretch;margin-bottom:24px;width:100%;">
         <div class="mb-statbox" style="background:#111;border:1px solid #222;border-radius:12px;padding:12px 28px;text-align:center;flex:2;">
-          <div style="font-size:0.6rem;color:#555;letter-spacing:2px;">RÖÐ</div>
+          <div style="font-size:0.6rem;color:#555;letter-spacing:2px;">STREAK</div>
           <div id="iceScore" style="font-family:'Anton',sans-serif;font-size:2.8rem;color:#4ade80;line-height:1;">0</div>
         </div>
         <div class="mb-statbox" style="background:#111;border:1px solid #222;border-radius:12px;padding:12px 20px;text-align:center;flex:1;">
@@ -91,7 +91,7 @@
       <div class="arena" id="iceArena"></div>
       <div id="iceResult"></div>`;
     g.style.display = 'flex';
-    setBackBtn('← Til baka', showMenu);
+    setBackBtn('← Back', showMenu);
     renderArena(); window.scrollTo(0, 0);
   }
   function card(p, val, isLeft) {
@@ -99,15 +99,15 @@
     return `<div class="pcard" id="${isLeft ? 'iceLeftCard' : 'iceRightCard'}">
       <div class="pname">${esc(p.n)}</div>
       <div class="ppos">${esc(clubs)}</div>
-      <div class="pnat">${p.b ? 'f. ' + p.b : ''}${p.l >= ICE_DATA.season ? (p.b ? ' · ' : '') + 'spilar enn' : ''}</div>
+      <div class="pnat">${p.b ? 'b. ' + p.b : ''}${p.l >= ICE_DATA.season ? (p.b ? ' · ' : '') + 'still playing' : ''}</div>
       <div class="stat-block">
         ${val !== null ? `<div class="stat-num" id="iceLeftNum">${val.toLocaleString('is-IS')}</div>` : `<div class="stat-num hidden-num" id="iceRightNum">?</div>`}
         <div class="stat-lbl">${CATS[cat].label}</div>
       </div>
       ${isLeft && (p.k || []).length > 1 ? `<div style="margin-top:10px;border-top:1px solid #222;padding-top:8px;text-align:center;">
-        <button onclick="this.style.display='none';this.nextElementSibling.style.display='flex';" style="background:none;border:1px solid #333;color:#888;font-size:0.65rem;padding:4px 12px;border-radius:20px;cursor:pointer;font-family:inherit;letter-spacing:1px;text-transform:uppercase;">Sjá meira</button>
+        <button onclick="this.style.display='none';this.nextElementSibling.style.display='flex';" style="background:none;border:1px solid #333;color:#888;font-size:0.65rem;padding:4px 12px;border-radius:20px;cursor:pointer;font-family:inherit;letter-spacing:1px;text-transform:uppercase;">See more</button>
         <div style="display:none;flex-wrap:wrap;gap:8px;justify-content:center;">${clubItems(p, cat)}</div></div>` : ''}
-      ${!isLeft ? `<div class="btns"><button class="btn btn-higher" id="iceHigher">▲ Hærra</button><button class="btn btn-lower" id="iceLower">▼ Lægra</button></div>` : ''}
+      ${!isLeft ? `<div class="btns"><button class="btn btn-higher" id="iceHigher">▲ Higher</button><button class="btn btn-lower" id="iceLower">▼ Lower</button></div>` : ''}
     </div>`;
   }
   function renderArena() {
@@ -137,20 +137,20 @@
   function showResult(correct, lv, rv) {
     const { cat, left, right, over } = S, b = best(S.deck, cat);
     const cls = over ? 'gameover' : 'correct', icon = over ? '💀' : '✅';
-    const head = over ? 'LEIK LOKIÐ' : 'RÉTT!';
+    const head = over ? 'GAME OVER' : 'CORRECT!';
     const years = p => (p.f === p.l ? p.f : p.f + '–' + p.l);
     $('iceResult').innerHTML = `<div class="result-panel ${cls}">
       <span class="result-icon">${icon}</span>
       <div class="result-head">${head}</div>
       <div class="result-score">${S.score}</div>
-      <div class="result-score-lbl">${over ? 'Lokaröð' : 'Núverandi röð'}</div>
+      <div class="result-score-lbl">${over ? 'Final Streak' : 'Current Streak'}</div>
       ${over ? `<div class="result-score-lbl" style="color:var(--gold);">Best: ${b}</div>` : ''}
       <div class="breakdown">
-        <div class="breakdown-title">${CATS[cat].icon} ${CATS[cat].label} eftir félögum — ${esc(right.n)}</div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px;">${clubItems(right, cat) || '<div class="stat-lbl">engar tölur</div>'}</div>
+        <div class="breakdown-title">${CATS[cat].icon} ${CATS[cat].label} by club — ${esc(right.n)}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px;">${clubItems(right, cat) || '<div class="stat-lbl">no numbers</div>'}</div>
         <div class="stat-lbl" style="text-align:center;margin-top:8px;">${years(right)} · ${esc(left.n)}: ${left[cat]}</div>
       </div>
-      <div class="result-btns">${over ? `<button class="rbtn rbtn-restart" id="iceAgain">Spila aftur</button><button class="rbtn rbtn-back" id="iceToMenu">← Valmynd</button>` : `<button class="rbtn rbtn-next" id="iceNext">Næsta →</button>`}</div>
+      <div class="result-btns">${over ? `<button class="rbtn rbtn-restart" id="iceAgain">Play Again</button><button class="rbtn rbtn-back" id="iceToMenu">← Menu</button>` : `<button class="rbtn rbtn-next" id="iceNext">Next →</button>`}</div>
     </div>`;
     if (over) { $('iceAgain').onclick = () => startGame(S.deck, S.cat); $('iceToMenu').onclick = showMenu; }
     else $('iceNext').onclick = nextRound;
@@ -162,7 +162,7 @@
   }
 
   window.showIceland = function () {
-    if (typeof ICE_DATA === 'undefined') { alert('Gögnin hlóðust ekki.'); return; }
+    if (typeof ICE_DATA === 'undefined') { alert('The data did not load.'); return; }
     setBg(false); if (typeof closeAllOverlays === 'function') closeAllOverlays();
     ['landingScreen', 'higherOrLowerSection', 'elGrandeMenu', 'elGrandeGame', 'gameScreen', 'sxiScreen', 'mbScreen', 'top10Screen', 'careerScreen', 'closestWinsScreen', 'auctionScreen', 'dailyScreen', 'catScreen']
       .forEach(id => { const e = $(id); if (e) e.style.display = 'none'; });
