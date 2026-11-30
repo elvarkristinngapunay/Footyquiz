@@ -595,3 +595,8 @@ a.dc-btn{text-decoration:none;display:inline-block;}
 .ice-deck .dc-card-t{width:100%;}
 .ice-cats{display:flex;gap:8px;flex-wrap:wrap;}
 .ice-cats .dc-btn{padding:8px 16px;}
+
+/* the Icelandic Higher or Lower uses the regular game's markup, so it gets the regular game screen's container rules */
+#iceGameScreen{display:none;flex-direction:column;align-items:center;padding:0 12px 24px;}
+@media(max-width:640px){html #iceGameScreen{padding-top:56px !important;}}
+html #iceGameScreen div:has(> .mb-statbox){max-width:560px;margin-left:auto;margin-right:auto;}

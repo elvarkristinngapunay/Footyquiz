@@ -23,21 +23,21 @@ for (const r of [...B.rows, ...A.rows]) {
   const [season, , , team, id, name, birth, games, goals, yellow, red] = r;
   if (season < FROM) continue;
   let p = P.get(id);
-  if (!p) { p = { id, n: name, b: birth || null, f: 9999, l: 0, g: 0, m: 0, c: 0, clubGames: new Map() }; P.set(id, p); }
+  if (!p) { p = { id, n: name, b: birth || null, f: 9999, l: 0, g: 0, m: 0, c: 0, clubs: new Map() }; P.set(id, p); }
   p.g += games; p.m += goals; p.c += yellow + red;
   p.f = Math.min(p.f, season); p.l = Math.max(p.l, season);
   if (birth && !p.b) p.b = birth;
   const club = (teamName[team] || String(team)).replace(/\s+Fullorðnir Karlar$/, '');   // KSÍ labels some adult teams like this
-  p.clubGames.set(club, (p.clubGames.get(club) || 0) + games);
+  const cs = p.clubs.get(club) || [0, 0, 0]; cs[0] += games; cs[1] += goals; cs[2] += yellow + red; p.clubs.set(club, cs);
 }
 const players = [...P.values()]
   .filter(p => p.m >= MIN.goals || p.g >= MIN.games || p.c >= MIN.cards)
-  .map(p => ({ n: p.n, b: p.b, f: p.f, l: p.l, g: p.g, m: p.m, c: p.c, k: [...p.clubGames].sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]) }))
+  .map(p => ({ n: p.n, b: p.b, f: p.f, l: p.l, g: p.g, m: p.m, c: p.c, k: [...p.clubs].sort((a, b) => b[1][0] - a[1][0]).map(([club, v]) => [club, ...v]) }))
   .sort((a, b) => b.m - a.m || b.g - a.g);
 
 const lastSeason = Math.max(...A.rows.map(r => r[0]));
 const out = `// Games, goals and cards in the Icelandic top flight from ${FROM} to ${lastSeason} — built by tools/build-iceland.mjs from KSÍ's team pages. Do not edit by hand.\n`
-  + `// n name · b born · f first season (from ${FROM}) · l last season · g games · m goals · c cards (yellow + red) · k clubs with the most games\n`
+  + `// n name · b born · f first season (from ${FROM}) · l last season · g games · m goals · c cards (yellow + red) · k per club [name, games, goals, cards], most games first\n`
   + `const ICE_DATA = { from: ${FROM}, season: ${lastSeason}, updated: '${new Date().toISOString().slice(0, 10)}', players: [\n`
   + players.map(p => JSON.stringify(p)).join(',\n') + '\n] };\n';
 fs.writeFileSync(path.join(ROOT, 'data/iceland.js'), out);
