@@ -612,3 +612,4 @@ html #iceGameScreen div:has(> .mb-statbox){max-width:560px;margin-left:auto;marg
 .lang-menu .lf{font-size:1.15rem;line-height:1;}
 .lang-btn .lf{margin-right:4px;font-size:1.05rem;line-height:1;}
 .lang-btn .lc{font-size:0.7rem;opacity:0.8;}
+.lang-btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:2px;}
