@@ -171,13 +171,28 @@
     window.dispatchEvent(new CustomEvent('langchange', { detail: code }));
   }
 
+  // ── flags: small drawn pictures, cropped to a ball ──
+  const SVG = (vb, body) => `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${body}</svg>`;
+  const FLAGS = {
+    en: SVG('0 0 60 30', '<rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2.4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>'),
+    is: SVG('0 0 25 18', '<rect width="25" height="18" fill="#02529C"/><path d="M0,9 h25 M9,0 v18" stroke="#fff" stroke-width="4"/><path d="M0,9 h25 M9,0 v18" stroke="#DC1E35" stroke-width="2"/>'),
+    da: SVG('0 0 37 28', '<rect width="37" height="28" fill="#C8102E"/><path d="M0,14 h37 M13,0 v28" stroke="#fff" stroke-width="4"/>'),
+    sv: SVG('0 0 16 10', '<rect width="16" height="10" fill="#006AA7"/><path d="M0,5 h16 M5.5,0 v10" stroke="#FECC00" stroke-width="2"/>'),
+    no: SVG('0 0 22 16', '<rect width="22" height="16" fill="#BA0C2F"/><path d="M0,8 h22 M8,0 v16" stroke="#fff" stroke-width="4"/><path d="M0,8 h22 M8,0 v16" stroke="#00205B" stroke-width="2"/>'),
+    de: SVG('0 0 5 3', '<rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#D00"/><rect y="2" width="5" height="1" fill="#FFCE00"/>'),
+    fr: SVG('0 0 3 2', '<rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/>'),
+    es: SVG('0 0 3 2', '<rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/>'),
+    pt: SVG('0 0 5 3', '<rect width="5" height="3" fill="#F00"/><rect width="2" height="3" fill="#060"/><circle cx="2" cy="1.5" r="0.55" fill="#FFE000"/>')
+  };
+  const ball = code => `<span class="fball">${FLAGS[code] || ''}</span>`;
+
   // ── the language button in the top right corner ───────────────────────────────────────────────────────────────
   function build() {
     const navs = document.querySelectorAll('.header nav'); const host = navs[navs.length - 1];
     if (!host || document.getElementById('langWrap')) return;
     const w = document.createElement('div'); w.id = 'langWrap'; w.className = 'notranslate'; w.setAttribute('translate', 'no');
-    w.innerHTML = '<button class="auth-btn lang-btn" id="langBtn" type="button" aria-haspopup="listbox" aria-label="Language"></button><div class="lang-menu" id="langMenu" role="listbox">'
-      + LANGS.map(l => `<button type="button" role="option" data-l="${l[0]}"><span class="lf">${l[2]}</span>${l[1]}</button>`).join('') + '</div>';
+    w.innerHTML = '<button class="lang-ball" id="langBtn" type="button" aria-haspopup="listbox" aria-label="Language"></button><div class="lang-menu" id="langMenu" role="listbox">'
+      + LANGS.map(l => `<button type="button" role="option" data-l="${l[0]}"><span class="fb">${ball(l[0])}</span>${l[1]}</button>`).join('') + '</div>';
     host.appendChild(w);
     const btn = w.querySelector('#langBtn'), menu = w.querySelector('#langMenu');
     btn.onclick = e => { e.stopPropagation(); menu.classList.toggle('open'); };
@@ -187,7 +202,7 @@
   }
   function paint() {
     const l = LANGS.find(x => x[0] === lang) || LANGS[1], b = document.getElementById('langBtn');
-    if (b) { b.innerHTML = `<span class="lf">${l[2]}</span><span class="lc">▾</span>`; b.title = l[1]; }
+    if (b) { b.innerHTML = ball(l[0]); b.title = l[1]; }
     document.querySelectorAll('#langMenu button').forEach(x => x.classList.toggle('on', x.dataset.l === lang));
   }
 
