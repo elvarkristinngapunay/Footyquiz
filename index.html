@@ -869,9 +869,9 @@ body::before{display:none;}
 @keyframes aucFadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
 @keyframes aucRevealPop{0%{opacity:0;transform:scale(0.6);}60%{opacity:1;transform:scale(1.08);}100%{opacity:1;transform:scale(1);}}
 
-.eg-giveup-btn{display:none;margin:18px auto 0;background:none;border:1px solid #3a3a3a;color:#888;padding:11px 26px;border-radius:12px;cursor:pointer;font-family:'Anton',sans-serif;font-size:0.9rem;letter-spacing:1px;transition:all 0.2s;}
-.eg-giveup-btn:hover{border-color:#f87171;color:#f87171;}
-.eg-giveup-btn.armed{background:rgba(248,113,113,0.12);border-color:#f87171;color:#f87171;}
+.eg-giveup-btn{display:none;margin:18px auto 0;background:#e04848;border:2px solid #f87171;color:#fff;padding:12px 30px;border-radius:14px;cursor:pointer;font-family:'Anton',sans-serif;font-size:0.95rem;letter-spacing:2px;transition:all 0.2s;box-shadow:0 3px 10px rgba(220,60,60,0.35);}
+.eg-giveup-btn:hover{background:#ef5555;border-color:#ff9090;color:#fff;transform:scale(1.03);}
+.eg-giveup-btn.armed{background:#c03030;border-color:#ff6b6b;color:#fff;transform:scale(1.03);}
 
 /* ── COUNTDOWN OVERLAY ── */
 #egCountdownOverlay{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,0.98);display:none;align-items:center;justify-content:center;flex-direction:column;}
@@ -1535,7 +1535,7 @@ body::before{display:none;}
       <div class="game-pick-content">
         <div class="game-pick-badge" style="background:rgba(232,185,35,0.12);border:1px solid #7a5f00;color:#e8b923;">Football Under Pressure</div>
         <div>
-          <div class="game-pick-stat"><b>39</b>categories · 60-second sprint</div>
+          <div class="game-pick-stat"><b>39</b>categories · Timed sprint</div>
           <button class="game-pick-btn" style="background:#e8b923;color:#000;">Play Now ›</button>
         </div>
       </div>
@@ -1944,10 +1944,12 @@ body::before{display:none;}
     <div id="t10PickerTitle" class="mp-title" style="font-family:'Anton',sans-serif;font-size:clamp(1.8rem,8vw,2.8rem);color:#fff;letter-spacing:1px;text-align:center;margin-bottom:28px;"></div>
     <div class="mp-label" style="color:#555;font-size:0.7rem;letter-spacing:3px;margin-bottom:12px;">WHAT STAT?</div>
     <div id="t10StatRow" style="display:flex;gap:12px;margin-bottom:28px;flex-wrap:wrap;"></div>
-    <div class="mp-label" style="color:#555;font-size:0.7rem;letter-spacing:3px;margin-bottom:10px;">GAME MODE</div>
-    <div style="display:flex;gap:12px;">
-      <button class="t10-mode-btn" id="t10Mode1p" onclick="t10SetMode('1p')" style="background:#e8b923;color:#000;">1 PLAYER</button>
-      <button class="t10-mode-btn" id="t10Mode2p" onclick="t10SetMode('2p')" style="background:#111;color:#555;">2 PLAYERS</button>
+    <div id="t10ModeRow">
+      <div class="mp-label" style="color:#555;font-size:0.7rem;letter-spacing:3px;margin-bottom:10px;">GAME MODE</div>
+      <div style="display:flex;gap:12px;">
+        <button class="t10-mode-btn" id="t10Mode1p" onclick="t10SetMode('1p')" style="background:#e8b923;color:#000;">1 PLAYER</button>
+        <button class="t10-mode-btn" id="t10Mode2p" onclick="t10SetMode('2p')" style="background:#111;color:#555;">2 PLAYERS</button>
+      </div>
     </div>
   </div>
 
@@ -2253,8 +2255,8 @@ body::before{display:none;}
   <div id="egGameover" class="eg-gameover" style="display:none;"></div>
   <div id="egYearToast"></div>
   <div id="egNoteToast"></div>
-  <button id="egGiveUpBtn" class="eg-giveup-btn" onclick="egGiveUp()">🏳️ Give up</button>
-  <button onclick="showElGrandeMenu()" style="margin-top:16px;background:none;border:1px solid #333;color:#666;padding:10px 24px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:0.8rem;">← Categories</button>
+  <button id="egGiveUpBtn" class="eg-giveup-btn" onclick="egGiveUp()">GIVE UP</button>
+  <button onclick="showElGrandeMenu()" style="margin-top:12px;background:#2d9d5a;border:2px solid #4ade80;color:#fff;padding:12px 30px;border-radius:14px;cursor:pointer;font-family:'Anton',sans-serif;font-size:0.85rem;letter-spacing:2px;transition:all 0.2s;box-shadow:0 3px 10px rgba(45,157,90,0.35);" onmouseover="this.style.background='#38b868';this.style.transform='scale(1.03)'" onmouseout="this.style.background='#2d9d5a';this.style.transform='scale(1)'">CATEGORIES</button>
 </div>
 
 <!-- STARTING XI SCREEN -->
@@ -2552,17 +2554,18 @@ body::before{display:none;}
 
 <!-- SXI GAME TYPE CHOICE (2-player only) -->
 <div id="sxiTypeChoice">
-  <div style="font-family:'Anton',sans-serif;font-size:0.7rem;color:#555;letter-spacing:3px;text-align:center;margin-bottom:10px;">DO YOU WANT TO CHANGE YOUR GAMEMODE TO</div>
-  <img src="Football under pressure font.png" alt="Football Under Pressure" style="max-width:min(320px,80vw);height:auto;display:block;margin:0 auto 16px;filter:drop-shadow(0 0 6px rgba(255,255,255,0.55)) drop-shadow(0 0 2px rgba(255,255,255,0.8));">
+  <div style="font-family:'Anton',sans-serif;font-size:0.7rem;color:#555;letter-spacing:3px;text-align:center;margin-bottom:10px;">CHOOSE YOUR GAMEMODE</div>
   <div style="font-family:'Anton',sans-serif;font-size:1rem;color:#aaa;letter-spacing:2px;text-align:center;margin-bottom:20px;" id="sxiTypeTitle"></div>
   <div class="eg-mc-btns" style="flex-direction:row;gap:16px;max-width:320px;">
     <button class="eg-mc-btn" onclick="sxiChooseType('pressure')" style="flex:1;flex-direction:column;align-items:center;justify-content:center;padding:22px 16px;border-color:#e8b923;">
-      <div class="eg-mc-bl" style="color:#e8b923;font-size:1.5rem;">YES</div>
-      <div class="eg-mc-bs" style="text-align:center;">30 sec per turn</div>
+      <div class="eg-mc-bi">⏱️</div>
+      <div class="eg-mc-bl" style="color:#e8b923;font-size:1.2rem;">30 seconds per turn</div>
+      <div class="eg-mc-bs" style="text-align:center;">Race the clock</div>
     </button>
     <button class="eg-mc-btn" onclick="sxiChooseType('lives')" style="flex:1;flex-direction:column;align-items:center;justify-content:center;padding:22px 16px;">
-      <div class="eg-mc-bl" style="font-size:1.5rem;">NO</div>
-      <div class="eg-mc-bs" style="text-align:center;">3 Lives mode</div>
+      <div class="eg-mc-bi">❤️</div>
+      <div class="eg-mc-bl" style="font-size:1.2rem;">3 lives per player</div>
+      <div class="eg-mc-bs" style="text-align:center;">No time limit</div>
     </button>
   </div>
 </div>
@@ -3284,6 +3287,8 @@ function egBegin(){
   document.getElementById('egGameover').style.display='none';
   document.getElementById('egInputWrap').style.display='flex';
   document.getElementById('egInput').value='';
+  const ml = (egDataset.missingLabel||'').toLowerCase();
+  document.getElementById('egInput').placeholder = (ml==='clubs'||ml==='club') ? 'Type a club name…' : (ml==='countries'||ml==='nations') ? 'Type a country…' : 'Type a player name…';
   egResetGiveUp();
   document.getElementById('egGiveUpBtn').style.display='block';
   document.getElementById('egPlayerLabel1').textContent=egPlayerNames[0];
@@ -3436,7 +3441,7 @@ function egSubmit(){
       <div style="color:#fff;font-size:0.95rem;margin-bottom:6px;">You named all ${egDataset.players.length} answers!</div>
       <div style="color:#aaa;font-size:0.8rem;margin-bottom:20px;">${egPlayerNames[0]}: ${egScores[0]} · ${egPlayerNames[1]}: ${egScores[1]}</div>
       <button onclick="startElGrande(egDataset._key)" style="background:#FFD700;color:#000;border:none;padding:12px 28px;border-radius:10px;font-weight:800;font-size:0.9rem;cursor:pointer;margin-right:10px;">Play Again</button>
-      <button onclick="showElGrandeMenu()" style="background:none;border:1px solid #333;color:#aaa;padding:12px 28px;border-radius:10px;font-size:0.9rem;cursor:pointer;">Categories</button>
+      <button onclick="showElGrandeMenu()" style="background:#2d9d5a;border:2px solid #4ade80;color:#fff;padding:12px 28px;border-radius:14px;font-family:'Anton',sans-serif;font-size:0.85rem;letter-spacing:2px;cursor:pointer;box-shadow:0 3px 10px rgba(45,157,90,0.35);">CATEGORIES</button>
     `;
     return;
   }
@@ -3511,7 +3516,7 @@ let egGiveUpTimer = null;
 function egResetGiveUp(){
   clearTimeout(egGiveUpTimer);
   const b = document.getElementById('egGiveUpBtn');
-  if(b){ b.classList.remove('armed'); b.textContent = '🏳️ Give up'; }
+  if(b){ b.classList.remove('armed'); b.textContent = 'GIVE UP'; }
 }
 
 // First tap arms the button (so a stray tap can't end the game), second tap within 3s gives up
@@ -3520,7 +3525,7 @@ function egGiveUp(){
   const b = document.getElementById('egGiveUpBtn');
   if(!b.classList.contains('armed')){
     b.classList.add('armed');
-    b.textContent = 'Tap again to give up';
+    b.textContent = 'TAP AGAIN TO GIVE UP';
     clearTimeout(egGiveUpTimer);
     egGiveUpTimer = setTimeout(egResetGiveUp, 3000);
     return;
@@ -3545,7 +3550,7 @@ function egShowResult(type, winner, gaveUp){
   const namedSet = new Set(egNamed.map(n=>n.canonical));
   const missingCount = egDataset.players.filter(p=>!namedSet.has(p.name)).length;
   const p1col='#FFD700', p2col='#60a5fa';
-  const btns=`<button onclick="startElGrande(egDataset._key)" style="background:#4ade80;color:#000;border:none;padding:12px 28px;border-radius:10px;font-weight:800;font-size:0.9rem;cursor:pointer;margin-right:10px;">Play Again</button><button onclick="showElGrandeMenu()" style="background:none;border:1px solid #333;color:#aaa;padding:12px 28px;border-radius:10px;font-size:0.9rem;cursor:pointer;">Categories</button>`;
+  const btns=`<button onclick="startElGrande(egDataset._key)" style="background:#4ade80;color:#000;border:none;padding:12px 28px;border-radius:14px;font-family:'Anton',sans-serif;font-size:0.9rem;letter-spacing:2px;cursor:pointer;margin-right:10px;box-shadow:0 3px 10px rgba(74,222,128,0.4);">PLAY AGAIN</button><button onclick="showElGrandeMenu()" style="background:#2d9d5a;border:2px solid #4ade80;color:#fff;padding:12px 28px;border-radius:14px;font-family:'Anton',sans-serif;font-size:0.85rem;letter-spacing:2px;cursor:pointer;box-shadow:0 3px 10px rgba(45,157,90,0.35);">CATEGORIES</button>`;
   const seeMissingBtn=missingCount>0?`<div><button class="eg-see-missing-btn" id="egSeeMissingBtn" onclick="egShowMissing()">👁 See missing ${label} (${missingCount})</button></div>`:'';
   if(type==='solo'){
     // 1-player end screen
@@ -4308,8 +4313,8 @@ function sxiRenderTeamGrid(){
     }
     const isPLW=t.tournament==='Premier League Winners';
     const label=isTOTT?`TOTT ${t.year}`:(isPLW?t.name:t.name+' '+t.year);
-    const sub=isTOTT?t.formation:(isPLW?t.season:`${t.formation} · vs ${t.opponent}`);
-    const third=isTOTT?'':(isPLW?t.formation:t.score);
+    const sub=isTOTT?t.formation:(isPLW?t.season:`vs ${t.opponent}`);
+    const third=isTOTT?'':(isPLW?'':t.score);
     return `<div class="sxi-team-card" onclick="sxiPickTeam('${t.id}')">
       ${icon}
       <div class="sxi-team-name">${label}</div>
@@ -5628,6 +5633,7 @@ function updateFriendsNav(){
 let mbStreak = 0;
 let mbBest = parseInt(localStorage.getItem('mbBest') || '0');
 let mbGuesses = 0;
+let mbPrevGuessValues = new Set();
 let mbCurrentTransfer = null;
 let mbAllTransfers = [];
 // Landing card shows the real number of deals so it can never drift from the data
@@ -5713,6 +5719,7 @@ function mbGetLogo(club){
 function mbNextTransfer(){
   clearTimeout(mbAdvanceTimer);
   mbGuesses = 4;
+  mbPrevGuessValues = new Set();
   mbGameOver = false;
   mbResetHint(); document.getElementById('mbHint').innerHTML = MB_HINT_HTML;
   document.getElementById('mbInputArea').style.opacity = '1';
@@ -5773,6 +5780,13 @@ function mbSubmitGuess(){
   }
 
   const guess = raw;
+  if(mbPrevGuessValues.has(guess)){
+    const h = document.getElementById('mbHint'); h.dataset.err = '1';
+    h.innerHTML = `<span style="color:#e8b923;">You already guessed <b>€${guess}M</b></span>`;
+    document.getElementById('mbInput').value = ''; document.getElementById('mbInput').focus();
+    return;
+  }
+  mbPrevGuessValues.add(guess);
   const correct = mbCurrentTransfer.fee;
   const diff = Math.abs(guess - correct);
   mbGuesses--;
@@ -5900,7 +5914,7 @@ function t10PickLeague(id){
   document.getElementById('t10Home').style.display = 'none';
   document.getElementById('t10Picker').style.display = 'block';
   document.getElementById('t10PickerTitle').textContent = TOP10_DATA[id].name.toUpperCase();
-  // Render only the stat buttons that exist for this league
+  document.getElementById('t10ModeRow').style.display = gamePreset.top10 ? 'none' : 'block';
   const cat = TOP10_DATA[id];
   const row = document.getElementById('t10StatRow');
   const stats = Object.keys(T10_STAT_META).filter(s => cat[s] && Array.isArray(cat[s].players));
