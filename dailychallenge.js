@@ -512,6 +512,29 @@
     }).join('');
     return `<div class="dc-sk"><div class="dc-sk-top"><span class="dc-sk-flame">🔥</span><span class="dc-sk-n">${n}</span><div class="dc-sk-side"><span class="dc-sk-tag">${n ? 'DAY STREAK' : 'START A STREAK'}</span><small>Best ${st.best || 0}</small></div></div><div class="dc-wk">${days}</div></div>`;
   }
+  const TEASE = {
+    footle: 'a mystery-player guessing game',
+    line: 'a season-in-numbers puzzle',
+    chain: 'a club-link chain puzzle',
+    shl: 'a season higher-or-lower face-off',
+    path: 'a career-path mystery',
+    fee: 'a transfer-fee guessing game',
+    stat: 'a stat-guessing challenge',
+    yo: 'a who-is-older showdown'
+  };
+  function dcTomorrowPreview() {
+    try {
+      const tn = dayNumber(S.date) + 1, td = new Date(tn * 86400000);
+      const ts = td.getUTCFullYear() + '-' + pad(td.getUTCMonth() + 1) + '-' + pad(td.getUTCDate());
+      const tg = gamesOf(ts);
+      if (!tg || !tg.length) return '';
+      const descs = tg.map(g => TEASE[g] || GAMES[g].short).filter(Boolean);
+      return `<div style="background:#0a2415;border:1px solid #1a3a2a;border-radius:14px;padding:12px 16px;margin-top:14px;text-align:center;">
+        <div style="font-size:0.6rem;color:#555;letter-spacing:3px;margin-bottom:4px;">TOMORROW'S DAILY</div>
+        <div style="font-size:0.82rem;color:#9bb5a6;line-height:1.4;">Coming up: ${descs[0]} and ${descs[1]}.</div>
+      </div>`;
+    } catch (e) { return ''; }
+  }
   function renderHome() {
     clearInterval(timer);
     const st = streak(), done = doneCount() === 2;
@@ -522,7 +545,8 @@
       ${done ? `<div class="dc-total"><div class="l">Today's score</div><div class="n">${totalScore()}<span style="font-size:1.2rem;color:#9bb5a6"> / 200</span></div></div>
         <img id="dcCardImg" class="dc-cardimg" alt="Your result card" hidden>
         <div class="dc-actions"><button class="dc-btn big" id="dcShare">Share card</button><a class="dc-btn sec" id="dcWa" target="_blank" rel="noopener">WhatsApp</a><button class="dc-btn sec" id="dcCopy">Copy text</button></div><div class="dc-msg" id="dcShareMsg"></div>
-        <div class="dc-note">Done for today! Next challenge in <b id="dcTimer"></b>. Until then — the rest of the games are waiting.</div>`
+        <div class="dc-note">Done for today! Next challenge in <b id="dcTimer"></b>. Until then — the rest of the games are waiting.</div>
+        ${dcTomorrowPreview()}`
         : `<div class="dc-note">Finish both puzzles to keep your streak. Every puzzle is worth up to 100 points.</div>`}
       <div class="dc-actions"><button class="dc-btn ${done ? 'big' : 'sec'}" onclick="showLanding()">Play the other games ›</button></div>`;
     if (done) wireShare();

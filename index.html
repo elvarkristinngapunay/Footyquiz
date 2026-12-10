@@ -1694,6 +1694,7 @@ body::before{display:none;}
   <div id="cwEndView" style="width:100%;display:none;flex-direction:column;align-items:center;">
     <div class="cw-end-title" id="cwEndTitle">🏆</div>
     <div class="cw-end-sub" id="cwEndSub"></div>
+    <div id="cwClosestCard" style="display:none;width:100%;max-width:360px;margin:0 auto 18px;"></div>
     <div class="cw-alltime">
       <div class="cw-alltime-label">All-Time Record</div>
       <div class="cw-score-strip" style="margin-bottom:0;">
@@ -2760,9 +2761,13 @@ const GAME_INFO = {
     title: 'Moneyball',
     body: `A transfer appears — player name, window, and the two clubs. Guess the fee in millions. You get 4 guesses and a higher/lower hint each time. Land within €2.5M to score the point and keep your streak alive. Miss all 4 and it's game over. How far can you go?`
   },
+  top10: {
+    title: 'Top 10',
+    body: `Can you name the top 10? Pick a competition — Premier League, Champions League, La Liga, Serie A, World Cup or Transfers — then pick a stat. The list is hidden: type names, and correct ones light up in order. Play solo and try to find all 10, or go head-to-head with a friend — take turns guessing and whoever finds more wins.`
+  },
   sxi: {
     title: 'Starting XI',
-    body: `Can you name every player who started in some of football's greatest finals? Pick a tournament — World Cup, Champions League, Euros or Copa América — then choose a team. Type in the names and fill the pitch. Play solo or go head-to-head: one player on each side of the screen. First to complete the XI wins.`
+    body: `Can you name every player who started in some of football's greatest finals? Pick a tournament — World Cup, Champions League, Euros or Copa América — then choose a team. Type in the names and fill the pitch. Play solo, or go head-to-head: take turns guessing on one shared lineup — when you get one right you keep going, miss and your opponent takes over. The player who finds more wins.`
   },
   cp: {
     title: 'Career Path',
@@ -4280,7 +4285,7 @@ function sxiBackToCategories(){
 
 function sxiPickCategory(key){
   sxiActiveCategory=key;
-  const labels={'World Cup Final':'🌍 World Cup','Champions League Final':'🏆 Champions League','European Championship Final':'⭐ Euros','Copa América Final':'🏆 Copa América','Premier League Winners':'🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League Winners'};
+  const labels={'World Cup Final':'🏆 World Cup','Champions League Final':'🏆 Champions League','European Championship Final':'⭐ Euros','Copa América Final':'🏆 Copa América','Premier League Winners':'🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League Winners'};
   document.getElementById('sxiTeamPickerLabel').textContent=labels[key]||key;
   document.getElementById('sxiCatPicker').style.display='none';
   document.getElementById('sxiTeamPicker').style.display='block';
@@ -5634,6 +5639,7 @@ let mbStreak = 0;
 let mbBest = parseInt(localStorage.getItem('mbBest') || '0');
 let mbGuesses = 0;
 let mbPrevGuessValues = new Set();
+let mbRoundGuesses = [];
 let mbCurrentTransfer = null;
 let mbAllTransfers = [];
 // Landing card shows the real number of deals so it can never drift from the data
@@ -5720,6 +5726,7 @@ function mbNextTransfer(){
   clearTimeout(mbAdvanceTimer);
   mbGuesses = 4;
   mbPrevGuessValues = new Set();
+  mbRoundGuesses = [];
   mbGameOver = false;
   mbResetHint(); document.getElementById('mbHint').innerHTML = MB_HINT_HTML;
   document.getElementById('mbInputArea').style.opacity = '1';
@@ -5787,6 +5794,7 @@ function mbSubmitGuess(){
     return;
   }
   mbPrevGuessValues.add(guess);
+  mbRoundGuesses.push(guess);
   const correct = mbCurrentTransfer.fee;
   const diff = Math.abs(guess - correct);
   mbGuesses--;
@@ -5822,9 +5830,16 @@ function mbSubmitGuess(){
     mbStreak = 0;
     document.getElementById('mbStreak').textContent = mbStreak;
     document.getElementById('mbInput').style.borderColor = '#ef4444';
+    const closestG = mbRoundGuesses.reduce((best,g) => { const d=Math.abs(g-correct); return (!best||d<best.d)?{g,d}:best; }, null);
+    const closestHtml = closestG ? `<div style="background:#111;border-radius:10px;padding:8px 12px;margin:10px 0 6px;text-align:center;">
+      <div style="font-size:0.65rem;color:#555;letter-spacing:3px;margin-bottom:4px;">YOUR CLOSEST GUESS</div>
+      <div style="font-size:0.85rem;color:#aaa;">You guessed <b style="color:#fff">€${closestG.g}M</b> · answer was <b style="color:#fff">€${correct}M</b></div>
+      <div style="font-family:'Anton',sans-serif;font-size:1rem;color:${closestG.d<=2.5?'#4ade80':'#e8b923'};margin-top:2px;">${closestG.d===0?'Exactly right!':'Just €'+closestG.d+'M away!'}</div>
+    </div>` : '';
     document.getElementById('mbFeedback').innerHTML = `
       <div style="font-family:'Anton',sans-serif;font-size:1.6rem;color:#ef4444;">GAME OVER</div>
       <div style="color:#aaa;font-size:1rem;margin:6px 0 6px;">The fee was <strong style="color:#fff;font-size:1.3rem;">€${correct}M</strong></div>
+      ${closestHtml}
       <div style="color:#888;font-size:0.7rem;letter-spacing:2px;margin-bottom:2px;">STREAK</div>
       <div style="font-family:'Anton',sans-serif;font-size:3.5rem;color:#fff;line-height:1;margin-bottom:14px;">${prevStreak}</div>
       <button onclick="mbNextTransfer()" onmousedown="event.preventDefault()" ontouchstart="event.preventDefault()" ontouchend="event.preventDefault();mbNextTransfer()" style="background:#ef4444;color:#fff;border:none;padding:12px 32px;border-radius:12px;font-family:'Anton',sans-serif;font-size:0.9rem;letter-spacing:2px;cursor:pointer;">TRY AGAIN →</button>`;
@@ -6210,6 +6225,7 @@ let cwCurrentGuesser = 1;
 let cwPassNextGuesser = 2;
 let cwGuesses = {p1:null, p2:null};
 let cwTimer = null, cwSeconds = CW_TIME;
+let cwBestGuess = {p1:null, p2:null};
 
 function showClosestWins(){
   setBg(false);
@@ -6255,6 +6271,7 @@ function cwStartMatch(def){
   cwQuestions = cwDrawQuestions(CW_MAX_ROUNDS);
   cwRoundIdx = 0;
   cwPoints = {p1:0, p2:0};
+  cwBestGuess = {p1:null, p2:null};
   document.getElementById('cwNameEntry').style.display='none';
   document.getElementById('cwEndView').style.display='none';
   cwStartRound();
@@ -6354,6 +6371,9 @@ function cwReveal(){
   const d1 = g1===null ? Infinity : Math.abs(g1-q.answer);
   const d2 = g2===null ? Infinity : Math.abs(g2-q.answer);
 
+  if(g1!==null && (cwBestGuess.p1===null || d1 < cwBestGuess.p1.diff)) cwBestGuess.p1 = {guess:g1, answer:q.answer, diff:d1, player:q.playerName, stat:q.label};
+  if(g2!==null && (cwBestGuess.p2===null || d2 < cwBestGuess.p2.diff)) cwBestGuess.p2 = {guess:g2, answer:q.answer, diff:d2, player:q.playerName, stat:q.label};
+
   document.getElementById('cwRevealNameP1').textContent = cwP1Name;
   document.getElementById('cwRevealGuessP1').textContent = g1===null ? '—' : g1;
   document.getElementById('cwRevealDiffP1').textContent = g1===null ? 'No answer' : (d1===0?'Exact!':('off by '+d1));
@@ -6447,6 +6467,22 @@ function cwEndMatch(){
   document.getElementById('cwAllTimeP2Name').textContent = cwP2Name;
   document.getElementById('cwAllTimeP1Num').textContent = record[cwP1Name]||0;
   document.getElementById('cwAllTimeP2Num').textContent = record[cwP2Name]||0;
+
+  const cc = document.getElementById('cwClosestCard');
+  const b1 = cwBestGuess.p1, b2 = cwBestGuess.p2;
+  if(b1 || b2){
+    const row = b => `<div style="padding:8px 12px;background:#111;border-radius:10px;margin-bottom:6px;">
+      <div style="font-size:0.7rem;color:#555;letter-spacing:1px;margin-bottom:2px;">${b.name}</div>
+      <div style="font-size:0.85rem;color:#fff;font-weight:700;">${b.player} · ${b.stat}</div>
+      <div style="font-size:0.82rem;color:#aaa;margin-top:2px;">Guessed <b style="color:#fff">${b.guess}</b> · answer was <b style="color:#fff">${b.answer}</b></div>
+      <div style="font-family:'Anton',sans-serif;font-size:1rem;color:${b.diff===0?'#4ade80':'#e8b923'};margin-top:2px;">${b.diff===0?'Exactly right!':'Just '+b.diff+' away!'}</div>
+    </div>`;
+    let html = '<div style="font-size:0.65rem;color:#555;letter-spacing:3px;text-align:center;margin-bottom:8px;">CLOSEST GUESS</div>';
+    if(b1) html += row({...b1, name:cwP1Name});
+    if(b2) html += row({...b2, name:cwP2Name});
+    cc.innerHTML = html;
+    cc.style.display = 'block';
+  } else { cc.style.display = 'none'; }
 
   document.getElementById('cwEndView').style.display='flex';
 }
@@ -6993,7 +7029,7 @@ document.addEventListener('load', function(e){
   setInterval(sync, 500);   // the guess area gets hidden after a right answer — drop the bar with it
 })();
 </script>
-<script src="dailychallenge.js?v=9"></script>
+<script src="dailychallenge.js?v=10"></script>
 <script src="data/iceland.js?v=3"></script>
 <script src="iceland.js?v=4"></script>
 <script src="data/i18n-1.js?v=2"></script>

@@ -4,8 +4,8 @@
     {
       "name": "footyquiz",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "3000", "--directory", "/Users/ekg/Desktop/Footyquiz"],
-      "port": 3000
+      "runtimeArgs": ["/Users/elvarkristinngapunay/Desktop/Footyquiz/.claude/serve.py"],
+      "port": 8791
     }
   ]
 }
