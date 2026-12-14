@@ -30,7 +30,7 @@ body::before{display:none;}
     url('backround image for for higher and lower.png') center top / cover;
   opacity:0;
 }
-#landingScreen,#higherOrLowerSection,#elGrandeMenu,#elGrandeGame,#gameScreen,#woScreen,#sxiScreen,#mbScreen,#top10Screen,#iceGameScreen{position:relative;z-index:2;}
+#landingScreen,#higherOrLowerSection,#elGrandeMenu,#elGrandeGame,#gameScreen,#woScreen,#wtScreen,#sxiScreen,#mbScreen,#top10Screen,#iceGameScreen{position:relative;z-index:2;}
 
 /* ── HEADER ── */
 .header{
@@ -208,7 +208,7 @@ body::before{display:none;}
 .milestone-dot.gold .milestone-name{color:#FFD700;}
 
 /* ── GAME SCREEN ── */
-#gameScreen,#woScreen{display:none;flex-direction:column;align-items:center;padding:0 12px 24px;}
+#gameScreen,#woScreen,#wtScreen{display:none;flex-direction:column;align-items:center;padding:0 12px 24px;}
 
 .topbar{
   display:flex;gap:10px;align-items:center;
@@ -1251,7 +1251,7 @@ body::before{display:none;}
   }
 
   /* ── HOL game screen ── */
-  #gameScreen,#woScreen{padding:0 8px 20px;}
+  #gameScreen,#woScreen,#wtScreen{padding:0 8px 20px;}
   .topbar{padding:8px 0 12px;gap:7px;}
   .pill{font-size:0.78rem;padding:5px 12px;}
   .back-btn{font-size:0.75rem;padding:5px 12px;}
@@ -2203,6 +2203,52 @@ body::before{display:none;}
     </div>
   </div>
 
+  <!-- Who's Taller card -->
+  <div class="grid" style="grid-template-columns:1fr;margin-top:10px;">
+    <div class="card card-full-photo" onmouseenter="playTick()" onclick="wtStart()" style="border-color:#2a2a2a;background:#080808;min-height:120px;">
+      <svg class="card-photo" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;opacity:0.85;">
+        <rect width="400" height="200" fill="#0a0a0a"/>
+        <rect x="170" y="30" width="60" height="145" rx="4" fill="#1a1a1a" stroke="#333" stroke-width="1"/>
+        <line x1="175" y1="40" x2="225" y2="40" stroke="#444" stroke-width="0.5"/>
+        <line x1="175" y1="55" x2="225" y2="55" stroke="#444" stroke-width="0.5"/>
+        <line x1="175" y1="70" x2="225" y2="70" stroke="#444" stroke-width="0.5"/>
+        <line x1="175" y1="85" x2="225" y2="85" stroke="#444" stroke-width="0.5"/>
+        <line x1="175" y1="100" x2="225" y2="100" stroke="#444" stroke-width="0.5"/>
+        <line x1="175" y1="115" x2="225" y2="115" stroke="#444" stroke-width="0.5"/>
+        <line x1="175" y1="130" x2="225" y2="130" stroke="#444" stroke-width="0.5"/>
+        <line x1="175" y1="145" x2="225" y2="145" stroke="#444" stroke-width="0.5"/>
+        <line x1="175" y1="160" x2="225" y2="160" stroke="#444" stroke-width="0.5"/>
+        <text x="230" y="44" fill="#555" font-size="8" font-family="monospace">200</text>
+        <text x="230" y="74" fill="#555" font-size="8" font-family="monospace">190</text>
+        <text x="230" y="104" fill="#555" font-size="8" font-family="monospace">180</text>
+        <text x="230" y="134" fill="#555" font-size="8" font-family="monospace">170</text>
+        <text x="230" y="164" fill="#555" font-size="8" font-family="monospace">160</text>
+        <circle cx="135" cy="90" r="12" fill="#1a3a6b" opacity="0.7"/>
+        <line x1="135" y1="102" x2="135" y2="145" stroke="#1a3a6b" stroke-width="3" opacity="0.7"/>
+        <line x1="120" y1="118" x2="150" y2="118" stroke="#1a3a6b" stroke-width="2.5" opacity="0.7"/>
+        <line x1="125" y1="145" x2="135" y2="145" stroke="#1a3a6b" stroke-width="2.5" opacity="0.7"/>
+        <line x1="135" y1="145" x2="145" y2="145" stroke="#1a3a6b" stroke-width="2.5" opacity="0.7"/>
+        <circle cx="275" cy="65" r="12" fill="#2a6b3a" opacity="0.7"/>
+        <line x1="275" y1="77" x2="275" y2="120" stroke="#2a6b3a" stroke-width="3" opacity="0.7"/>
+        <line x1="260" y1="93" x2="290" y2="93" stroke="#2a6b3a" stroke-width="2.5" opacity="0.7"/>
+        <line x1="265" y1="120" x2="275" y2="120" stroke="#2a6b3a" stroke-width="2.5" opacity="0.7"/>
+        <line x1="275" y1="120" x2="285" y2="120" stroke="#2a6b3a" stroke-width="2.5" opacity="0.7"/>
+        <line x1="135" y1="145" x2="135" y2="160" stroke="#f97316" stroke-width="1" stroke-dasharray="3,2" opacity="0.6"/>
+        <line x1="275" y1="120" x2="275" y2="160" stroke="#f97316" stroke-width="1" stroke-dasharray="3,2" opacity="0.6"/>
+      </svg>
+      <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.3) 50%,rgba(0,0,0,0) 100%);z-index:1;pointer-events:none;border-radius:16px;"></div>
+      <div class="card-content">
+        <div class="card-top">
+          <div class="card-label">Who's Taller?</div>
+        </div>
+        <div class="card-bottom">
+          <div class="card-best" id="best-whos_taller"></div>
+          <div class="card-arrow-btn">›</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Randomise button -->
   <div class="hol-rand-wrap">
     <button class="hol-rand-btn" onclick="openSlotMachine('hol')">
@@ -2684,7 +2730,24 @@ body::before{display:none;}
   <div id="woResultEl"></div>
 </div>
 
-<!-- FRIENDS PANEL -->
+<!-- WHO'S TALLER GAME -->
+<div id="wtScreen">
+  <div class="mp-eyebrow" style="font-family:'Anton',sans-serif;font-size:0.75rem;color:#555;letter-spacing:4px;margin-bottom:2px;text-align:center;">WELCOME TO</div>
+  <div class="mp-hilo" style="font-family:'Anton',sans-serif;font-size:clamp(2.2rem,9vw,3.6rem);letter-spacing:2px;line-height:1;text-align:center;margin-bottom:20px;">WHO'S <span style="color:#f97316;">TALLER</span>?</div>
+  <div style="display:flex;gap:12px;justify-content:center;align-items:stretch;margin-bottom:24px;width:100%;">
+    <div class="mb-statbox" style="background:#111;border:1px solid #222;border-radius:12px;padding:12px 28px;text-align:center;flex:2;">
+      <div style="font-size:0.6rem;color:#555;letter-spacing:2px;">STREAK</div>
+      <div id="wtScoreEl" style="font-family:'Anton',sans-serif;font-size:2.8rem;color:#f97316;line-height:1;">0</div>
+    </div>
+    <div class="mb-statbox" style="background:#111;border:1px solid #222;border-radius:12px;padding:12px 20px;text-align:center;flex:1;">
+      <div style="font-size:0.6rem;color:#555;letter-spacing:2px;">BEST</div>
+      <div id="wtBestEl" style="font-family:'Anton',sans-serif;font-size:2.8rem;color:#fff;line-height:1;">0</div>
+    </div>
+  </div>
+  <div class="arena" id="wtArenaEl"></div>
+  <div id="wtResultEl"></div>
+</div>
+
 <!-- FRIENDS PANEL -->
 <div class="friends-panel" id="friendsPanel">
   <div style="max-width:500px;margin:0 auto;padding:24px 16px;">
@@ -2839,6 +2902,10 @@ const GAME_INFO = {
   wo: {
     title: "Who's Older?",
     body: `One player's age is shown — is the next one higher or lower? Every pair is 3 to 4 years apart, so it's always a close call. Get it right and your streak continues. Get it wrong and it's game over. How well do you really know your football generations?`
+  },
+  wt: {
+    title: "Who's Taller?",
+    body: `One player's height is shown — is the next one taller or shorter? Every pair is 3 to 6 cm apart, so it's always close. Get it right and your streak continues. Get it wrong and it's game over. How well do you know your footballers' heights?`
   }
 };
 function openGameInfo(key){
@@ -2869,6 +2936,7 @@ function showLanding(){
   document.getElementById('elGrandeGame').style.display='none';
   document.getElementById('gameScreen').style.display='none';
   document.getElementById('woScreen').style.display='none';
+  document.getElementById('wtScreen').style.display='none';
   document.getElementById('sxiScreen').style.display='none';
   document.getElementById('mbScreen').style.display='none';
   document.getElementById('top10Screen').style.display='none';
@@ -2914,12 +2982,14 @@ function showSxi(){
 function showHigherOrLower(){
   if(typeof renderCatBests==='function') renderCatBests();
   if(typeof woRenderBest==='function') woRenderBest();
+  if(typeof wtRenderBest==='function') wtRenderBest();
   document.getElementById('landingScreen').style.display='none';
   document.getElementById('higherOrLowerSection').style.display='block';
   document.getElementById('elGrandeMenu').style.display='none';
   document.getElementById('elGrandeGame').style.display='none';
   document.getElementById('gameScreen').style.display='none';
   document.getElementById('woScreen').style.display='none';
+  document.getElementById('wtScreen').style.display='none';
   setTimeout(()=>setBg(true, true), 50);
   setBackBtn('← Back Home', showLanding);
 }
@@ -2949,7 +3019,7 @@ const CP_ROUND=10;
 
 function showCareer(){
   setBg(false);
-  ['landingScreen','higherOrLowerSection','elGrandeMenu','elGrandeGame','gameScreen','woScreen','sxiScreen','mbScreen','top10Screen'].forEach(id=>{
+  ['landingScreen','higherOrLowerSection','elGrandeMenu','elGrandeGame','gameScreen','woScreen','wtScreen','sxiScreen','mbScreen','top10Screen'].forEach(id=>{
     const e=document.getElementById(id); if(e) e.style.display='none';
   });
   document.getElementById('careerScreen').style.display='flex';
@@ -3912,6 +3982,7 @@ function goMenu(){
   document.getElementById("menuScreen").style.display="block";
   document.getElementById("gameScreen").style.display="none";
   document.getElementById("woScreen").style.display="none";
+  document.getElementById("wtScreen").style.display="none";
   setBackBtn('← Back Home', showLanding);
   const rec=document.getElementById("menuRecordEl");
   if(rec) rec.textContent=best;
@@ -4367,6 +4438,156 @@ function woNextRound(){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 woRenderBest();
+
+// ── WHO'S TALLER (Height Higher or Lower) ─────────────────────────────────────
+let wtScore=0, wtBest=parseInt(localStorage.getItem('fq_wt_best')||'0');
+let wtDeck=[], wtDeckIdx=0, wtLeft=null, wtRight=null, wtAwaiting=false;
+const WT_MIN_CM = 3;
+const WT_MAX_CM = 6;
+
+function wtPool(){
+  return (typeof DAILY_CUR!=='undefined'?DAILY_CUR:[]).filter(p=>p.ht);
+}
+function wtShuffle(a){
+  const c=[...a];
+  for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]];}
+  return c;
+}
+function wtNextFromDeck(){
+  if(wtDeckIdx>=wtDeck.length){wtDeck=wtShuffle(wtPool());wtDeckIdx=0;}
+  return wtDeck[wtDeckIdx++];
+}
+function wtPick(other){
+  let p, tries=0;
+  do { p=wtNextFromDeck(); tries++; }
+  while(tries<200 && (p.n===other.n || Math.abs(p.ht-other.ht)<WT_MIN_CM || Math.abs(p.ht-other.ht)>WT_MAX_CM));
+  return p;
+}
+function wtKitOrAvatar(p){
+  const mod=(typeof PLAYERS_MODERN!=='undefined'?PLAYERS_MODERN:[]).find(x=>x.name===p.n);
+  if(mod && typeof generateKitSVG==='function'){const s=generateKitSVG(p.n, mod.kit); if(s) return s;}
+  const initials=p.n.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+  return `<div style="width:76px;height:76px;border-radius:50%;background:#1a3a6b;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.5rem;">${initials}</div>`;
+}
+function wtRenderBest(){
+  const el=document.getElementById('best-whos_taller');
+  if(el) el.innerHTML=wtBest?'🏆 '+wtBest:'';
+}
+function wtStart(){
+  playWhistle();
+  setBg(true);
+  document.getElementById('higherOrLowerSection').style.display='none';
+  document.getElementById('landingScreen').style.display='none';
+  document.getElementById('gameScreen').style.display='none';
+  document.getElementById('menuScreen').style.display='none';
+  document.getElementById('woScreen').style.display='none';
+  wtScore=0; wtAwaiting=false;
+  wtDeck=wtShuffle(wtPool()); wtDeckIdx=0;
+  wtLeft=wtNextFromDeck();
+  wtRight=wtPick(wtLeft);
+  document.getElementById('wtScoreEl').textContent=0;
+  document.getElementById('wtBestEl').textContent=wtBest;
+  document.getElementById('wtScreen').style.display='flex';
+  document.getElementById('wtResultEl').innerHTML='';
+  wtRenderArena();
+  setBackBtn('← Back', goMenu);
+}
+function wtMakeCard(p, showHt, isLeft){
+  const ht=p.ht;
+  const id=isLeft?'wtLeftCard':'wtRightCard';
+  return `
+  <div class="pcard" id="${id}">
+    <div class="avatar">${wtKitOrAvatar(p)}</div>
+    <div class="pname" style="font-size:1rem;">${p.n}</div>
+    <div class="ppos">${p.pos||''}</div>
+    <div class="pnat">${p.fl||''} ${p.nat||''}</div>
+    <div class="stat-block">
+      ${showHt
+        ?`<div class="stat-num" id="${isLeft?'wtLeftNum':'wtRightNum'}">${ht}</div>`
+        :`<div class="stat-num hidden-num" id="wtRightNum">?</div>`
+      }
+      <div class="stat-lbl">CM</div>
+    </div>
+    ${!isLeft?`
+    <div class="btns">
+      <button class="btn btn-higher" id="wtBtnHigher" onclick="playClick();wtGuess('higher')">▲ Taller</button>
+      <button class="btn btn-lower" id="wtBtnLower" onclick="playClick();wtGuess('lower')">▼ Shorter</button>
+    </div>`:''}
+  </div>`;
+}
+function wtRenderArena(){
+  const arena=document.getElementById('wtArenaEl');
+  arena.innerHTML=wtMakeCard(wtLeft,true,true)+`<div class="vs">VS</div>`+wtMakeCard(wtRight,false,false);
+}
+function wtGuess(dir){
+  if(wtAwaiting) return;
+  wtAwaiting=true;
+  const leftHt=wtLeft.ht;
+  const rightHt=wtRight.ht;
+
+  document.getElementById('wtBtnHigher').disabled=true;
+  document.getElementById('wtBtnLower').disabled=true;
+
+  const rightNumEl=document.getElementById('wtRightNum');
+  rightNumEl.textContent=rightHt;
+  rightNumEl.classList.remove('hidden-num');
+  rightNumEl.classList.add('revealed');
+
+  let correct;
+  if(rightHt===leftHt){correct=true;}
+  else if(dir==='higher'){correct=rightHt>leftHt;}
+  else{correct=rightHt<leftHt;}
+
+  const lc=document.getElementById('wtLeftCard');
+  const rc=document.getElementById('wtRightCard');
+  if(correct){
+    playCrowd();
+    lc.classList.add('flash-correct'); rc.classList.add('flash-correct');
+    rightNumEl.classList.add('correct-num');
+    wtScore++;
+    if(wtScore>wtBest){wtBest=wtScore;localStorage.setItem('fq_wt_best',wtBest);}
+    document.getElementById('wtScoreEl').textContent=wtScore;
+    document.getElementById('wtBestEl').textContent=wtBest;
+  } else {
+    playWrong();
+    lc.classList.add('flash-wrong'); rc.classList.add('flash-wrong');
+    rightNumEl.classList.add('wrong-num');
+  }
+
+  setTimeout(()=>wtShowResult(correct,leftHt,rightHt),600);
+}
+function wtShowResult(correct,leftHt,rightHt){
+  const gameOver=!correct;
+  const icon=gameOver?'💀':correct?'✅':'❌';
+  const head=gameOver?'GAME OVER':'CORRECT!';
+
+  const nextBtns=gameOver
+    ?`<button class="rbtn rbtn-restart" onclick="wtStart()">Play Again</button>`
+    :`<button class="rbtn rbtn-next" onclick="wtNextRound()">Next →</button>`;
+
+  document.getElementById('wtResultEl').innerHTML=`
+    <div class="result-panel ${gameOver?'gameover':'correct'}">
+      <span class="result-icon">${icon}</span>
+      <div class="result-head">${head}</div>
+      ${gameOver?`
+        <div class="result-score">${wtScore}</div>
+        <div class="result-score-lbl">Final Score</div>
+        <div class="result-score-lbl" style="color:var(--gold);">Best: ${wtBest}</div>`
+      :`<div class="result-score">${wtScore}</div>
+        <div class="result-score-lbl">Current Streak</div>`}
+      <div class="result-btns">${nextBtns}</div>
+    </div>`;
+  setTimeout(()=>document.getElementById('wtResultEl').scrollIntoView({behavior:'smooth',block:'nearest'}),100);
+}
+function wtNextRound(){
+  wtLeft=wtRight;
+  wtRight=wtPick(wtLeft);
+  document.getElementById('wtResultEl').innerHTML='';
+  wtAwaiting=false;
+  wtRenderArena();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+wtRenderBest();
 
 // ── GOOGLE SHEETS LIVE DATA ───────────────────────────────────────────────────
 // Loads silently in background — game ALWAYS starts immediately with built-in data
