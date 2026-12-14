@@ -208,7 +208,7 @@ body::before{display:none;}
 .milestone-dot.gold .milestone-name{color:#FFD700;}
 
 /* ── GAME SCREEN ── */
-#gameScreen{display:none;flex-direction:column;align-items:center;padding:0 12px 24px;}
+#gameScreen,#woScreen{display:none;flex-direction:column;align-items:center;padding:0 12px 24px;}
 
 .topbar{
   display:flex;gap:10px;align-items:center;
@@ -1251,7 +1251,7 @@ body::before{display:none;}
   }
 
   /* ── HOL game screen ── */
-  #gameScreen{padding:0 8px 20px;}
+  #gameScreen,#woScreen{padding:0 8px 20px;}
   .topbar{padding:8px 0 12px;gap:7px;}
   .pill{font-size:0.78rem;padding:5px 12px;}
   .back-btn{font-size:0.75rem;padding:5px 12px;}
@@ -1261,7 +1261,6 @@ body::before{display:none;}
   .pcard{width:auto;flex:1 1 0;min-width:0;padding:14px 8px;border-radius:14px;}
   .avatar{width:88px;height:96px;margin-bottom:6px;}
   .pname{font-size:0.88rem;line-height:1.15;min-height:2.2em;}
-  .wo-pick .pname{font-size:1rem;min-height:0;}
   .ppos{font-size:0.62rem;}
   .pnat{font-size:0.6rem;margin-bottom:8px;}
   .stat-num{font-size:2.6rem;}
@@ -2171,7 +2170,27 @@ body::before{display:none;}
   <div class="section-label" style="margin-top:24px;">Or try this</div>
   <div class="grid" style="grid-template-columns:1fr;">
     <div class="card card-full-photo" onmouseenter="playTick()" onclick="woStart()" style="border-color:#2a2a2a;background:#080808;min-height:120px;">
-      <div style="position:absolute;inset:0;background:linear-gradient(135deg,#1a0a2e 0%,#0a1628 50%,#080808 100%);z-index:0;border-radius:16px;"></div>
+      <svg class="card-photo" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;opacity:0.85;">
+        <defs><linearGradient id="cakeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2d1f0e"/><stop offset="100%" stop-color="#1a1206"/></linearGradient></defs>
+        <rect width="400" height="200" fill="#0a0a0a"/>
+        <ellipse cx="200" cy="160" rx="120" ry="18" fill="#1a3a1a"/>
+        <rect x="110" y="100" width="180" height="60" rx="12" fill="#3a2a1a"/>
+        <rect x="110" y="100" width="180" height="10" rx="5" fill="#f5e6d0"/>
+        <rect x="120" y="80" width="160" height="30" rx="10" fill="#4a3520"/>
+        <rect x="120" y="80" width="160" height="8" rx="4" fill="#f5e6d0"/>
+        <circle cx="200" cy="85" r="22" fill="#1a472a" stroke="#2d6b3e" stroke-width="1.5"/>
+        <path d="M200 68 L200 102 M185 85 L215 85 M188 72 L212 98 M212 72 L188 98" stroke="#fff" stroke-width="1" opacity="0.4"/>
+        <rect x="165" y="50" width="3" height="30" rx="1" fill="#e8d5b0"/>
+        <ellipse cx="166.5" cy="48" rx="4" ry="6" fill="#ff6b35" opacity="0.9"/>
+        <ellipse cx="166.5" cy="46" rx="2" ry="3" fill="#ffd700"/>
+        <rect x="195" y="45" width="3" height="35" rx="1" fill="#e8d5b0"/>
+        <ellipse cx="196.5" cy="43" rx="4" ry="6" fill="#ff6b35" opacity="0.9"/>
+        <ellipse cx="196.5" cy="41" rx="2" ry="3" fill="#ffd700"/>
+        <rect x="230" y="50" width="3" height="30" rx="1" fill="#e8d5b0"/>
+        <ellipse cx="231.5" cy="48" rx="4" ry="6" fill="#ff6b35" opacity="0.9"/>
+        <ellipse cx="231.5" cy="46" rx="2" ry="3" fill="#ffd700"/>
+      </svg>
+      <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.3) 50%,rgba(0,0,0,0) 100%);z-index:1;pointer-events:none;border-radius:16px;"></div>
       <div class="card-content">
         <div class="card-top">
           <div class="card-label">Who's Older?</div>
@@ -2648,20 +2667,19 @@ body::before{display:none;}
 </div>
 
 <!-- WHO'S OLDER GAME -->
-<div id="woScreen" style="display:none;flex-direction:column;align-items:center;padding:0 12px 24px;max-width:600px;margin:0 auto;">
+<div id="woScreen">
   <div class="mp-eyebrow" style="font-family:'Anton',sans-serif;font-size:0.75rem;color:#555;letter-spacing:4px;margin-bottom:2px;text-align:center;">WELCOME TO</div>
-  <div style="font-family:'Anton',sans-serif;font-size:clamp(2.2rem,9vw,3.6rem);letter-spacing:2px;line-height:1;text-align:center;margin-bottom:20px;color:#fff;">WHO'S <span style="color:#a78bfa;">OLDER</span>?</div>
-  <div style="display:flex;gap:12px;justify-content:center;align-items:stretch;margin-bottom:20px;width:100%;">
+  <div class="mp-hilo" style="font-family:'Anton',sans-serif;font-size:clamp(2.2rem,9vw,3.6rem);letter-spacing:2px;line-height:1;text-align:center;margin-bottom:20px;">WHO'S <span style="color:#4ade80;">OLDER</span>?</div>
+  <div style="display:flex;gap:12px;justify-content:center;align-items:stretch;margin-bottom:24px;width:100%;">
     <div class="mb-statbox" style="background:#111;border:1px solid #222;border-radius:12px;padding:12px 28px;text-align:center;flex:2;">
       <div style="font-size:0.6rem;color:#555;letter-spacing:2px;">STREAK</div>
-      <div id="woScoreEl" style="font-family:'Anton',sans-serif;font-size:2.8rem;color:#a78bfa;line-height:1;">0</div>
+      <div id="woScoreEl" style="font-family:'Anton',sans-serif;font-size:2.8rem;color:#4ade80;line-height:1;">0</div>
     </div>
     <div class="mb-statbox" style="background:#111;border:1px solid #222;border-radius:12px;padding:12px 20px;text-align:center;flex:1;">
       <div style="font-size:0.6rem;color:#555;letter-spacing:2px;">BEST</div>
       <div id="woBestEl" style="font-family:'Anton',sans-serif;font-size:2.8rem;color:#fff;line-height:1;">0</div>
     </div>
   </div>
-  <div style="font-size:0.7rem;color:#888;letter-spacing:2px;margin-bottom:16px;text-align:center;">TAP THE PLAYER YOU THINK IS OLDER</div>
   <div class="arena" id="woArenaEl"></div>
   <div id="woResultEl"></div>
 </div>
@@ -2820,7 +2838,7 @@ const GAME_INFO = {
   },
   wo: {
     title: "Who's Older?",
-    body: `Two players appear — tap the one you think was born first. Get it right and your streak continues. Get it wrong and it's game over. Players are always more than 3 years apart, so no coin-flip guesses. How well do you really know your football generations?`
+    body: `One player's age is shown — is the next one higher or lower? Every pair is 3 to 4 years apart, so it's always a close call. Get it right and your streak continues. Get it wrong and it's game over. How well do you really know your football generations?`
   }
 };
 function openGameInfo(key){
@@ -4199,10 +4217,11 @@ function nextRound(){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-// ── WHO'S OLDER — streak game ────────────────────────────────────────────────
+// ── WHO'S OLDER — Higher or Lower format ─────────────────────────────────────
 let woScore=0, woBest=parseInt(localStorage.getItem('fq_wo_best')||'0');
 let woDeck=[], woDeckIdx=0, woLeft=null, woRight=null, woAwaiting=false;
-const WO_GAP_MS = 3 * 365.25 * 86400000;
+const WO_MIN_MS = 3 * 365.25 * 86400000;
+const WO_MAX_MS = 4 * 365.25 * 86400000;
 
 function woPool(){
   return (typeof DAILY_CUR!=='undefined'?DAILY_CUR:[]).filter(p=>p.b);
@@ -4219,8 +4238,16 @@ function woNextFromDeck(){
 function woPick(other){
   let p, tries=0;
   do { p=woNextFromDeck(); tries++; }
-  while(tries<200 && (p.n===other.n || Math.abs(Date.parse(p.b)-Date.parse(other.b))<WO_GAP_MS));
+  while(tries<200 && (p.n===other.n || Math.abs(Date.parse(p.b)-Date.parse(other.b))<WO_MIN_MS || Math.abs(Date.parse(p.b)-Date.parse(other.b))>WO_MAX_MS));
   return p;
+}
+function woAge(b){return new Date(b+'T00:00:00Z');}
+function woPlayerAge(p){return Math.floor((Date.now()-woAge(p.b).getTime())/(365.25*86400000));}
+function woKitOrAvatar(p){
+  const mod=(typeof PLAYERS_MODERN!=='undefined'?PLAYERS_MODERN:[]).find(x=>x.name===p.n);
+  if(mod && typeof generateKitSVG==='function'){const s=generateKitSVG(p.n, mod.kit); if(s) return s;}
+  const initials=p.n.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+  return `<div style="width:76px;height:76px;border-radius:50%;background:#1a3a6b;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.5rem;">${initials}</div>`;
 }
 function woRenderBest(){
   const el=document.getElementById('best-whos_older');
@@ -4244,58 +4271,58 @@ function woStart(){
   woRenderArena();
   setBackBtn('← Back', goMenu);
 }
-function woAge(b){return new Date(b+'T00:00:00Z');}
-function woFmtBorn(b){return woAge(b).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});}
-function woKitOrAvatar(p){
-  const mod=(typeof PLAYERS_MODERN!=='undefined'?PLAYERS_MODERN:[]).find(x=>x.name===p.n);
-  if(mod && typeof generateKitSVG==='function'){const s=generateKitSVG(p.n, mod.kit); if(s) return s;}
-  const initials=p.n.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
-  return `<div style="width:76px;height:76px;border-radius:50%;background:#1a3a6b;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.5rem;">${initials}</div>`;
+function woMakeCard(p, showAge, isLeft){
+  const age=woPlayerAge(p);
+  const id=isLeft?'woLeftCard':'woRightCard';
+  return `
+  <div class="pcard" id="${id}">
+    <div class="avatar">${woKitOrAvatar(p)}</div>
+    <div class="pname" style="font-size:1rem;">${p.n}</div>
+    <div class="ppos">${p.pos||''}</div>
+    <div class="pnat">${p.fl||''} ${p.nat||''}</div>
+    <div class="stat-block">
+      ${showAge
+        ?`<div class="stat-num" id="${isLeft?'woLeftNum':'woRightNum'}">${age}</div>`
+        :`<div class="stat-num hidden-num" id="woRightNum">?</div>`
+      }
+      <div class="stat-lbl">Years Old</div>
+    </div>
+    ${!isLeft?`
+    <div class="btns">
+      <button class="btn btn-higher" id="woBtnHigher" onclick="playClick();woGuess('higher')">▲ Higher</button>
+      <button class="btn btn-lower" id="woBtnLower" onclick="playClick();woGuess('lower')">▼ Lower</button>
+    </div>`:''}
+  </div>`;
 }
 function woRenderArena(){
   const arena=document.getElementById('woArenaEl');
-  const card=(p,side)=>`
-    <div class="pcard wo-pick" id="wo${side}" style="cursor:pointer;" onclick="woGuess('${side}')">
-      <div class="avatar">${woKitOrAvatar(p)}</div>
-      <div class="pname">${p.n}</div>
-      <div class="ppos">${p.pos||''}</div>
-      <div class="pnat">${p.fl||''} ${p.nat||''}</div>
-      <div class="stat-block">
-        <div class="stat-num hidden-num">?</div>
-        <div class="stat-lbl">Born</div>
-      </div>
-    </div>`;
-  arena.innerHTML=card(woLeft,'L')+`<div class="vs">VS</div>`+card(woRight,'R');
+  arena.innerHTML=woMakeCard(woLeft,true,true)+`<div class="vs">VS</div>`+woMakeCard(woRight,false,false);
 }
-function woGuess(side){
+function woGuess(dir){
   if(woAwaiting) return;
   woAwaiting=true;
-  const picked=side==='L'?woLeft:woRight;
-  const other=side==='L'?woRight:woLeft;
-  const olderIsLeft=woAge(woLeft.b)<woAge(woRight.b);
-  const correct=(side==='L'&&olderIsLeft)||(side==='R'&&!olderIsLeft);
-  const older=olderIsLeft?woLeft:woRight;
+  const leftAge=woPlayerAge(woLeft);
+  const rightAge=woPlayerAge(woRight);
 
-  const ageL=Math.floor((Date.now()-woAge(woLeft.b).getTime())/(365.25*86400000));
-  const ageR=Math.floor((Date.now()-woAge(woRight.b).getTime())/(365.25*86400000));
-  const dL=woAge(woLeft.b), dR=woAge(woRight.b);
-  document.querySelectorAll('#woArenaEl .pcard .stat-block').forEach(el=>{el.style.display='none';});
-  const revealHTML=(d,age)=>`<div style="text-align:center;">
-    <div style="font-family:'Anton',sans-serif;font-size:2.6rem;line-height:1;color:#fff;">${age}</div>
-    <div style="font-size:0.55rem;color:#888;letter-spacing:2px;margin-top:1px;">YEARS OLD</div>
-    <div style="font-family:'Anton',sans-serif;font-size:1.3rem;color:#ccc;line-height:1;margin-top:6px;">${d.getUTCFullYear()}</div>
-    <div style="font-size:0.55rem;color:#666;letter-spacing:1px;margin-top:2px;">${d.toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}).toUpperCase()}</div>
-  </div>`;
-  const lCard=document.getElementById('woL'), rCard=document.getElementById('woR');
-  let lRev=lCard.querySelector('.wo-reveal'); if(!lRev){lRev=document.createElement('div');lRev.className='wo-reveal';lCard.appendChild(lRev);}
-  let rRev=rCard.querySelector('.wo-reveal'); if(!rRev){rRev=document.createElement('div');rRev.className='wo-reveal';rCard.appendChild(rRev);}
-  lRev.innerHTML=revealHTML(dL,ageL);
-  rRev.innerHTML=revealHTML(dR,ageR);
+  document.getElementById('woBtnHigher').disabled=true;
+  document.getElementById('woBtnLower').disabled=true;
 
-  const lc=document.getElementById('woL'), rc=document.getElementById('woR');
+  const rightNumEl=document.getElementById('woRightNum');
+  rightNumEl.textContent=rightAge;
+  rightNumEl.classList.remove('hidden-num');
+  rightNumEl.classList.add('revealed');
+
+  let correct;
+  if(rightAge===leftAge){correct=true;}
+  else if(dir==='higher'){correct=rightAge>leftAge;}
+  else{correct=rightAge<leftAge;}
+
+  const lc=document.getElementById('woLeftCard');
+  const rc=document.getElementById('woRightCard');
   if(correct){
     playCrowd();
     lc.classList.add('flash-correct'); rc.classList.add('flash-correct');
+    rightNumEl.classList.add('correct-num');
     woScore++;
     if(woScore>woBest){woBest=woScore;localStorage.setItem('fq_wo_best',woBest);}
     document.getElementById('woScoreEl').textContent=woScore;
@@ -4303,33 +4330,33 @@ function woGuess(side){
   } else {
     playWrong();
     lc.classList.add('flash-wrong'); rc.classList.add('flash-wrong');
+    rightNumEl.classList.add('wrong-num');
   }
 
-  setTimeout(()=>{
-    const gameOver=!correct;
-    const icon=gameOver?'💀':'✅';
-    const head=gameOver?'GAME OVER':'CORRECT!';
-    const detail=`<div style="font-size:0.75rem;color:#aaa;text-align:center;margin-top:8px;">${older.n} is older</div>`;
+  setTimeout(()=>woShowResult(correct,leftAge,rightAge),600);
+}
+function woShowResult(correct,leftAge,rightAge){
+  const gameOver=!correct;
+  const icon=gameOver?'💀':correct?'✅':'❌';
+  const head=gameOver?'GAME OVER':'CORRECT!';
 
-    const nextBtns=gameOver
-      ?`<button class="rbtn rbtn-restart" onclick="woStart()">Play Again</button>`
-      :`<button class="rbtn rbtn-next" onclick="woNextRound()">Next →</button>`;
+  const nextBtns=gameOver
+    ?`<button class="rbtn rbtn-restart" onclick="woStart()">Play Again</button>`
+    :`<button class="rbtn rbtn-next" onclick="woNextRound()">Next →</button>`;
 
-    document.getElementById('woResultEl').innerHTML=`
-      <div class="result-panel ${gameOver?'gameover':'correct'}">
-        <span class="result-icon">${icon}</span>
-        <div class="result-head">${head}</div>
-        ${gameOver?`
-          <div class="result-score">${woScore}</div>
-          <div class="result-score-lbl">Final Score</div>
-          <div class="result-score-lbl" style="color:#a78bfa;">Best: ${woBest}</div>`
-        :`<div class="result-score">${woScore}</div>
-          <div class="result-score-lbl">Current Streak</div>`}
-        ${detail}
-        <div class="result-btns">${nextBtns}</div>
-      </div>`;
-    setTimeout(()=>document.getElementById('woResultEl').scrollIntoView({behavior:'smooth',block:'nearest'}),100);
-  },600);
+  document.getElementById('woResultEl').innerHTML=`
+    <div class="result-panel ${gameOver?'gameover':'correct'}">
+      <span class="result-icon">${icon}</span>
+      <div class="result-head">${head}</div>
+      ${gameOver?`
+        <div class="result-score">${woScore}</div>
+        <div class="result-score-lbl">Final Score</div>
+        <div class="result-score-lbl" style="color:var(--gold);">Best: ${woBest}</div>`
+      :`<div class="result-score">${woScore}</div>
+        <div class="result-score-lbl">Current Streak</div>`}
+      <div class="result-btns">${nextBtns}</div>
+    </div>`;
+  setTimeout(()=>document.getElementById('woResultEl').scrollIntoView({behavior:'smooth',block:'nearest'}),100);
 }
 function woNextRound(){
   woLeft=woRight;
