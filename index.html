@@ -30,7 +30,7 @@ body::before{display:none;}
     url('backround image for for higher and lower.png') center top / cover;
   opacity:0;
 }
-#landingScreen,#higherOrLowerSection,#elGrandeMenu,#elGrandeGame,#gameScreen,#sxiScreen,#mbScreen,#top10Screen,#iceGameScreen{position:relative;z-index:2;}
+#landingScreen,#higherOrLowerSection,#elGrandeMenu,#elGrandeGame,#gameScreen,#woScreen,#sxiScreen,#mbScreen,#top10Screen,#iceGameScreen{position:relative;z-index:2;}
 
 /* ── HEADER ── */
 .header{
@@ -1261,6 +1261,7 @@ body::before{display:none;}
   .pcard{width:auto;flex:1 1 0;min-width:0;padding:14px 8px;border-radius:14px;}
   .avatar{width:88px;height:96px;margin-bottom:6px;}
   .pname{font-size:0.88rem;line-height:1.15;min-height:2.2em;}
+  .wo-pick .pname{font-size:1rem;min-height:0;}
   .ppos{font-size:0.62rem;}
   .pnat{font-size:0.6rem;margin-bottom:8px;}
   .stat-num{font-size:2.6rem;}
@@ -2166,6 +2167,23 @@ body::before{display:none;}
     </div>
   </div>
 
+  <!-- Who's Older card -->
+  <div class="section-label" style="margin-top:24px;">Or try this</div>
+  <div class="grid" style="grid-template-columns:1fr;">
+    <div class="card card-full-photo" onmouseenter="playTick()" onclick="woStart()" style="border-color:#2a2a2a;background:#080808;min-height:120px;">
+      <div style="position:absolute;inset:0;background:linear-gradient(135deg,#1a0a2e 0%,#0a1628 50%,#080808 100%);z-index:0;border-radius:16px;"></div>
+      <div class="card-content">
+        <div class="card-top">
+          <div class="card-label">Who's Older?</div>
+        </div>
+        <div class="card-bottom">
+          <div class="card-best" id="best-whos_older"></div>
+          <div class="card-arrow-btn">›</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Randomise button -->
   <div class="hol-rand-wrap">
     <button class="hol-rand-btn" onclick="openSlotMachine('hol')">
@@ -2629,6 +2647,25 @@ body::before{display:none;}
   <div id="resultEl"></div>
 </div>
 
+<!-- WHO'S OLDER GAME -->
+<div id="woScreen" style="display:none;flex-direction:column;align-items:center;padding:0 12px 24px;max-width:600px;margin:0 auto;">
+  <div class="mp-eyebrow" style="font-family:'Anton',sans-serif;font-size:0.75rem;color:#555;letter-spacing:4px;margin-bottom:2px;text-align:center;">WELCOME TO</div>
+  <div style="font-family:'Anton',sans-serif;font-size:clamp(2.2rem,9vw,3.6rem);letter-spacing:2px;line-height:1;text-align:center;margin-bottom:20px;color:#fff;">WHO'S <span style="color:#a78bfa;">OLDER</span>?</div>
+  <div style="display:flex;gap:12px;justify-content:center;align-items:stretch;margin-bottom:20px;width:100%;">
+    <div class="mb-statbox" style="background:#111;border:1px solid #222;border-radius:12px;padding:12px 28px;text-align:center;flex:2;">
+      <div style="font-size:0.6rem;color:#555;letter-spacing:2px;">STREAK</div>
+      <div id="woScoreEl" style="font-family:'Anton',sans-serif;font-size:2.8rem;color:#a78bfa;line-height:1;">0</div>
+    </div>
+    <div class="mb-statbox" style="background:#111;border:1px solid #222;border-radius:12px;padding:12px 20px;text-align:center;flex:1;">
+      <div style="font-size:0.6rem;color:#555;letter-spacing:2px;">BEST</div>
+      <div id="woBestEl" style="font-family:'Anton',sans-serif;font-size:2.8rem;color:#fff;line-height:1;">0</div>
+    </div>
+  </div>
+  <div style="font-size:0.7rem;color:#888;letter-spacing:2px;margin-bottom:16px;text-align:center;">TAP THE PLAYER YOU THINK IS OLDER</div>
+  <div class="arena" id="woArenaEl"></div>
+  <div id="woResultEl"></div>
+</div>
+
 <!-- FRIENDS PANEL -->
 <!-- FRIENDS PANEL -->
 <div class="friends-panel" id="friendsPanel">
@@ -2780,6 +2817,10 @@ const GAME_INFO = {
   auc: {
     title: 'The Auction',
     body: `Pass-and-play head to head. One stat category decides the match — say, Career Goals. Both of you start with 20 coins and build a 4-player squad. Players come up one at a time and you take turns bidding — Player A goes 5, Player B goes 6, back and forth until one of you passes. The other wins the player for their last bid. Don't know who's coming next, so spend early at your own risk. Once your squad is full you're done bidding — anything left goes to your opponent for free until theirs is full too. Then it's squad totals head to head — highest wins.`
+  },
+  wo: {
+    title: "Who's Older?",
+    body: `Two players appear — tap the one you think was born first. Get it right and your streak continues. Get it wrong and it's game over. Players are always more than 3 years apart, so no coin-flip guesses. How well do you really know your football generations?`
   }
 };
 function openGameInfo(key){
@@ -2809,6 +2850,7 @@ function showLanding(){
   document.getElementById('elGrandeMenu').style.display='none';
   document.getElementById('elGrandeGame').style.display='none';
   document.getElementById('gameScreen').style.display='none';
+  document.getElementById('woScreen').style.display='none';
   document.getElementById('sxiScreen').style.display='none';
   document.getElementById('mbScreen').style.display='none';
   document.getElementById('top10Screen').style.display='none';
@@ -2853,11 +2895,13 @@ function showSxi(){
 }
 function showHigherOrLower(){
   if(typeof renderCatBests==='function') renderCatBests();
+  if(typeof woRenderBest==='function') woRenderBest();
   document.getElementById('landingScreen').style.display='none';
   document.getElementById('higherOrLowerSection').style.display='block';
   document.getElementById('elGrandeMenu').style.display='none';
   document.getElementById('elGrandeGame').style.display='none';
   document.getElementById('gameScreen').style.display='none';
+  document.getElementById('woScreen').style.display='none';
   setTimeout(()=>setBg(true, true), 50);
   setBackBtn('← Back Home', showLanding);
 }
@@ -2887,7 +2931,7 @@ const CP_ROUND=10;
 
 function showCareer(){
   setBg(false);
-  ['landingScreen','higherOrLowerSection','elGrandeMenu','elGrandeGame','gameScreen','sxiScreen','mbScreen','top10Screen'].forEach(id=>{
+  ['landingScreen','higherOrLowerSection','elGrandeMenu','elGrandeGame','gameScreen','woScreen','sxiScreen','mbScreen','top10Screen'].forEach(id=>{
     const e=document.getElementById(id); if(e) e.style.display='none';
   });
   document.getElementById('careerScreen').style.display='flex';
@@ -3849,6 +3893,7 @@ function goMenu(){
   document.getElementById("higherOrLowerSection").style.display="block";
   document.getElementById("menuScreen").style.display="block";
   document.getElementById("gameScreen").style.display="none";
+  document.getElementById("woScreen").style.display="none";
   setBackBtn('← Back Home', showLanding);
   const rec=document.getElementById("menuRecordEl");
   if(rec) rec.textContent=best;
@@ -4153,6 +4198,148 @@ function nextRound(){
   renderArena();
   window.scrollTo({top:0,behavior:"smooth"});
 }
+
+// ── WHO'S OLDER — streak game ────────────────────────────────────────────────
+let woScore=0, woBest=parseInt(localStorage.getItem('fq_wo_best')||'0');
+let woDeck=[], woDeckIdx=0, woLeft=null, woRight=null, woAwaiting=false;
+const WO_GAP_MS = 3 * 365.25 * 86400000;
+
+function woPool(){
+  return (typeof DAILY_CUR!=='undefined'?DAILY_CUR:[]).filter(p=>p.b);
+}
+function woShuffle(a){
+  const c=[...a];
+  for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]];}
+  return c;
+}
+function woNextFromDeck(){
+  if(woDeckIdx>=woDeck.length){woDeck=woShuffle(woPool());woDeckIdx=0;}
+  return woDeck[woDeckIdx++];
+}
+function woPick(other){
+  let p, tries=0;
+  do { p=woNextFromDeck(); tries++; }
+  while(tries<200 && (p.n===other.n || Math.abs(Date.parse(p.b)-Date.parse(other.b))<WO_GAP_MS));
+  return p;
+}
+function woRenderBest(){
+  const el=document.getElementById('best-whos_older');
+  if(el) el.innerHTML=woBest?'🏆 '+woBest:'';
+}
+function woStart(){
+  playWhistle();
+  setBg(true);
+  document.getElementById('higherOrLowerSection').style.display='none';
+  document.getElementById('landingScreen').style.display='none';
+  document.getElementById('gameScreen').style.display='none';
+  document.getElementById('menuScreen').style.display='none';
+  woScore=0; woAwaiting=false;
+  woDeck=woShuffle(woPool()); woDeckIdx=0;
+  woLeft=woNextFromDeck();
+  woRight=woPick(woLeft);
+  document.getElementById('woScoreEl').textContent=0;
+  document.getElementById('woBestEl').textContent=woBest;
+  document.getElementById('woScreen').style.display='flex';
+  document.getElementById('woResultEl').innerHTML='';
+  woRenderArena();
+  setBackBtn('← Back', goMenu);
+}
+function woAge(b){return new Date(b+'T00:00:00Z');}
+function woFmtBorn(b){return woAge(b).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});}
+function woKitOrAvatar(p){
+  const mod=(typeof PLAYERS_MODERN!=='undefined'?PLAYERS_MODERN:[]).find(x=>x.name===p.n);
+  if(mod && typeof generateKitSVG==='function'){const s=generateKitSVG(p.n, mod.kit); if(s) return s;}
+  const initials=p.n.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+  return `<div style="width:76px;height:76px;border-radius:50%;background:#1a3a6b;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.5rem;">${initials}</div>`;
+}
+function woRenderArena(){
+  const arena=document.getElementById('woArenaEl');
+  const card=(p,side)=>`
+    <div class="pcard wo-pick" id="wo${side}" style="cursor:pointer;" onclick="woGuess('${side}')">
+      <div class="avatar">${woKitOrAvatar(p)}</div>
+      <div class="pname">${p.n}</div>
+      <div class="ppos">${p.pos||''}</div>
+      <div class="pnat">${p.fl||''} ${p.nat||''}</div>
+      <div class="stat-block">
+        <div class="stat-num hidden-num">?</div>
+        <div class="stat-lbl">Born</div>
+      </div>
+    </div>`;
+  arena.innerHTML=card(woLeft,'L')+`<div class="vs">VS</div>`+card(woRight,'R');
+}
+function woGuess(side){
+  if(woAwaiting) return;
+  woAwaiting=true;
+  const picked=side==='L'?woLeft:woRight;
+  const other=side==='L'?woRight:woLeft;
+  const olderIsLeft=woAge(woLeft.b)<woAge(woRight.b);
+  const correct=(side==='L'&&olderIsLeft)||(side==='R'&&!olderIsLeft);
+  const older=olderIsLeft?woLeft:woRight;
+
+  const ageL=Math.floor((Date.now()-woAge(woLeft.b).getTime())/(365.25*86400000));
+  const ageR=Math.floor((Date.now()-woAge(woRight.b).getTime())/(365.25*86400000));
+  const dL=woAge(woLeft.b), dR=woAge(woRight.b);
+  document.querySelectorAll('#woArenaEl .pcard .stat-block').forEach(el=>{el.style.display='none';});
+  const revealHTML=(d,age)=>`<div style="text-align:center;">
+    <div style="font-family:'Anton',sans-serif;font-size:2.6rem;line-height:1;color:#fff;">${age}</div>
+    <div style="font-size:0.55rem;color:#888;letter-spacing:2px;margin-top:1px;">YEARS OLD</div>
+    <div style="font-family:'Anton',sans-serif;font-size:1.3rem;color:#ccc;line-height:1;margin-top:6px;">${d.getUTCFullYear()}</div>
+    <div style="font-size:0.55rem;color:#666;letter-spacing:1px;margin-top:2px;">${d.toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}).toUpperCase()}</div>
+  </div>`;
+  const lCard=document.getElementById('woL'), rCard=document.getElementById('woR');
+  let lRev=lCard.querySelector('.wo-reveal'); if(!lRev){lRev=document.createElement('div');lRev.className='wo-reveal';lCard.appendChild(lRev);}
+  let rRev=rCard.querySelector('.wo-reveal'); if(!rRev){rRev=document.createElement('div');rRev.className='wo-reveal';rCard.appendChild(rRev);}
+  lRev.innerHTML=revealHTML(dL,ageL);
+  rRev.innerHTML=revealHTML(dR,ageR);
+
+  const lc=document.getElementById('woL'), rc=document.getElementById('woR');
+  if(correct){
+    playCrowd();
+    lc.classList.add('flash-correct'); rc.classList.add('flash-correct');
+    woScore++;
+    if(woScore>woBest){woBest=woScore;localStorage.setItem('fq_wo_best',woBest);}
+    document.getElementById('woScoreEl').textContent=woScore;
+    document.getElementById('woBestEl').textContent=woBest;
+  } else {
+    playWrong();
+    lc.classList.add('flash-wrong'); rc.classList.add('flash-wrong');
+  }
+
+  setTimeout(()=>{
+    const gameOver=!correct;
+    const icon=gameOver?'💀':'✅';
+    const head=gameOver?'GAME OVER':'CORRECT!';
+    const detail=`<div style="font-size:0.75rem;color:#aaa;text-align:center;margin-top:8px;">${older.n} is older</div>`;
+
+    const nextBtns=gameOver
+      ?`<button class="rbtn rbtn-restart" onclick="woStart()">Play Again</button>`
+      :`<button class="rbtn rbtn-next" onclick="woNextRound()">Next →</button>`;
+
+    document.getElementById('woResultEl').innerHTML=`
+      <div class="result-panel ${gameOver?'gameover':'correct'}">
+        <span class="result-icon">${icon}</span>
+        <div class="result-head">${head}</div>
+        ${gameOver?`
+          <div class="result-score">${woScore}</div>
+          <div class="result-score-lbl">Final Score</div>
+          <div class="result-score-lbl" style="color:#a78bfa;">Best: ${woBest}</div>`
+        :`<div class="result-score">${woScore}</div>
+          <div class="result-score-lbl">Current Streak</div>`}
+        ${detail}
+        <div class="result-btns">${nextBtns}</div>
+      </div>`;
+    setTimeout(()=>document.getElementById('woResultEl').scrollIntoView({behavior:'smooth',block:'nearest'}),100);
+  },600);
+}
+function woNextRound(){
+  woLeft=woRight;
+  woRight=woPick(woLeft);
+  document.getElementById('woResultEl').innerHTML='';
+  woAwaiting=false;
+  woRenderArena();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+woRenderBest();
 
 // ── GOOGLE SHEETS LIVE DATA ───────────────────────────────────────────────────
 // Loads silently in background — game ALWAYS starts immediately with built-in data

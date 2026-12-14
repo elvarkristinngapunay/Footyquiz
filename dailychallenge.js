@@ -530,7 +530,7 @@
       if (!tg || !tg.length) return '';
       const descs = tg.map(g => TEASE[g] || GAMES[g].short).filter(Boolean);
       return `<div style="background:#0a2415;border:1px solid #1a3a2a;border-radius:14px;padding:12px 16px;margin-top:14px;text-align:center;">
-        <div style="font-size:0.6rem;color:#555;letter-spacing:3px;margin-bottom:4px;">TOMORROW'S DAILY</div>
+        <div style="font-size:14px;font-weight:700;color:#fff;letter-spacing:3px;margin-bottom:4px;">TOMORROW'S DAILY</div>
         <div style="font-size:0.82rem;color:#9bb5a6;line-height:1.4;">Coming up: ${descs[0]} and ${descs[1]}.</div>
       </div>`;
     } catch (e) { return ''; }
