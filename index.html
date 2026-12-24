@@ -2693,6 +2693,7 @@ html.pitchB.review-play #pitchWrap::after{
 
 <!-- EL GRANDE GAME -->
 <div id="elGrandeGame">
+  <div class="eg-preview-category" id="egCatTitle"></div>
   <div class="eg-game-header">
     <div>
       <div id="egTurnBadge" class="eg-turn-badge p1">PLAYER 1'S TURN</div>
@@ -3940,7 +3941,10 @@ function egRunCountdown(){
 function egBegin(){
   setBackBtn('← Back', showElGrandeMenu);
   egNamed=[]; egCurrentPlayer=1; egScores=[0,0]; egRunning=false; egSuddenDeath=false;
-  document.getElementById('elGrandeGame').style.display='flex';
+  const egGame=document.getElementById('elGrandeGame');
+  egGame.style.display='flex';
+  egGame.classList.remove('fup-ended');
+  document.getElementById('egCatTitle').textContent=egDataset.title||'';
   document.getElementById('egNamedList1').innerHTML='';
   document.getElementById('egNamedList2').innerHTML='';
   document.getElementById('egGameover').style.display='none';
@@ -4105,17 +4109,12 @@ function egSubmit(){
     clearInterval(egTimer);
     egRunning = false;
     playCrowd();
+    document.getElementById('elGrandeGame').classList.add('fup-ended');
     const go = document.getElementById('egGameover');
     go.style.display = 'block';
     document.getElementById('egInputWrap').style.display = 'none';
-    go.innerHTML = `
-      <div style="font-size:2.5rem;margin-bottom:8px;">🎉</div>
-      <div style="font-family:'Anton',sans-serif;font-size:1.8rem;color:#FFD700;margin-bottom:8px;">INCREDIBLE!</div>
-      <div style="color:#fff;font-size:0.95rem;margin-bottom:6px;">You named all ${egDataset.players.length} answers!</div>
-      <div style="color:#aaa;font-size:0.8rem;margin-bottom:20px;">${egPlayerNames[0]}: ${egScores[0]} · ${egPlayerNames[1]}: ${egScores[1]}</div>
-      <button onclick="startElGrande(egDataset._key)" style="background:#FFD700;color:#000;border:none;padding:12px 28px;border-radius:10px;font-weight:800;font-size:0.9rem;cursor:pointer;margin-right:10px;">Play Again</button>
-      <button onclick="showElGrandeMenu()" style="background:#2d9d5a;border:2px solid #4ade80;color:#fff;padding:12px 28px;border-radius:14px;font-family:'Anton',sans-serif;font-size:0.85rem;letter-spacing:2px;cursor:pointer;box-shadow:0 3px 10px rgba(45,157,90,0.35);">CATEGORIES</button>
-    `;
+    const scores=`<div style="display:flex;gap:32px;justify-content:center;"><div style="text-align:center;"><div>${egPlayerNames[0].toUpperCase()}</div><div>${egScores[0]}</div></div>${egPlayerCount>1?`<div style="text-align:center;"><div>${egPlayerNames[1].toUpperCase()}</div><div>${egScores[1]}</div></div>`:''}</div>`;
+    go.innerHTML = `<div>INCREDIBLE!</div><div>You named all ${egDataset.players.length} answers!</div>${scores}<button onclick="startElGrande(egDataset._key)">PLAY AGAIN</button><button onclick="showElGrandeMenu()">CATEGORIES</button>`;
     return;
   }
   // 1P: no switching — keep the same player going
@@ -4216,26 +4215,24 @@ function egShowResult(type, winner, gaveUp){
   egRunning = false;
   egResetGiveUp();
   document.getElementById('egGiveUpBtn').style.display='none';
+  document.getElementById('elGrandeGame').classList.add('fup-ended');
   const go = document.getElementById('egGameover');
   go.style.display='block';
   document.getElementById('egInputWrap').style.display='none';
   const label = egDataset.missingLabel || 'answers';
   const namedSet = new Set(egNamed.map(n=>n.canonical));
   const missingCount = egDataset.players.filter(p=>!namedSet.has(p.name)).length;
-  const p1col='#FFD700', p2col='#60a5fa';
-  const btns=`<button onclick="startElGrande(egDataset._key)" style="background:#4ade80;color:#000;border:none;padding:12px 28px;border-radius:14px;font-family:'Anton',sans-serif;font-size:0.9rem;letter-spacing:2px;cursor:pointer;margin-right:10px;box-shadow:0 3px 10px rgba(74,222,128,0.4);">PLAY AGAIN</button><button onclick="showElGrandeMenu()" style="background:#2d9d5a;border:2px solid #4ade80;color:#fff;padding:12px 28px;border-radius:14px;font-family:'Anton',sans-serif;font-size:0.85rem;letter-spacing:2px;cursor:pointer;box-shadow:0 3px 10px rgba(45,157,90,0.35);">CATEGORIES</button>`;
-  const seeMissingBtn=missingCount>0?`<div><button class="eg-see-missing-btn" id="egSeeMissingBtn" onclick="egShowMissing()">👁 See missing ${label} (${missingCount})</button></div>`:'';
+  const btns=`<button onclick="startElGrande(egDataset._key)">PLAY AGAIN</button><button onclick="showElGrandeMenu()">CATEGORIES</button>`;
+  const seeMissingBtn=missingCount>0?`<div><button class="eg-see-missing-btn" id="egSeeMissingBtn" onclick="egShowMissing()">See missing ${label} (${missingCount})</button></div>`:'';
   if(type==='solo'){
-    // 1-player end screen
-    go.innerHTML=`<div style="font-size:2.5rem;margin-bottom:8px;">${gaveUp?'🏳️':'⏱️'}</div><div style="font-family:'Anton',sans-serif;font-size:2rem;color:#FFD700;margin-bottom:8px;">${gaveUp?'YOU GAVE UP':"TIME'S UP!"}</div><div style="color:#666;font-size:0.85rem;margin-bottom:16px;">You named ${egScores[0]} answer${egScores[0]!==1?'s':''}</div><div style="font-family:'Anton',sans-serif;font-size:2.4rem;color:#FFD700;margin-bottom:20px;">${egScores[0]}</div>${btns}${seeMissingBtn}`;
+    go.innerHTML=`<div>${gaveUp?'YOU GAVE UP':"TIME'S UP!"}</div><div>You named ${egScores[0]} answer${egScores[0]!==1?'s':''}</div><div style="display:flex;gap:20px;justify-content:center;"><div style="text-align:center;"><div>${egPlayerNames[0].toUpperCase()}</div><div>${egScores[0]}</div></div></div>${btns}${seeMissingBtn}`;
   } else if(type==='draw'){
-    const scores=`<div style="display:flex;gap:20px;justify-content:center;margin-bottom:20px;"><div style="text-align:center;"><div style="font-size:0.7rem;color:#555;margin-bottom:2px;">${egPlayerNames[0].toUpperCase()}</div><div style="font-family:'Anton',sans-serif;font-size:1.6rem;color:${p1col};">${egScores[0]}</div></div><div style="text-align:center;"><div style="font-size:0.7rem;color:#555;margin-bottom:2px;">${egPlayerNames[1].toUpperCase()}</div><div style="font-family:'Anton',sans-serif;font-size:1.6rem;color:${p2col};">${egScores[1]}</div></div></div>`;
-    go.innerHTML=`<div style="font-family:'Anton',sans-serif;font-size:2rem;color:#fbbf24;margin-bottom:8px;">IT'S A DRAW!</div><div style="color:#666;font-size:0.85rem;margin-bottom:16px;">Neither player could break the tie</div>${scores}${btns}${seeMissingBtn}`;
+    const scores=`<div style="display:flex;gap:32px;justify-content:center;"><div style="text-align:center;"><div>${egPlayerNames[0].toUpperCase()}</div><div>${egScores[0]}</div></div><div style="text-align:center;"><div>${egPlayerNames[1].toUpperCase()}</div><div>${egScores[1]}</div></div></div>`;
+    go.innerHTML=`<div>IT'S A DRAW!</div><div>Neither player could break the tie</div>${scores}${btns}${seeMissingBtn}`;
   } else {
-    const scores=`<div style="display:flex;gap:20px;justify-content:center;margin-bottom:20px;"><div style="text-align:center;"><div style="font-size:0.7rem;color:#555;margin-bottom:2px;">${egPlayerNames[0].toUpperCase()}</div><div style="font-family:'Anton',sans-serif;font-size:1.6rem;color:${p1col};">${egScores[0]}</div></div><div style="text-align:center;"><div style="font-size:0.7rem;color:#555;margin-bottom:2px;">${egPlayerNames[1].toUpperCase()}</div><div style="font-family:'Anton',sans-serif;font-size:1.6rem;color:${p2col};">${egScores[1]}</div></div></div>`;
-    const winCol=winner===1?p1col:p2col;
+    const scores=`<div style="display:flex;gap:32px;justify-content:center;"><div style="text-align:center;"><div>${egPlayerNames[0].toUpperCase()}</div><div>${egScores[0]}</div></div><div style="text-align:center;"><div>${egPlayerNames[1].toUpperCase()}</div><div>${egScores[1]}</div></div></div>`;
     const winName=egPlayerNames[winner-1].toUpperCase();
-    go.innerHTML=`<div style="font-family:'Anton',sans-serif;font-size:2.2rem;color:${winCol};margin-bottom:4px;">${winName} WINS!</div><div style="color:#666;font-size:0.85rem;margin-bottom:16px;">${gaveUp?egPlayerNames[winner===1?1:0]+' gave up · ':''}${egScores[winner-1]} – ${egScores[winner===1?1:0]}</div>${scores}${btns}${seeMissingBtn}`;
+    go.innerHTML=`<div>${winName} WINS!</div><div>${gaveUp?egPlayerNames[winner===1?1:0]+' gave up · ':''}${egScores[winner-1]} – ${egScores[winner===1?1:0]}</div>${scores}${btns}${seeMissingBtn}`;
   }
 }
 

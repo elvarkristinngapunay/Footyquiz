@@ -1866,6 +1866,58 @@ html.pitchB .dc-d i{
   border-color:#3a6b4e !important;
 }
 
+/* ── pitchB — DAILY CHALLENGE final (Footle, Season Line, Football Chain) ── */
+html.pitchB #dailyScreen .dc-ph{margin:4px 0 12px!important;align-items:center}
+html.pitchB #dailyScreen .dc-ph h2{font:900 clamp(22px,6vw,30px)/1.1 Inter,system-ui!important;letter-spacing:-.4px!important;text-shadow:0 2px 3px #051c10!important;color:#f5fff7!important}
+html.pitchB #dailyScreen .dc-btn{font:850 14px Inter,system-ui!important;border-radius:12px!important;min-height:44px!important;padding:10px 14px!important;letter-spacing:0!important}
+html.pitchB #dailyScreen .dc-btn.sec{background:linear-gradient(165deg,#224b37,#102d21)!important;color:#edfdf2!important;border:1px solid #b6d7c0!important;box-shadow:inset 0 1px #d6f9de44,0 3px #0b291d!important}
+html.pitchB #dailyScreen .dc-btn.big{background:linear-gradient(165deg,#6edc9c,#259d57 48%,#116936)!important;color:#fff!important;border:1px solid #b9f5ce!important;box-shadow:inset 0 1px #effff0bb,0 4px #0d4e2a,0 7px #0a2c1e!important;min-width:min(100%,235px)!important;min-height:48px!important}
+html.pitchB #dailyScreen .dc-how{background:transparent!important;border:0!important;border-left:2px solid #9dc9ad!important;border-radius:0!important;box-shadow:none!important;padding:3px 0 3px 12px!important;font:650 13px/1.42 Inter,system-ui!important;color:#d0e8d7!important;margin-bottom:15px!important}
+html.pitchB #dailyScreen .dc-how b{color:#f3fff6!important}
+html.pitchB #dailyScreen .dc-input input{font:700 16px Inter,system-ui!important;color:#fff!important;background:#102f21!important;border:1.5px solid #9dc9ac!important;border-radius:12px!important;min-height:49px!important;padding:11px 13px!important}
+html.pitchB #dailyScreen .dc-sug button{font:750 14px Inter,system-ui!important;padding:12px!important}
+html.pitchB #dailyScreen .dc-msg:not(:empty){font:800 13px/1.3 Inter,system-ui!important;color:#d9f9e3!important;background:transparent!important;border:0!important;margin:7px auto!important;padding:2px 4px!important}
+html.pitchB #dailyScreen .dc-msg.bad:not(:empty){color:#ffb7bf!important}
+html.pitchB #dailyScreen .dc-fh{font:850 clamp(9px,2.55vw,11px) Inter,system-ui!important;letter-spacing:0!important;color:#c1e2cc!important;gap:4px!important;margin:6px 0 7px!important}
+html.pitchB #dailyScreen .dc-fg{margin:0 0 13px!important}
+html.pitchB #dailyScreen .dc-fg-name{font:900 16px Inter,system-ui!important;color:#f6fff8!important;margin-bottom:5px!important;text-shadow:none!important}
+html.pitchB #dailyScreen .dc-fg-cells{gap:4px!important}
+html.pitchB #dailyScreen .dc-cell{background:linear-gradient(160deg,#294737,#1b3028)!important;color:#eefcf4!important;border:1px solid #7eab8a!important;border-radius:9px!important;min-height:52px!important;box-shadow:0 2px #102b1c!important;font:850 14px/1.05 Inter,system-ui!important;padding:4px 1px!important;overflow:hidden}
+html.pitchB #dailyScreen .dc-cell.ok{background:linear-gradient(155deg,#6ce29e,#1f9653 52%,#13743e)!important;border-color:#d9ffe5!important;box-shadow:0 3px #13673a,0 5px 6px #0007!important;color:#fff!important}
+html.pitchB #dailyScreen .dc-cell.near{background:linear-gradient(155deg,#f9e47c,#d6ab34)!important;color:#132c1c!important;border-color:#fff4bc!important;box-shadow:0 3px #886719!important}
+html.pitchB #dailyScreen .dc-cell .fl{font-size:1.35rem!important}
+html.pitchB #dailyScreen .dc-cell img.cb,html.pitchB #dailyScreen .dc-clue img.cb,html.pitchB #dailyScreen .dc-link img.cb{background:transparent!important;padding:0!important;border:0!important;border-radius:0!important;object-fit:contain!important;filter:drop-shadow(0 1px 1px #e8fff08c) drop-shadow(0 2px 2px #0008)!important}
+html.pitchB #dailyScreen .dc-cell img.cb{width:31px!important;height:31px!important}
+html.pitchB #dailyScreen .dc-cell .cbt{font:800 8px/1.08 Inter,system-ui!important;max-width:100%;overflow-wrap:anywhere}
+html.pitchB #dailyScreen .dc-line{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:6px 1px!important}
+html.pitchB #dailyScreen .dc-line .season{font:850 14px Inter,system-ui!important;letter-spacing:1.1px!important;color:#c4e9d0!important}
+html.pitchB #dailyScreen .dc-stats{gap:12px!important;margin:13px 0 9px!important;justify-content:space-evenly!important;flex-wrap:nowrap!important}
+html.pitchB #dailyScreen .dc-stat{flex:1;text-align:center;min-width:0}
+html.pitchB #dailyScreen .dc-stat .v{font:900 2.75rem/1.1 Inter,system-ui!important;letter-spacing:-1.4px!important;color:#f0fff4!important;text-shadow:0 3px 3px #092719!important}
+html.pitchB #dailyScreen .dc-stat .k{font:850 11px Inter,system-ui!important;letter-spacing:.6px!important;color:#b4d6bf!important}
+html.pitchB #dailyScreen .dc-clues{gap:7px!important;margin-top:18px!important}
+html.pitchB #dailyScreen .dc-clue{background:linear-gradient(165deg,#fafffb,#d7eddf)!important;color:#163b27!important;border:1px solid #f0fff3!important;box-shadow:0 3px #749d83!important;border-radius:11px!important;min-height:46px!important;font:850 15px/1.2 Inter,system-ui!important;letter-spacing:0!important}
+html.pitchB #dailyScreen .dc-clue.locked{background:#21473444!important;color:#c2dac9!important;border:1px dashed #8eb39b!important;box-shadow:none!important;opacity:1!important;font:700 13px Inter,system-ui!important}
+html.pitchB #dailyScreen .dc-clue img.cb{width:33px!important;height:33px!important}
+html.pitchB #dailyScreen .dc-clue .cbt{display:none!important}
+html.pitchB #dailyScreen .dc-guess{font:800 14px Inter,system-ui!important;color:#f7cdcf!important;background:#592b3482!important;border:1px solid #b4717b!important;min-height:34px;display:flex;align-items:center;border-radius:10px!important}
+html.pitchB #dailyScreen .dc-chain{margin:12px 0 15px!important}
+html.pitchB #dailyScreen .dc-node{background:linear-gradient(160deg,#1b3e2d,#0d291e)!important;border:1px solid #a9d1b6!important;border-radius:12px!important;padding:12px 14px!important;box-shadow:0 3px #0b2a1b!important;font:900 18px Inter,system-ui!important;color:#fff!important}
+html.pitchB #dailyScreen .dc-node.end{border-left:5px solid #a9d8bb!important}
+html.pitchB #dailyScreen .dc-node.you{background:linear-gradient(160deg,#fff,#d7eddd)!important;border:1px solid #f5fff7!important;box-shadow:0 3px #759a81!important;color:#103522!important}
+html.pitchB #dailyScreen .dc-node small{font:800 11px Inter,system-ui!important;color:#a9d1b7!important;white-space:nowrap}
+html.pitchB #dailyScreen .dc-node.you small{color:#3b7653!important}
+html.pitchB #dailyScreen .dc-link{background:transparent!important;color:#f4fff6!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:9px 7px!important;min-height:37px;gap:5px!important;text-align:center;justify-content:center;font:800 13px/1.2 Inter,system-ui!important;max-width:95%;flex-wrap:wrap}
+html.pitchB #dailyScreen .dc-link img.cb{width:30px!important;height:30px!important}
+html.pitchB #dailyScreen .dc-link .cbt{display:none!important}
+html.pitchB #dailyScreen .dc-link.todo{border:1px dashed #95b4a1!important;border-radius:12px!important;color:#bddcc9!important;background:#173e2b44!important;font:750 13px/1.2 Inter,system-ui!important;padding:11px 14px!important;margin:9px auto!important;max-width:96%}
+html.pitchB #dailyScreen #dcGive{background:linear-gradient(165deg,#f8757e,#db3b50 58%,#a71c33)!important;color:#fff!important;border:1px solid #ffb5bc!important;box-shadow:inset 0 1px #fff5,0 4px #7b2131!important}
+html.pitchB #dailyScreen .dc-result{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:12px 3px 6px!important;margin-top:12px!important}
+html.pitchB #dailyScreen .dc-result .rt{font:900 clamp(23px,6vw,31px)/1.15 Inter,system-ui!important;color:#f4fff7!important;text-shadow:0 2px 3px #071c12!important;animation:none!important}
+html.pitchB #dailyScreen .dc-result .dc-score{font:900 37px Inter,system-ui!important;color:#86edaa!important;line-height:1.1!important}
+html.pitchB #dailyScreen .dc-result .dc-score small{font:800 14px Inter,system-ui!important;color:#b8dbc4!important}
+@media(prefers-reduced-motion:reduce){html.pitchB #dailyScreen *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 /* ═══════════════════════════════════════════════════════════════════════════════
    pitchB — SHARED INTERFACE (VAR Room, Auth, Friends, Notifications, How to Play)
    ═══════════════════════════════════════════════════════════════════════════════ */
@@ -2145,44 +2197,67 @@ html.pitchB .eg-mc .eg-mc-btn{
   box-shadow:0 3px 0 #57976e,0 6px 0 #1e5135 !important;
 }
 
-/* Gameplay */
-html.pitchB .eg-turn-badge.p1{
-  border-color:#e8b923 !important;color:#e8b923 !important;
-  background:rgba(25,62,44,0.85) !important;
-}
-html.pitchB .eg-turn-badge.p2{
-  border-color:#60a5fa !important;color:#60a5fa !important;
-  background:rgba(25,62,44,0.85) !important;
-}
-html.pitchB .eg-score-box{
-  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
-  border:2px solid #4a7a5c !important;border-radius:12px !important;
-}
-html.pitchB .eg-score-box.active-player{border-color:#e8b923 !important;}
-html.pitchB .eg-score-name{color:#9bb5a6 !important;}
-html.pitchB .eg-score-num{color:#eaffed !important;}
-html.pitchB .eg-input-wrap{
-  background:#102d1d !important;border-color:#4a7a5c !important;border-radius:12px !important;
-}
-html.pitchB .eg-input-wrap:focus-within{border-color:#9ce1b6 !important;}
-html.pitchB .eg-input{color:#eaffed !important;}
-html.pitchB .eg-input::placeholder{color:#7a9f88 !important;}
-html.pitchB .eg-named-chip{
-  background:rgba(25,62,44,0.75) !important;border-color:#4a7a5c !important;color:#d6ecdf !important;
-}
-html.pitchB .eg-named-chip.p1{border-color:rgba(232,185,35,0.5) !important;color:#e8b923 !important;}
-html.pitchB .eg-named-chip.p2{border-color:rgba(96,165,250,0.5) !important;color:#60a5fa !important;}
-html.pitchB .eg-giveup-btn{
-  background:linear-gradient(#4a2222,#2a1414) !important;color:#f87171 !important;
-  border:1px solid #6b2a2a !important;border-radius:10px !important;
-  box-shadow:0 3px 0 #3a1515,0 6px 0 #1a0808 !important;
-}
-html.pitchB .eg-timer-track{stroke:#2a5a3e !important;}
-html.pitchB .eg-timer-num{color:#eaffed !important;}
+/* Name entry */
+html.pitchB #egNameEntry .eg-ne-input{font:750 16px Inter,system-ui!important;color:#fff!important;border-radius:14px!important}
+html.pitchB #egNameEntry .eg-ne-input.p1{border:2px solid #f0a6af!important}
+html.pitchB #egNameEntry .eg-ne-label.p1{color:#f0a6af!important}
+html.pitchB #egNameEntry .eg-ne-input.p2{border:2px solid #a6d2ff!important}
+html.pitchB #egNameEntry .eg-ne-label.p2{color:#a6d2ff!important}
+html.pitchB #egNameEntry .eg-ne-go{background:linear-gradient(165deg,#6adc98,#209f58 52%,#106638)!important;color:#fff!important;border:1px solid #c1f5d1!important;box-shadow:inset 0 2px #e6ffecbb,0 4px #0d4c2a,0 7px #082c1b!important;font:850 18px Inter,system-ui!important}
 
-/* Game over */
-html.pitchB .eg-gameover{color:#eaffed !important;}
-html.pitchB .eg-see-missing-btn{color:#9ce1b6 !important;border-color:#2d6b3e !important;}
+/* Category header in-game */
+html.pitchB #elGrandeGame .eg-preview-category{font:900 clamp(22px,5vw,26px)/1.15 Inter,system-ui!important;color:#f4fff8!important;text-align:center;letter-spacing:0;margin:4px auto 18px}
+
+/* Gameplay */
+html.pitchB #elGrandeGame .eg-game-header{margin-bottom:8px!important;align-items:center!important}
+html.pitchB #elGrandeGame #egTurnBadge{font:850 17px Inter,system-ui!important;background:none!important;border:0!important;box-shadow:none!important;color:#f6fff9!important;padding:3px 0!important;letter-spacing:0!important}
+html.pitchB #elGrandeGame #egTurnBadge.p1{color:#ffabb6!important}
+html.pitchB #elGrandeGame #egTurnBadge.p2{color:#aad6ff!important}
+html.pitchB #elGrandeGame .eg-timer-ring{width:74px!important;height:74px!important}
+html.pitchB #elGrandeGame .eg-timer-num{font:900 25px Inter,system-ui!important;color:#fff!important}
+html.pitchB #elGrandeGame .eg-score-row{gap:20px!important;margin-bottom:16px!important}
+html.pitchB #elGrandeGame .eg-score-box{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:6px 10px!important}
+html.pitchB #elGrandeGame #egPlayerLabel1{color:#ffabb6!important;font:900 clamp(15px,4.1vw,19px)/1.2 Inter,system-ui!important;letter-spacing:1px!important}
+html.pitchB #elGrandeGame #egPlayerLabel2{color:#aad6ff!important;font:900 clamp(15px,4.1vw,19px)/1.2 Inter,system-ui!important;letter-spacing:1px!important}
+html.pitchB #elGrandeGame .eg-score-num{font-size:3rem!important;line-height:1.05!important;color:#f4fff8!important;text-shadow:0 3px #092417!important}
+html.pitchB #elGrandeGame #egScore1Box.active-player{border-bottom:3px solid #ef8797!important}
+html.pitchB #elGrandeGame #egScore2Box.active-player{border-bottom:3px solid #84c6ff!important}
+html.pitchB #elGrandeGame #egInputWrap{background:#102f21!important;border:1.5px solid #a4cdb0!important;border-radius:14px!important;padding:8px!important;box-shadow:0 2px #39684a!important}
+html.pitchB #elGrandeGame #egInputWrap.correct{border-color:#78f0a0!important}
+html.pitchB #elGrandeGame #egInput{background:transparent!important;border:0!important;font:700 16px Inter,system-ui!important;color:#fff!important;letter-spacing:0!important;padding:9px 5px!important}
+html.pitchB #elGrandeGame .eg-submit-btn{font:850 14px Inter,system-ui!important;min-height:44px!important;border-radius:12px!important}
+html.pitchB .eg-timer-track{stroke:#2a5a3e !important;}
+html.pitchB .eg-input::placeholder{color:#7a9f88 !important;}
+
+/* Answer chips — larger names and goal totals */
+html.pitchB #elGrandeGame .eg-named-cols{gap:8px!important;margin:13px 0 14px!important}
+html.pitchB #elGrandeGame .eg-named-col{gap:7px!important}
+html.pitchB #elGrandeGame .eg-named-chip:not(.eg-missed){background:linear-gradient(#fff,#d8eadd)!important;border:1px solid #effff4!important;border-radius:9px!important;color:#113524!important;font:900 clamp(16px,4.6vw,20px)/1.12 Inter,system-ui!important;letter-spacing:0!important;text-shadow:none!important;padding:9px 5px!important;box-shadow:0 3px #709780!important;min-height:56px;overflow-wrap:anywhere}
+html.pitchB #elGrandeGame .eg-named-chip.p1{border-left:5px solid #e35b70!important}
+html.pitchB #elGrandeGame .eg-named-chip.p2{border-left:5px solid #569ee1!important}
+html.pitchB #elGrandeGame .eg-named-chip>div{font:850 clamp(14px,3.9vw,17px)/1.15 Inter,system-ui!important;opacity:1!important;color:#29563b!important;margin-top:4px!important}
+
+/* Give Up + Categories buttons */
+html.pitchB #elGrandeGame #egGiveUpBtn{background:linear-gradient(165deg,#f76c78,#df3b50 58%,#a51f34)!important;color:#fff!important;border:1px solid #ffb7c0!important;box-shadow:inset 0 1px #fff6,0 4px #851b2d,0 7px 9px #0007!important;font:850 15px Inter,system-ui!important;max-width:210px!important;min-height:46px!important}
+html.pitchB #elGrandeGame>button[onclick='showElGrandeMenu()']{background:linear-gradient(165deg,#254f39,#122e22)!important;color:#e9fff2!important;border:1px solid #b2d6be!important;box-shadow:inset 0 1px #d8f8de55,0 4px #0b281c!important;max-width:210px!important;min-height:46px!important}
+
+/* End state — hide stale header/scores/outside Categories */
+html.pitchB #elGrandeGame.fup-ended .eg-game-header,html.pitchB #elGrandeGame.fup-ended .eg-score-row,html.pitchB #elGrandeGame.fup-ended>button[onclick='showElGrandeMenu()']{display:none!important}
+
+/* Game over panel */
+html.pitchB #elGrandeGame #egGameover{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:14px 4px!important;animation:none!important}
+html.pitchB #elGrandeGame #egGameover>div:first-child{font:900 30px/1.15 Inter,system-ui!important;color:#f5fff7!important;text-shadow:0 3px 3px #071c13!important;margin-bottom:8px!important}
+html.pitchB #elGrandeGame #egGameover>div:nth-child(2){font:850 17px Inter,system-ui!important;color:#d8f6e3!important;margin-bottom:12px!important}
+html.pitchB #elGrandeGame #egGameover>div:nth-child(3){margin:8px auto 14px!important;gap:32px!important}
+html.pitchB #elGrandeGame #egGameover>div:nth-child(3)>div:first-child>div:first-child{color:#ffabb6!important;font:900 16px Inter,system-ui!important;letter-spacing:.5px!important}
+html.pitchB #elGrandeGame #egGameover>div:nth-child(3)>div:last-child>div:first-child{color:#aad6ff!important;font:900 16px Inter,system-ui!important;letter-spacing:.5px!important}
+html.pitchB #elGrandeGame #egGameover>div:nth-child(3)>div>div:last-child{color:#fff!important;font-size:2.85rem!important;line-height:1.1!important}
+html.pitchB #elGrandeGame #egGameover>button{display:block!important;width:min(100%,280px)!important;margin:9px auto!important;min-height:46px!important;border-radius:13px!important;font:850 16px Inter,system-ui!important;letter-spacing:0!important}
+html.pitchB #elGrandeGame #egGameover>button[onclick^='startElGrande']{background:linear-gradient(165deg,#6ede9e,#229b56 52%,#0e6b37)!important;color:#fff!important;border:1px solid #baf4cc!important;box-shadow:inset 0 1px #e6ffebbb,0 4px #0c4d2c,0 7px #092e1c!important}
+html.pitchB #elGrandeGame #egGameover>button[onclick='showElGrandeMenu()']{background:linear-gradient(165deg,#254f39,#102c21)!important;color:#f1fff6!important;border:1px solid #b2d6be!important;box-shadow:inset 0 1px #d8f8de55,0 4px #0b281c!important}
+html.pitchB #elGrandeGame #egSeeMissingBtn{font:800 14px Inter,system-ui!important;color:#e1ffe9!important;border:1px solid #a5cbb2!important;border-radius:12px!important;min-height:44px!important;padding:9px 14px!important;margin-top:5px!important;background:#163d2b!important}
+
+@media(max-width:360px){html.pitchB #elGrandeGame .eg-named-chip:not(.eg-missed){font-size:15px!important;padding:8px 4px!important}html.pitchB #elGrandeGame .eg-named-chip>div{font-size:13px!important}}
 
 /* ═══════════════════════════════════════════════════════════════════════════════
    pitchB — TOP 10
