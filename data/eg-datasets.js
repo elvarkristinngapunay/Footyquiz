@@ -4,6 +4,13 @@
 // awaiting data.
 const EG_GROUPS = [
   {
+    id:'stadiums', name:'Stadiums', icon:'🏟️',
+    desc:'Name the grounds',
+    quizzes:[
+      {key:'stadiums', icon:'🏟️', desc:'20 Premier League grounds + 21 World Cup final venues · 41 stadiums'},
+    ]
+  },
+  {
     id:'world-cup', name:'World Cup', icon:'🌍',
     desc:'Goals, nations & glory at the World Cup',
     quizzes:[
@@ -17,7 +24,7 @@ const EG_GROUPS = [
   },
   {
     id:'champions-league', name:'Champions League / European Football', icon:'🏆',
-    desc:'Europe’s biggest club stages',
+    desc:'Europe\'s biggest club stages',
     quizzes:[
       {key:'cl_scorers', icon:'🏆', desc:'1992/93 to present · 70+ players'},
       {key:'cl_top_scorers', icon:'⚽', desc:'All-time top 30 scorers in CL / European Cup history'},
@@ -26,7 +33,7 @@ const EG_GROUPS = [
   },
   {
     id:'premier-league', name:'Premier League', icon:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',
-    desc:'England’s top flight',
+    desc:'England\'s top flight',
     quizzes:[
       {key:'pl_100_goals',      icon:'⚽', desc:'Every player with 100+ Premier League goals · 35 players'},
       {key:'pl_golden_boot',    icon:'👟', desc:'Every PL season top scorer · 26 players'},
@@ -36,7 +43,7 @@ const EG_GROUPS = [
   },
   {
     id:'transfers', name:'Transfers', icon:'💰',
-    desc:'Football’s biggest money moves',
+    desc:'Football\'s biggest money moves',
     quizzes:[
       {key:'hundred_million', icon:'💰', desc:'Name every player transferred for €100M or more · 19 players'},
       {key:'klopp_signings',  club:'Liverpool',        manager:'Jürgen Klopp',   desc:'Every first-team signing under Klopp who played a game · 31 players'},
@@ -46,16 +53,17 @@ const EG_GROUPS = [
     ]
   },
   {
-    id:'ballon-dor', name:'Ballon d’Or', icon:'⭐',
-    desc:'Football’s individual greats',
+    id:'ballon-dor', name:'Ballon d\'Or', icon:'⭐',
+    desc:'Football\'s individual greats',
     quizzes:[
       {key:'ballon_dor_winners', icon:'🥇', desc:'Every winner from 1956 to today · 48 players'},
-      {key:'ballon_dor_feminin', icon:'🏆', desc:'Every woman on the Ballon d’Or Féminin podium, 2018–2026 · 17 players'},
+      {key:'ballon_dor_feminin', icon:'🏆', desc:'Every woman on the Ballon d\'Or Féminin podium, 2018–2026 · 17 players'},
     ]
   },
 ];
 
 const EG_DATASETS = {
+  stadiums: {title:"Name the stadium — 20 Premier League grounds + 21 World Cup final venues",missingLabel:"stadiums",stadiumAnswers:true,players:[{"name": "American Express Stadium", "aliases": ["amex", "amex stadium", "american express community stadium", "falmer stadium"]}, {"name": "Anfield", "aliases": []}, {"name": "City Ground", "aliases": ["the city ground"]}, {"name": "Coventry Building Society Arena", "aliases": ["ricoh arena", "coventry arena"]}, {"name": "Craven Cottage", "aliases": []}, {"name": "Elland Road", "aliases": []}, {"name": "Emirates Stadium", "aliases": ["the emirates", "emirates"]}, {"name": "Etihad Stadium", "aliases": ["etihad", "city of manchester stadium"]}, {"name": "Gtech Community Stadium", "aliases": ["brentford community stadium", "gtech"]}, {"name": "Hill Dickinson Stadium", "aliases": ["everton stadium", "bramley moore dock stadium"]}, {"name": "MKM Stadium", "aliases": ["kc stadium", "kcom stadium"]}, {"name": "Old Trafford", "aliases": []}, {"name": "Portman Road", "aliases": []}, {"name": "Selhurst Park", "aliases": []}, {"name": "St James' Park", "aliases": ["st james park", "saint james park", "st james s park"]}, {"name": "Stamford Bridge", "aliases": []}, {"name": "Stadium of Light", "aliases": ["the stadium of light"]}, {"name": "Tottenham Hotspur Stadium", "aliases": []}, {"name": "Villa Park", "aliases": []}, {"name": "Vitality Stadium", "aliases": ["dean court"]}, {"name": "Estadio Centenario", "aliases": []}, {"name": "Stadio Nazionale del PNF", "aliases": ["stadio nazionale pnf", "stadio nazionale"]}, {"name": "Stade Olympique de Colombes", "aliases": ["stade de colombes", "olympic stadium colombes"]}, {"name": "Maracanã", "aliases": ["maracana stadium", "estadio do maracana"]}, {"name": "Wankdorf Stadium", "aliases": ["wankdorf"]}, {"name": "Råsunda Stadium", "aliases": ["rasunda", "rasunda stadium"]}, {"name": "Estadio Nacional (Santiago)", "aliases": ["estadio nacional santiago", "national stadium santiago"]}, {"name": "Original Wembley", "aliases": ["wembley", "wembley stadium", "old wembley", "original wembley stadium"]}, {"name": "Estadio Azteca", "aliases": ["azteca", "azteca stadium"]}, {"name": "Olympiastadion Munich", "aliases": ["munich olympiastadion", "olympic stadium munich", "munich olympic stadium"]}, {"name": "Estadio Monumental (Buenos Aires)", "aliases": ["estadio monumental buenos aires", "monumental buenos aires", "estadio mas monumental"]}, {"name": "Santiago Bernabéu", "aliases": ["bernabeu", "santiago bernabeu stadium", "estadio santiago bernabeu"]}, {"name": "Stadio Olimpico (Rome)", "aliases": ["stadio olimpico", "stadio olimpico rome", "rome olympic stadium"]}, {"name": "Rose Bowl", "aliases": ["rose bowl stadium"]}, {"name": "Stade de France", "aliases": []}, {"name": "International Stadium Yokohama", "aliases": ["nissan stadium", "yokohama international stadium", "yokohama stadium"]}, {"name": "Olympiastadion Berlin", "aliases": ["berlin olympiastadion", "olympic stadium berlin", "berlin olympic stadium"]}, {"name": "Soccer City", "aliases": ["fnb stadium", "first national bank stadium"]}, {"name": "Luzhniki Stadium", "aliases": ["luzhniki"]}, {"name": "Lusail Stadium", "aliases": ["lusail iconic stadium"]}, {"name": "MetLife Stadium", "aliases": ["metlife", "new york new jersey stadium"]}]},
   cl_scorers: {
     title: 'Champions League Final Goalscorers',
     missingLabel: 'goalscorers',
@@ -650,7 +658,7 @@ const EG_DATASETS = {
   },
 
   ballon_dor_winners: {
-    title: 'Ballon d’Or Winners',
+    title: 'Ballon d\'Or Winners',
     missingLabel: 'winners',
     // Every individual winner from 1956 to 2026. 2020 was not awarded. Harry Kane won the 70th edition (26 Oct 2026, London Palladium) — confirmed by ESPN, NPR, Yahoo Sports and Wikipedia.
     // Source: Transfermarkt / topendsports.com winners list.
@@ -707,7 +715,7 @@ const EG_DATASETS = {
   },
 
   ballon_dor_feminin: {
-    title: 'Ballon d’Or Féminin — The Podium',
+    title: 'Ballon d\'Or Féminin — The Podium',
     missingLabel: 'players',
     // Every woman who finished top 3 in the Ballon d'Or Féminin, 2018 to 2026 (2020 was not awarded).
     // Each year's top three checked against at least two sources (Wikipedia, topendsports.com, Goal, ESPN, Yahoo Sports, ballondor.com).

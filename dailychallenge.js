@@ -425,7 +425,12 @@
   const RENDER = { footle: renderFootle, line: renderLine, chain: renderChain, shl: renderShl, yo: renderYo, path: renderPath, fee: renderFee, stat: renderStat };
   // a full-marks puzzle gets a short burst of confetti (CSS only, switched off for people who asked for less motion)
   const confetti = () => Array.from({ length: 26 }, (_, i) => `<i class="dc-cf" style="left:${(i * 37 + 11) % 97}%;background:${['#ffe14d', '#fff', '#2de2ff', '#e11d74', '#4ade80'][i % 5]};animation-delay:${((i * 53) % 30) / 100}s"></i>`).join('');
-  const resultBox = (title, sub, score) => `<div class="dc-result">${score >= 100 ? confetti() : ''}<div class="rt">${esc(title)}</div><div class="sm">${sub}</div><div class="dc-score" style="margin-top:8px">+${score}<small> / 100</small></div><div class="dc-actions" style="margin-top:10px"><button class="dc-btn big" onclick="dcBackHome()">Continue ›</button></div></div>`;
+  const resultBox = (title, sub, score) => {
+    const won = score > 0;
+    const headColor = won ? '#4ade80' : '#f87171';
+    const subStyle = won ? 'font-size:1.1rem;color:#fff;font-weight:700;margin-top:6px;' : 'font-size:0.85rem;color:var(--bl-incard);font-weight:700;margin-top:2px;';
+    return `<div class="dc-result">${score >= 100 ? confetti() : ''}<div class="rt" style="color:${headColor};font-size:2.4rem;">${won ? '✅ ' : ''}${esc(title)}</div><div style="${subStyle}">${sub}</div><div class="dc-score" style="margin-top:8px">+${score}<small> / 100</small></div><div class="dc-actions" style="margin-top:10px"><button class="dc-btn big" onclick="dcBackHome()">Continue ›</button></div></div>`;
+  };
 
   // ── the screens ────────────────────────────────────────────────────────────────────────────────────────────────
   const SCREENS = ['landingScreen', 'higherOrLowerSection', 'elGrandeMenu', 'elGrandeGame', 'gameScreen', 'sxiScreen', 'mbScreen', 'top10Screen', 'careerScreen', 'closestWinsScreen', 'auctionScreen', 'catScreen'];
@@ -481,7 +486,7 @@
     c.textAlign = 'center';
     c.textAlign = 'center'; let fy = cardTop + cardH + 60;
     if (st.count) { c.fillStyle = '#06160d'; c.strokeStyle = '#fff'; c.lineWidth = 8; rrect(c, W / 2 - 250, fy, 500, 100, 50); c.fill(); c.stroke(); c.font = '56px ' + F; c.fillStyle = '#ffe14d'; c.fillText('\uD83D\uDD25 ' + st.count + ' DAY STREAK', W / 2, fy + 70); fy += 140; }
-    c.fillStyle = '#06160d'; c.font = '54px ' + F; c.fillText('FOOTBALL ROYAL', W / 2, fy + 50);
+    c.fillStyle = '#06160d'; c.font = '54px ' + F; c.fillText('FOOTBALL RALLY', W / 2, fy + 50);
     c.font = '32px Inter, Arial, sans-serif'; c.fillText(location.host + location.pathname.replace(/index\.html$/, ''), W / 2, fy + 100);
     return new Promise(res => cv.toBlob(res, 'image/png'));
   }
@@ -494,7 +499,7 @@
     $('dcCopy').onclick = async () => { msg.textContent = (await copy()) ? 'Copied — paste it anywhere!' : text; };
     $('dcShare').onclick = async () => {
       try {
-        const file = new File([await getBlob()], 'football-royal-daily.png', { type: 'image/png' });
+        const file = new File([await getBlob()], 'football-rally-daily.png', { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text }); return; }   // phones: WhatsApp, Instagram, Messages…
         const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
         msg.textContent = (await copy()) ? 'Card saved and text copied — paste them anywhere!' : 'Card saved.';

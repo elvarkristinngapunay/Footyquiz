@@ -39,7 +39,7 @@ const MONEYBALL_MANAGERS = [
       { player:'Ciro Immobile',            pos:'Centre-Forward',    from:'Torino',           fromLeague:'Serie A',       to:'Dortmund',  window:'Summer',  year:2014, fee:18.50  },
       { player:'Marco Reus',               pos:'Attacking Midfield',from:'Mönchengladbach',  fromLeague:'Bundesliga',    to:'Dortmund',  window:'Summer',  year:2012, fee:17.10  },
       { player:'Pierre-Emerick Aubameyang',pos:'Centre-Forward',    from:'Saint-Étienne',    fromLeague:'Ligue 1',       to:'Dortmund',  window:'Summer',  year:2013, fee:13.00  },
-      { player:'Kevin Kampl',              pos:'Central Midfield',  from:'Red Bull Salzburg', fromLeague:'Bundesliga',   to:'Dortmund',  window:'January', year:2015, fee:12.00  },
+      // removed from pool: { player:'Kevin Kampl', pos:'Central Midfield', from:'Red Bull Salzburg', fromLeague:'Bundesliga', to:'Dortmund', window:'January', year:2015, fee:12.00 },
     ]
   }
 
@@ -155,7 +155,7 @@ const MONEYBALL_MANAGERS = [
       { player:'Leandro Trossard',      pos:'Left Winger',        from:'Brighton',       fromLeague:'Premier League', to:'Arsenal', window:'January', year:2023, fee:30.50  },
       { player:'Jakub Kiwior',          pos:'Centre-Back',        from:'Spezia',         fromLeague:'Serie A',        to:'Arsenal', window:'January', year:2023, fee:23.50  },
       { player:'Takehiro Tomiyasu',     pos:'Right-Back',         from:'Bologna',        fromLeague:'Serie A',        to:'Arsenal', window:'Summer',  year:2021, fee:18.60  },
-      { player:'Albert Sambi Lokonga',  pos:'Central Midfield',   from:'Anderlecht',     fromLeague:'JPL',            to:'Arsenal', window:'Summer',  year:2021, fee:17.50  },
+      // removed from pool: { player:'Albert Sambi Lokonga', pos:'Central Midfield', from:'Anderlecht', fromLeague:'JPL', to:'Arsenal', window:'Summer', year:2021, fee:17.50 },
       { player:'Cristhian Mosquera',    pos:'Centre-Back',        from:'Valencia',       fromLeague:'LaLiga',         to:'Arsenal', window:'Summer',  year:2025, fee:20.00  },
       { player:'Christian Nørgaard',    pos:'Defensive Midfield', from:'Brentford',      fromLeague:'Premier League', to:'Arsenal', window:'Summer',  year:2025, fee:17.30  },
       { player:'Jorginho',              pos:'Defensive Midfield', from:'Chelsea',        fromLeague:'Premier League', to:'Arsenal', window:'January', year:2023, fee:11.30  },
@@ -239,7 +239,7 @@ const MONEYBALL_MANAGERS = [
       { player:'Lucas Moura',          pos:'Right Winger',       from:'PSG',            fromLeague:'Ligue 1',        to:'Tottenham',   window:'January', year:2018, fee:28.40  },
       { player:'Ryan Sessegnon',       pos:'Left-Back',          from:'Fulham',         fromLeague:'Championship',   to:'Tottenham',   window:'Summer',  year:2019, fee:27.00  },
       { player:'Serge Aurier',         pos:'Right-Back',         from:'PSG',            fromLeague:'Ligue 1',        to:'Tottenham',   window:'Summer',  year:2017, fee:25.00  },
-      { player:'Vincent Janssen',      pos:'Centre-Forward',     from:'AZ Alkmaar',     fromLeague:'Eredivisie',     to:'Tottenham',   window:'Summer',  year:2016, fee:22.00  },
+      // removed from pool: { player:'Vincent Janssen', pos:'Centre-Forward', from:'AZ Alkmaar', fromLeague:'Eredivisie', to:'Tottenham', window:'Summer', year:2016, fee:22.00 },
       { player:'Toby Alderweireld',    pos:'Centre-Back',        from:'Atlético Madrid',fromLeague:'LaLiga',         to:'Tottenham',   window:'Summer',  year:2015, fee:16.00  },
       { player:'Fernando Llorente',    pos:'Centre-Forward',     from:'Swansea',        fromLeague:'Premier League', to:'Tottenham',   window:'Summer',  year:2017, fee:15.10  },
 
@@ -312,7 +312,7 @@ const MONEYBALL_MANAGERS = [
       { player:'Lucas Chevalier',       pos:'Goalkeeper',        from:'Lille',          fromLeague:'Ligue 1',        to:'PSG',        window:'Summer',  year:2025, fee:55.00  },
       { player:'Kang-in Lee',           pos:'Attacking Midfield',from:'RCD Mallorca',   fromLeague:'LaLiga',         to:'PSG',        window:'Summer',  year:2023, fee:22.00  },
       { player:'Lucas Beraldo',         pos:'Centre-Back',       from:'São Paulo',      fromLeague:'Série A',        to:'PSG',        window:'January', year:2024, fee:20.00  },
-      { player:'Gabriel Moscardo',      pos:'Defensive Midfield',from:'Corinthians',    fromLeague:'Série A',        to:'PSG',        window:'January', year:2024, fee:20.00  },
+      // removed from pool: { player:'Gabriel Moscardo', pos:'Defensive Midfield', from:'Corinthians', fromLeague:'Série A', to:'PSG', window:'January', year:2024, fee:20.00 },
       { player:'Matvey Safonov',        pos:'Goalkeeper',        from:'Krasnodar',      fromLeague:'Premier Liga',   to:'PSG',        window:'Summer',  year:2024, fee:20.00  },
 
       // ── Barcelona (2014 – 2017) ────────────────────────────────────────────
@@ -454,6 +454,37 @@ const MONEYBALL_MANAGERS = [
 
   // ── Future managers / clubs go here, same structure ──────────────────────
   // { id:'ferguson', manager:'Sir Alex Ferguson', transfers:[ ... ] },
+
+  ,
+
+  {
+    id: 'legends',
+    manager: 'Legendary Transfers',
+    transfers: [
+      { player:'Cristiano Ronaldo',  pos:'Right Winger',       from:'Manchester United', fromLeague:'Premier League', to:'Real Madrid',    window:'Summer',  year:2009, fee:94.00  },
+      { player:'Zinédine Zidane',    pos:'Attacking Midfield', from:'Juventus',          fromLeague:'Serie A',        to:'Real Madrid',    window:'Summer',  year:2001, fee:77.50  },
+      { player:'Luís Figo',          pos:'Right Winger',       from:'Barcelona',         fromLeague:'LaLiga',         to:'Real Madrid',    window:'Summer',  year:2000, fee:60.00  },
+      { player:'Ronaldo Nazário',    pos:'Centre-Forward',     from:'Barcelona',         fromLeague:'LaLiga',         to:'Inter Milan',    window:'Summer',  year:1997, fee:19.50  },
+      { player:'Gianluigi Buffon',   pos:'Goalkeeper',         from:'Parma',             fromLeague:'Serie A',        to:'Juventus',       window:'Summer',  year:2001, fee:52.88  },
+      { player:'Ronaldinho',         pos:'Attacking Midfield', from:'PSG',               fromLeague:'Ligue 1',        to:'Barcelona',      window:'Summer',  year:2003, fee:32.25  },
+      { player:'Thierry Henry',      pos:'Centre-Forward',     from:'Arsenal',           fromLeague:'Premier League', to:'Barcelona',      window:'Summer',  year:2007, fee:24.00  },
+      { player:'Eric Cantona',       pos:'Centre-Forward',     from:'Leeds United',      fromLeague:'First Division', to:'Manchester United', window:'November', year:1992, fee:1.20  },
+      { player:'Neymar',             pos:'Left Winger',        from:'Santos',            fromLeague:'Série A',        to:'Barcelona',      window:'Summer',  year:2013, fee:88.20  },
+      { player:'Wayne Rooney',       pos:'Centre-Forward',     from:'Everton',           fromLeague:'Premier League', to:'Manchester United', window:'Summer', year:2004, fee:37.00  },
+      { player:'Rio Ferdinand',      pos:'Centre-Back',        from:'Leeds United',      fromLeague:'Premier League', to:'Manchester United', window:'Summer', year:2002, fee:46.00  },
+      { player:'Alan Shearer',       pos:'Centre-Forward',     from:'Blackburn Rovers',  fromLeague:'Premier League', to:'Newcastle United',  window:'Summer', year:1996, fee:20.00  },
+    ]
+  }
+
+  ,
+
+  {
+    id: 'summer2024',
+    manager: 'Summer 2024',
+    transfers: [
+      { player:'Orri Óskarsson',     pos:'Centre-Forward',     from:'FC Copenhagen',     fromLeague:'Superliga',      to:'Real Sociedad',  window:'Summer',  year:2024, fee:20.00  },
+    ]
+  }
 ];
 
 // ── Shared €100m+ deals ──────────────────────────────────────────────────────

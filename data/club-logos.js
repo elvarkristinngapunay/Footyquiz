@@ -196,4 +196,9 @@ const CLUB_LOGOS={
   'Deportivo La Coruña':'badges/deportivo.png',
   'Pro Vercelli':       'badges/pro-vercelli.png',
   'Nottingham Forest':  'https://en.wikipedia.org/wiki/Special:FilePath/Nottingham_Forest_F.C._logo.svg',
+
+  // Legendary / recent additions
+  'Blackburn Rovers':   'https://en.wikipedia.org/wiki/Special:FilePath/Blackburn_Rovers.svg',
+  'FC Copenhagen':      'https://en.wikipedia.org/wiki/Special:FilePath/FC_K%C3%B8benhavn.svg',
+  'Santos':             'https://en.wikipedia.org/wiki/Special:FilePath/Santos_FC_2024.svg',
 };

@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   FOOTBALL ROYAL — "Mow Pop" look.
+   FOOTBALL RALLY — "Mow Pop" look.
    Bright striped pitch, white die-cut borders, hard shadows, tilted stickers and
    slanted broadcast labels. Loaded after the main <style>, so it overrides it.
    Palette lives in the variables on :root below.
@@ -72,7 +72,10 @@ html .game-pick-btn,html .cw-submit-btn,html .eg-ne-go,
 html .cw-pass-btn,html .mb-guess-btn{
   background:var(--bl-btn-bg) !important;color:var(--bl-btn-fg) !important;border:var(--bl-btn-bd) !important;border-radius:var(--bl-btn-r) !important;
   font-family:'Anton',sans-serif;font-weight:400;font-size:1rem;letter-spacing:2px;transform:skewX(var(--bl-skew));box-shadow:var(--bl-btn-sh);
+  transition:transform 0.15s cubic-bezier(.34,1.56,.64,1),box-shadow 0.15s;
 }
+html .game-pick-btn:active,html .cw-submit-btn:active,html .eg-ne-go:active,
+html .cw-pass-btn:active,html .mb-guess-btn:active{animation:btnPop 0.35s cubic-bezier(.34,1.56,.64,1);}
 html .auc-pass-action-btn{
   background:var(--bl-ink);border:3px solid var(--bl-line);color:#fff;border-radius:var(--bl-btn-r);transform:skewX(var(--bl-skew));box-shadow:4px 4px 0 rgba(0,0,0,0.45);
 }
@@ -395,7 +398,9 @@ html .cw-btn-secondary{background:var(--bl-ink);color:#fff;border:3px solid #fff
 .dc-hero-badge{display:inline-block;font-family:'Anton',sans-serif;letter-spacing:3px;font-size:0.72rem;background:var(--bl-b);color:#fff;border:3px solid #fff;border-radius:4px;padding:2px 10px;transform:skewX(-8deg);}
 .dc-hero-title{font-family:'Anton',sans-serif;font-size:clamp(1.5rem,5vw,2.3rem);line-height:1.05;margin:8px 0 4px;color:#fff;text-transform:uppercase;letter-spacing:1px;}
 .dc-hero-sub{font-size:0.82rem;font-weight:700;color:var(--bl-incard);}
-.dc-hero-btn{flex-shrink:0;font-family:'Anton',sans-serif;letter-spacing:1px;font-size:1rem;background:var(--bl-a);color:var(--bl-ink);border:3px solid #fff;border-radius:999px;padding:12px 22px;box-shadow:3px 3px 0 rgba(0,0,0,0.5);cursor:pointer;white-space:nowrap;}
+.dc-hero-btn{flex-shrink:0;font-family:'Anton',sans-serif;letter-spacing:1px;font-size:1rem;background:var(--bl-a);color:var(--bl-ink);border:3px solid #fff;border-radius:999px;padding:12px 22px;box-shadow:3px 3px 0 rgba(0,0,0,0.5);cursor:pointer;white-space:nowrap;transition:transform 0.15s cubic-bezier(.34,1.56,.64,1),box-shadow 0.15s;}
+.dc-hero-btn:hover{transform:scale(1.06);box-shadow:4px 4px 0 rgba(0,0,0,0.5);}
+.dc-hero-btn:active{animation:btnPop 0.35s cubic-bezier(.34,1.56,.64,1);}
 @media(max-width:560px){.dc-hero{flex-wrap:wrap;padding:16px;}.dc-hero-art{font-size:2.4rem;}.dc-hero-btn{width:100%;}}
 /* the screen */
 .dc-eyebrow{font-family:'Anton',sans-serif;letter-spacing:4px;font-size:0.8rem;background:var(--bl-b);color:#fff;border:3px solid #fff;border-radius:4px;padding:3px 14px;transform:skewX(-8deg);box-shadow:3px 3px 0 rgba(0,0,0,0.4);}
@@ -456,7 +461,7 @@ html .cw-btn-secondary{background:var(--bl-ink);color:#fff;border:3px solid #fff
 .dc-msg:not(:empty){display:table;background:rgba(255,255,255,0.88);border-radius:999px;padding:3px 14px;margin:4px auto;}
 .dc-msg.bad:not(:empty){background:var(--dc-no);color:#fff;}
 .dc-result{width:100%;box-sizing:border-box;text-align:center;background:var(--bl-ink);border:3px solid #fff;border-radius:18px;box-shadow:4px 4px 0 rgba(2,50,22,0.6);padding:14px;margin:10px 0;}
-.dc-result .rt{font-family:'Anton',sans-serif;font-size:1.8rem;color:var(--bl-a);}
+.dc-result .rt{font-family:'Anton',sans-serif;font-size:1.8rem;color:var(--bl-a);animation:dcPop 0.4s cubic-bezier(.34,1.56,.64,1);}
 .dc-result .sm{font-size:0.85rem;color:var(--bl-incard);font-weight:700;margin-top:2px;}
 /* Footle */
 .dc-fh,.dc-fg-cells{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;width:100%;}
@@ -536,7 +541,8 @@ html .cw-btn-secondary{background:var(--bl-ink);color:#fff;border:3px solid #fff
 .cat-ic{grid-area:ic;font-size:3rem;line-height:1;filter:drop-shadow(3px 3px 0 rgba(0,0,0,0.5));}
 .cat-t{grid-area:t;font-family:'Anton',sans-serif;font-size:2rem;letter-spacing:1px;text-transform:uppercase;line-height:1;}
 .cat-s{grid-area:s;font-size:0.8rem;font-weight:700;color:var(--bl-incard);margin-top:3px;}
-.cat-n{grid-area:n;margin-top:12px;font-family:'Anton',sans-serif;letter-spacing:1px;font-size:0.95rem;background:var(--bl-a);color:var(--bl-ink);border:3px solid #fff;border-radius:999px;padding:6px 16px;justify-self:start;box-shadow:3px 3px 0 rgba(0,0,0,0.45);}
+.cat-n{grid-area:n;margin-top:12px;font-family:'Anton',sans-serif;letter-spacing:1px;font-size:0.95rem;background:var(--bl-a);color:var(--bl-ink);border:3px solid #fff;border-radius:999px;padding:6px 16px;justify-self:start;box-shadow:3px 3px 0 rgba(0,0,0,0.45);transition:transform 0.15s cubic-bezier(.34,1.56,.64,1),box-shadow 0.15s;}
+.cat-tile:active .cat-n{animation:btnPop 0.35s cubic-bezier(.34,1.56,.64,1);}
 .cat-modetag{position:absolute;bottom:14px;right:14px;z-index:3;font-family:'Anton',sans-serif;letter-spacing:1px;font-size:0.72rem;background:var(--bl-a);color:var(--bl-ink);border:3px solid #fff;border-radius:999px;padding:2px 10px;box-shadow:2px 2px 0 rgba(0,0,0,0.45);}
 
 /* Career Path, Moneyball, Stat Guess */
@@ -575,6 +581,7 @@ a.dc-btn{text-decoration:none;display:inline-block;}
 .dc-cardimg[hidden]{display:none;}
 
 /* ── motion in moderation: the picked card pops (right) or shakes (wrong), the banner drops in, full marks get confetti ── */
+@keyframes btnPop{0%{transform:scale(1)}30%{transform:scale(0.92)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 @keyframes dcPop{0%{transform:scale(1)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
 @keyframes dcShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
 @keyframes dcDrop{0%{transform:translateY(-10px);opacity:0}60%{transform:translateY(2px);opacity:1}100%{transform:none;opacity:1}}
@@ -623,3 +630,1844 @@ html #iceGameScreen div:has(> .mb-statbox){max-width:560px;margin-left:auto;marg
 @media(max-width:640px){.lang-ball{width:34px;height:34px;border-width:2px;box-shadow:2px 2px 0 rgba(0,0,0,0.5);}}
 .lang-menu .fb{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:2px 2px 0 rgba(0,0,0,0.5);overflow:hidden;position:relative;display:block;}
 .lang-menu button.on .fb{border-color:var(--bl-ink);}
+
+/* Football Rally corner brand */
+html .header{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px}
+html .rally-brand{justify-self:start;max-width:100%;display:inline-flex;align-items:center}
+html .rally-brand img{height:66px !important;width:auto;max-width:100%;object-fit:contain;display:block}
+html .rally-header-links,html .rally-header-controls{display:flex;align-items:center;gap:8px}
+html .rally-header-controls{justify-content:flex-end;white-space:nowrap}
+html .rally-brand:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+@media(max-width:760px){
+  html .header{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding-inline:12px}
+  html .rally-header-links{display:none}
+  html .rally-brand img{height:48px !important}
+  html .rally-header-controls{gap:6px}
+}
+
+/* ── 3D sticker treatment: everything that shows big Anton text ── */
+html .gwo-title,html .gtb-title,html .gtb-end-title,html .gtb-end-score,
+html .streak-big,html .hol-go-title,html .slot-header,
+html .eg-score-num,html .eg-mc-title,html .sxi-score-num{
+  -webkit-text-stroke:2px var(--bl-ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--bl-ink);
+}
+html .gtb-title,html .gwo-title{
+  font-style:italic;text-transform:uppercase;transform:skewX(var(--bl-skew)) rotate(-1deg);
+  -webkit-text-stroke:2.5px var(--bl-ink);text-shadow:4px 4px 0 var(--bl-ink);
+}
+html .gtb-eyebrow{color:var(--bl-loose) !important;}
+html .gtb-btn-primary{background:var(--bl-a) !important;color:var(--bl-ink) !important;border:3px solid #fff !important;border-radius:999px !important;box-shadow:3px 3px 0 rgba(2,50,22,0.6);font-weight:900;}
+html .gtb-btn-secondary{background:var(--bl-ink) !important;color:#fff !important;border:3px solid #fff !important;border-radius:999px !important;box-shadow:3px 3px 0 rgba(2,50,22,0.6);}
+html .hol-verdict,html .hol-pb{text-shadow:2px 2px 0 var(--bl-ink);}
+html .sxi-turn-badge{background:var(--bl-ink) !important;border:3px solid #fff !important;box-shadow:3px 3px 0 rgba(2,50,22,0.6);}
+html .sn-title,html .jm-title{
+  -webkit-text-stroke:2.5px var(--bl-ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--bl-ink);
+  font-style:italic;text-transform:uppercase;transform:skewX(var(--bl-skew)) rotate(-1deg);
+}
+html .sn-shirt-num,html .sn-slot-num,html .jm-player-name,html .jm-score-ring-num{
+  -webkit-text-stroke:2px var(--bl-ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--bl-ink);
+}
+html .sn-pick-card,html .sn-shirt,html .jm-club{
+  background:var(--bl-panel) !important;border:var(--bl-bw) solid var(--bl-line) !important;border-radius:var(--bl-r) !important;box-shadow:var(--bl-shadow);
+}
+html .sn-btn{background:var(--bl-a) !important;color:var(--bl-ink) !important;border:3px solid #fff !important;border-radius:999px !important;box-shadow:3px 3px 0 rgba(2,50,22,0.6);font-weight:900;}
+html .jm-btn{background:var(--bl-a) !important;color:var(--bl-ink) !important;border:3px solid #fff !important;border-radius:999px !important;box-shadow:3px 3px 0 rgba(2,50,22,0.6);font-weight:900;}
+html .sn-btn-sec{background:var(--bl-ink) !important;color:#fff !important;border:3px solid #fff !important;border-radius:999px !important;box-shadow:3px 3px 0 rgba(2,50,22,0.6);}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   pitchB — GREEN PITCH THEME
+   Modern football look: dark forest-green panels, muted borders, white clean
+   navigation with Inter font, raised 3D buttons. Applied when <html class="pitchB">.
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* ── Design tokens ── */
+html.pitchB{
+  --bl-ink:#0b2019;--bl-panel:#102a21;--bl-line:#bbdfc6;--bl-bw:2px;--bl-r:16px;--bl-tilt:0deg;--bl-skew:0deg;
+  --bl-a:#c7f7d8;--bl-b:#19513a;--bl-c:#b9ead0;--bl-loose:#d3eee0;--bl-incard:#cfdfd6;
+  --bl-nav:#d1f1e0;--bl-veil:rgba(1,16,9,.94);
+  --bl-hb:1px solid #d5eee0;--bl-shadow:0 3px 0 #4c9369,0 6px 0 #123c28,0 11px 19px #0008;
+  --bl-chip-bg:#173b2c;--bl-chip-fg:#e5faeb;--bl-chip-bd:1px solid #93bba5;
+  --bl-btn-bg:linear-gradient(#f3fff6,#9ce1b6);--bl-btn-fg:#0b2c1b;--bl-btn-bd:1px solid #f0fff3;--bl-btn-r:10px;
+  --bl-btn-sh:0 3px 0 #57976e,0 6px 0 #1e5135,0 9px 14px #0006;
+  --bl-banner-bg:#173b2c;--bl-banner-fg:#eaffed;--bl-banner-lbl:#c7f7d8;
+}
+html.pitchB,html.pitchB body{background:#123a27 !important;background-image:none !important;}
+
+/* ── Header: clean white buttons, Inter font ── */
+html.pitchB .header{
+  background:linear-gradient(180deg,#18241f,#0a140e) !important;
+  border-bottom:1px solid #d5eee0 !important;box-shadow:0 4px 20px #0007 !important;
+  height:68px !important;
+}
+html.pitchB .header img{height:52px !important;filter:none !important;}
+html.pitchB .header .nav-link,html.pitchB .header .auth-btn,html.pitchB .header .matchday-chip{
+  font-family:'Inter',sans-serif !important;font-weight:750 !important;font-size:.67rem !important;
+  letter-spacing:.45px !important;line-height:1.2 !important;
+  background:linear-gradient(180deg,#ffffff 0%,#f3f7f5 65%,#dbe6df 100%) !important;
+  color:#183525 !important;border:1px solid #fff !important;border-radius:9px !important;
+  box-shadow:0 2px 0 #b1c9ba,0 4px 8px #0007,inset 0 1px 0 #fff !important;
+  text-shadow:none !important;transform:none !important;padding:8px 12px !important;
+}
+html.pitchB .header .nav-link.active{
+  background:linear-gradient(#f8fffa,#daefde) !important;border-color:#c8eed3 !important;
+  color:#125131 !important;box-shadow:0 2px 0 #8ac39c,0 4px 9px #0008,inset 0 1px 0 #fff !important;
+}
+html.pitchB .header .auth-btn{padding:8px 11px !important;}
+html.pitchB .header .auth-btn svg{width:17px !important;height:17px !important;}
+html.pitchB .header .matchday-chip{color:#183525 !important;border-color:#fff !important;}
+html.pitchB .header .matchday-chip b{color:#183525 !important;font-family:'Inter',sans-serif !important;}
+html.pitchB .header .matchday-chip .dot{background:#2da959 !important;box-shadow:0 0 4px #78e398 !important;}
+html.pitchB .header svg{stroke:currentColor !important;}
+@media(max-width:760px){html.pitchB .header{height:58px !important;}html.pitchB .header img{height:42px !important;}}
+
+/* ── Landing: titles ── */
+html.pitchB .landing-eyebrow{
+  background:#173b2c !important;color:#d4f8e0 !important;border:1px solid #93bba5 !important;
+  box-shadow:0 3px 0 #082217 !important;transform:none !important;border-radius:12px !important;
+  font-family:'Inter',sans-serif !important;font-size:.72rem !important;letter-spacing:1.5px !important;
+}
+html.pitchB .landing-title{
+  font-style:italic !important;color:#fbfff9 !important;transform:none !important;
+  -webkit-text-stroke:0 !important;paint-order:normal !important;
+  text-shadow:0 2px #b5d2c0,0 4px #5e8970,0 7px #16402c,0 12px 15px #0009 !important;
+  line-height:1.06 !important;margin-bottom:16px !important;
+}
+html.pitchB .landing-title em{
+  background:linear-gradient(#e6ffed,#8ed2a9) !important;color:#132e20 !important;
+  border:1px solid #ecfff0 !important;border-radius:9px !important;padding:0 12px !important;
+  box-shadow:0 4px 0 #508966,0 7px 0 #183d2a,0 10px 14px #0009 !important;
+  text-shadow:none !important;display:inline-block !important;line-height:.95 !important;
+  vertical-align:baseline !important;font-size:inherit !important;transform:skewX(-5deg) !important;
+  -webkit-text-stroke:0 !important;
+}
+html.pitchB .landing-sub,html.pitchB .landing-sub em{color:#d6ecdf !important;background:none !important;padding:0 !important;}
+
+/* ── Category tiles (1v1 red/burgundy, solo navy-blue, daily green) ── */
+html.pitchB .cat-tile{
+  background:linear-gradient(150deg,#337c52,#20573a) !important;border:2px solid #c0e5ce !important;
+  border-radius:16px !important;box-shadow:0 4px 0 #123522,0 8px 16px #0009,inset 0 1px 0 #c8f7d866 !important;
+  transform:none !important;
+}
+html.pitchB .cat-tile:hover{transform:translateY(-2px) !important;}
+html.pitchB .cat-tile:first-child{
+  background:linear-gradient(145deg,#722936,#2f1623) !important;border-color:#e1aaa9 !important;
+  box-shadow:0 4px 0 #35151c,0 8px 16px #0008,inset 0 1px 0 #ffd4d080 !important;
+}
+html.pitchB .cat-tile:last-child{
+  background:linear-gradient(145deg,#1a4568,#10283e) !important;border-color:#91c7e3 !important;
+  box-shadow:0 4px 0 #0c263b,0 8px 16px #0008,inset 0 1px 0 #d8f4ff80 !important;
+}
+html.pitchB .cat-tile:first-child .cat-n{
+  background:linear-gradient(#fff4f3,#eeacb7) !important;color:#491924 !important;
+  border:1px solid #ffe9ed !important;box-shadow:0 4px 0 #a54c62,0 7px 0 #722a39 !important;border-radius:10px !important;
+}
+html.pitchB .cat-tile:last-child .cat-n{
+  background:linear-gradient(#f1fbff,#96d5f1) !important;color:#133752 !important;
+  border:1px solid #e5faff !important;box-shadow:0 4px 0 #518dae,0 7px 0 #1d557a !important;border-radius:10px !important;
+}
+html.pitchB .cat-n{
+  background:linear-gradient(#f3fff6,#9ce1b6) !important;color:#0b2c1b !important;
+  border:1px solid #f0fff3 !important;border-radius:10px !important;
+  box-shadow:0 3px 0 #57976e,0 6px 0 #1e5135,0 9px 14px #0006 !important;
+}
+html.pitchB .cat-s{color:#d6ecdf !important;}
+
+/* ── Game pick cards ── */
+html.pitchB .game-pick-card{
+  border-color:#a9c9b4 !important;border-width:2px !important;border-radius:16px !important;
+  box-shadow:0 4px 0 #224c32,0 7px 10px #0007 !important;transform:none !important;
+}
+html.pitchB .game-pick-card:nth-child(even){transform:none !important;}
+html.pitchB .game-pick-card:hover{transform:translateY(-4px) !important;}
+html.pitchB .game-pick-badge{
+  background:#143d29 !important;color:#e6fff0 !important;border:1px solid #9cc6aa !important;
+  border-radius:8px !important;transform:none !important;box-shadow:none !important;
+  font-family:'Inter',sans-serif !important;font-weight:700 !important;font-size:.65rem !important;
+  letter-spacing:1.5px !important;white-space:normal !important;
+}
+html.pitchB .game-pick-card:nth-child(4n+2) .game-pick-badge,
+html.pitchB .game-pick-card:nth-child(4n+3) .game-pick-badge,
+html.pitchB .game-pick-card:nth-child(4n) .game-pick-badge{background:#143d29 !important;color:#e6fff0 !important;}
+html.pitchB .game-pick-stat b{color:#c4f5d2 !important;}
+html.pitchB .game-pick-btn{
+  background:linear-gradient(#f3fff6,#9ce1b6) !important;color:#0b2c1b !important;
+  border:1px solid #f0fff3 !important;border-radius:10px !important;
+  box-shadow:0 3px 0 #57976e,0 6px 0 #1e5135,0 9px 14px #0006 !important;
+  transform:none !important;font-family:'Inter',sans-serif !important;font-weight:800 !important;
+  letter-spacing:1px !important;
+}
+
+/* ── Daily Challenge hero ── */
+html.pitchB .dc-hero{
+  background:linear-gradient(145deg,#214b35,#0a241a) !important;border:2px solid #a0cdb0 !important;
+  border-radius:16px !important;box-shadow:0 4px 0 #123522,0 8px 16px #0009,inset 0 1px 0 #c8f7d866 !important;
+  transform:none !important;
+}
+html.pitchB .dc-hero-badge{background:#142c20 !important;color:#d9f6e3 !important;border:1px solid #abcdb6 !important;border-radius:8px !important;transform:none !important;}
+html.pitchB .dc-hero-btn{
+  background:linear-gradient(#f3fff6,#9ce1b6) !important;color:#0b2c1b !important;
+  border:1px solid #f0fff3 !important;border-radius:10px !important;
+  box-shadow:0 4px 0 #57976e,0 7px 0 #1e5135,0 11px 14px #0006 !important;
+  transform:none !important;
+}
+html.pitchB .dc-hero-sub{color:#d6ecdf !important;}
+
+/* ── Global back button ── */
+html.pitchB #globalBackBtn{
+  background:linear-gradient(#f3fff6,#9ce1b6) !important;color:#0b2c1b !important;
+  border:1px solid #f0fff3 !important;border-radius:10px !important;
+  box-shadow:0 3px 0 #57976e,0 6px 0 #1e5135 !important;
+  transform:none !important;font-family:'Inter',sans-serif !important;font-weight:700 !important;letter-spacing:0 !important;
+}
+
+/* ── All primary action buttons ── */
+html.pitchB .jm-btn,html.pitchB .mb-guess-btn,html.pitchB .eg-submit-btn,html.pitchB .cw-submit-btn,
+html.pitchB .dc-btn,html.pitchB .sn-btn,html.pitchB .gtb-guess-btn,
+html.pitchB .t10-submit-btn,html.pitchB .auth-submit,html.pitchB .sxi-submit-btn,
+html.pitchB button[onclick*="cpSubmit"],html.pitchB button[onclick*="t10Submit"],
+html.pitchB button[onclick*="gtbSubmit"],html.pitchB button[onclick*="snSubmit"]{
+  background:linear-gradient(#f3fff6,#9ce1b6) !important;color:#0b2c1b !important;
+  border:1px solid #f0fff3 !important;border-radius:10px !important;
+  box-shadow:0 3px 0 #57976e,0 6px 0 #1e5135,0 9px 14px #0006 !important;
+  transform:none !important;
+}
+
+/* ── Panels, cards ── */
+html.pitchB #mbCard,html.pitchB .cw-question-card,html.pitchB .auc-highbid-box,
+html.pitchB .t10-league-card,html.pitchB .eg-category-card,html.pitchB .sxi-team-card,
+html.pitchB .sxi-cat-card,html.pitchB .sn-pick-card,html.pitchB .jm-club{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;border-color:#b5d5be !important;
+  box-shadow:0 4px #143b22,0 8px 15px #0008 !important;border-width:2px !important;
+}
+html.pitchB .jm-club-idx,html.pitchB .jm-hint,html.pitchB .jm-club-name.hidden,
+html.pitchB .ppos,html.pitchB .pnat{color:#c3e0c9 !important;}
+html.pitchB input,html.pitchB #mbInput,html.pitchB .cw-input,html.pitchB .auth-input{
+  background:#102d1d !important;color:#eaffed !important;border-color:#a0c8aa !important;
+}
+html.pitchB input::placeholder{color:#8aad94 !important;}
+
+/* ── Higher or Lower: title ── */
+html.pitchB .hero-title{
+  font-style:italic !important;transform:none !important;color:#f4fff7 !important;
+  -webkit-text-stroke:0 !important;paint-order:normal !important;
+  text-shadow:0 2px #c4ddcb,0 4px #6e987e,0 6px #153e25,0 9px 11px #0008 !important;
+  font-size:clamp(2.4rem,9vw,4.5rem) !important;line-height:1.1 !important;
+}
+html.pitchB .hero-title .green{
+  color:#f4fff7 !important;background:none !important;padding:0 4px !important;
+  text-shadow:0 2px #c4ddcb,0 4px #6e987e,0 6px #153e25,0 9px 11px #0008 !important;
+  -webkit-text-stroke:0 !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;
+}
+html.pitchB .hero-title .red{
+  background:linear-gradient(#e1ffeb,#a1dab5) !important;color:#112e20 !important;
+  border:1px solid #f2fff4 !important;border-radius:9px !important;padding:0 9px !important;
+  box-shadow:0 4px #4c9b69,0 7px #163b25,0 10px 15px #0009 !important;
+  text-shadow:none !important;-webkit-text-stroke:0 !important;
+}
+html.pitchB .hero-eyebrow{color:#bde5ce !important;text-shadow:0 2px 5px #0009 !important;}
+html.pitchB .hero-sub{color:#d6ecdf !important;}
+/* Hide the Global Leaderboard pill */
+html.pitchB #higherOrLowerSection .hero-pills{display:none !important;}
+
+/* ── HoL category cards ── */
+html.pitchB #higherOrLowerSection .card{
+  border:2px solid #c0e0c8 !important;background:linear-gradient(#193a28,#091d12) !important;
+  border-radius:16px !important;box-shadow:0 4px 0 #305c3e,0 7px 12px #0008 !important;
+}
+html.pitchB #higherOrLowerSection .hol-rand-btn{
+  border:2px solid #c0e0c8 !important;background:linear-gradient(#193a28,#091d12) !important;
+  border-radius:16px !important;box-shadow:0 4px 0 #305c3e,0 7px 12px #0008 !important;
+}
+html.pitchB #higherOrLowerSection .card-arrow-btn{
+  background:linear-gradient(#f4fff7,#b1d7bc) !important;color:#123827 !important;
+  border:1px solid #f2fff3 !important;box-shadow:0 2px 0 #5a9b72 !important;
+}
+@media(max-width:640px){
+  html.pitchB #higherOrLowerSection #menuScreen .grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important;}
+  html.pitchB #higherOrLowerSection .grid>.card{min-width:0 !important;min-height:128px !important;max-width:100% !important;}
+  html.pitchB #higherOrLowerSection .card .card-label{font-size:clamp(.85rem,3.8vw,1.1rem) !important;line-height:1.1;overflow-wrap:anywhere;}
+  html.pitchB #higherOrLowerSection .card .card-content{padding:9px !important;}
+}
+
+/* ── Streak section ── */
+html.pitchB .streak-section{
+  background:linear-gradient(145deg,#1b3e2d,#091d12) !important;border:2px solid #b1d5bd !important;
+  border-radius:16px !important;box-shadow:0 2px 0 #3c8253,0 6px 0 #0c4022,0 11px 22px #0009,inset 0 1px 0 #ddffd966 !important;
+}
+
+/* ── HoL play field: player cards ── */
+html.pitchB :is(#gameScreen,#woScreen,#wtScreen) .pcard{
+  background:linear-gradient(145deg,#193b29,#0c2319) !important;border:2px solid #bbdfc6 !important;
+  border-radius:18px !important;box-shadow:0 3px 0 #4c9369,0 6px 0 #123c28,0 11px 19px #0008,inset 0 1px 0 #eafff480 !important;
+  transform:none !important;
+}
+html.pitchB :is(#gameScreen,#woScreen,#wtScreen) .pcard:last-child{
+  border-color:#bbdfc6 !important;
+  box-shadow:0 3px 0 #4c9369,0 6px 0 #123c28,0 11px 19px #0008,inset 0 1px 0 #eafff480 !important;
+}
+html.pitchB :is(#gameScreen,#woScreen,#wtScreen) .pcard .pname{color:#f4fbff !important;text-shadow:0 2px 2px #030e29;}
+html.pitchB :is(#gameScreen,#woScreen,#wtScreen) .stat-num{color:#bff6ce !important;text-shadow:0 2px #76a984,0 4px #284831,0 6px 6px #0007 !important;}
+html.pitchB :is(#gameScreen,#woScreen,#wtScreen) .question-marks,
+html.pitchB :is(#gameScreen,#woScreen,#wtScreen) .stat-num.hidden-num{color:#b0d4bc !important;text-shadow:0 2px #436e50 !important;}
+html.pitchB :is(#gameScreen,#woScreen,#wtScreen) .vs{color:#e3fae8 !important;text-shadow:0 2px #467551,0 4px #132f21 !important;}
+html.pitchB :is(#gameScreen,#woScreen,#wtScreen) .mode-badge{
+  background:#0a3924 !important;border:1px solid #bbddc2 !important;color:#ddf8e7 !important;
+  box-shadow:0 3px 0 #071b0e !important;border-radius:999px !important;
+}
+html.pitchB :is(#gameScreen,#woScreen,#wtScreen) #scoreEl{color:#d4ffe0 !important;text-shadow:0 2px #76a984,0 4px #284831 !important;}
+html.pitchB :is(#gameScreen,#woScreen,#wtScreen) .mb-statbox{
+  background:linear-gradient(155deg,#193e2c,#0b2217) !important;border:2px solid #bbdfc6 !important;
+  border-radius:16px !important;
+}
+html.pitchB :is(#gameScreen,#woScreen,#wtScreen) .mp-eyebrow{color:#bde5ce !important;}
+
+/* ── HoL game title (in-game) ── */
+html.pitchB :is(#gameScreen,#woScreen,#wtScreen) .mp-hilo{
+  font-style:italic !important;transform:none !important;color:#f4fff7 !important;
+  -webkit-text-stroke:0 !important;text-shadow:0 2px #c4ddcb,0 4px #6e987e,0 6px #153e25,0 9px 11px #0008 !important;
+}
+html.pitchB :is(#gameScreen,#woScreen,#wtScreen) .mp-hilo span:first-child{
+  color:#f4fff7 !important;background:none !important;padding:0 4px !important;
+  text-shadow:0 2px #c4ddcb,0 4px #6e987e,0 6px #153e25,0 9px 11px #0008 !important;
+  -webkit-text-stroke:0 !important;
+}
+html.pitchB :is(#gameScreen,#woScreen,#wtScreen) .mp-hilo span:last-child{
+  background:linear-gradient(#e1ffeb,#a1dab5) !important;color:#112e20 !important;
+  border:1px solid #f2fff4 !important;border-radius:9px !important;padding:0 9px !important;
+  box-shadow:0 4px #4c9b69,0 7px #163b25,0 10px 15px #0009 !important;
+  text-shadow:none !important;-webkit-text-stroke:0 !important;
+}
+html.pitchB :is(#gameScreen,#woScreen,#wtScreen) .mp-hilo span:nth-child(2){
+  background:none !important;color:#f8fff8 !important;
+  text-shadow:0 2px #a5c8b0,0 4px #254d30 !important;-webkit-text-stroke:0 !important;padding:0 6px !important;
+}
+
+/* ── Higher / Lower buttons (raised 3D) ── */
+html.pitchB .btn-higher{
+  background:linear-gradient(#d2ffe1,#45c779) !important;color:#093f1f !important;
+  border:1px solid #e7fff0 !important;border-radius:14px !important;
+  box-shadow:0 3px #4fa673,0 6px #1e633a,0 9px 14px #0009 !important;
+  font-family:'Inter',sans-serif !important;font-weight:800 !important;letter-spacing:.5px !important;
+}
+html.pitchB .btn-lower{
+  background:linear-gradient(#ffd4d8,#ee596b) !important;color:#541827 !important;
+  border:1px solid #ffe7ec !important;border-radius:14px !important;
+  box-shadow:0 3px #d14d61,0 6px #871d33,0 9px 14px #0009 !important;
+  font-family:'Inter',sans-serif !important;font-weight:800 !important;letter-spacing:.5px !important;
+}
+html.pitchB .btn:active{transform:translateY(4px) !important;box-shadow:0 1px 0 #12376a !important;}
+
+/* ── Correct / Wrong flash states ── */
+html.pitchB :is(#gameScreen,#woScreen,#wtScreen) .pcard.flash-correct{
+  border-color:#74f5ad !important;
+  box-shadow:0 4px 0 #277d49,0 0 17px #52df866a,0 10px 15px #0006 !important;
+}
+html.pitchB :is(#gameScreen,#woScreen,#wtScreen) .pcard.flash-wrong{
+  border-color:#ff8995 !important;
+  box-shadow:0 4px 0 #983751,0 0 17px #fa667366,0 10px 15px #0006 !important;
+}
+html.pitchB :is(#gameScreen,#woScreen,#wtScreen) .stat-num.correct-num,
+html.pitchB :is(#gameScreen,#woScreen,#wtScreen) .hol-verdict.correct{
+  color:#9bffc5 !important;text-shadow:0 2px 0 #397a50 !important;
+}
+html.pitchB :is(#gameScreen,#woScreen,#wtScreen) .stat-num.wrong-num,
+html.pitchB :is(#gameScreen,#woScreen,#wtScreen) .hol-verdict.wrong{
+  color:#ffb4b9 !important;text-shadow:0 2px 0 #a1404f !important;
+}
+html.pitchB .hol-diff,html.pitchB .hol-go-lbl{color:#d3e8d8 !important;}
+html.pitchB .hol-go-title{color:#f4fff5 !important;}
+html.pitchB .hol-go-score{color:#ffb2b9 !important;text-shadow:0 2px #973848 !important;}
+html.pitchB .hol-verdict,html.pitchB .hol-pb{text-shadow:0 2px 0 #1a4028 !important;}
+
+/* ── Next / Play Again / Back to Menu ── */
+html.pitchB :is(#gameScreen,#woScreen,#wtScreen) #btnNext,
+html.pitchB :is(#gameScreen,#woScreen,#wtScreen) button[onclick*="startGame"]{
+  background:linear-gradient(#f3fff6,#9ce1b6) !important;color:#0b2c1b !important;
+  border:1px solid #f0fff3 !important;border-radius:11px !important;
+  box-shadow:0 3px #57976e,0 6px #1e5135,0 8px 12px #0007 !important;
+}
+html.pitchB :is(#gameScreen,#woScreen,#wtScreen) button[onclick*="goMenu"]{
+  background:#173e2b !important;color:#e5f5e8 !important;
+  border:1px solid #9ec5aa !important;box-shadow:0 3px 0 #0b271a !important;
+}
+
+/* ── Era picker (Legends / 2000s / Current) ── */
+html.pitchB #holChoose{background:rgba(3,10,6,.97) !important;}
+html.pitchB #holChoose [style*="color:#555"],html.pitchB #holChoose [style*="color:#888"]{color:#c4dfcc !important;}
+html.pitchB #holChoose button,html.pitchB .hol-opt{
+  background:linear-gradient(145deg,#193c29,#0d2418) !important;border:2px solid #bbdcc5 !important;
+  color:#effff3 !important;border-radius:16px !important;
+  box-shadow:0 4px 0 #255539,0 8px 15px #0007 !important;
+}
+html.pitchB #holChoose button:disabled{opacity:.45 !important;}
+html.pitchB .hol-opt:hover:not(:disabled),html.pitchB .hol-opt:active:not(:disabled){
+  background:linear-gradient(#e6ffed,#8ed2a9) !important;color:#132e20 !important;
+}
+html.pitchB .hol-opt-tx small{color:#c3e0c9 !important;}
+html.pitchB .hol-opt-tx em{color:#c7f7d8 !important;}
+
+/* ── Moneyball title: flat white Inter, NO extruded 3D ── */
+html.pitchB .mb-title{
+  font-family:'Inter',sans-serif !important;font-weight:850 !important;
+  color:#fff !important;-webkit-text-stroke:0 !important;paint-order:normal !important;
+  text-shadow:0 2px 8px rgba(0,0,0,0.4) !important;transform:none !important;
+  font-style:normal !important;font-size:clamp(2rem,8vw,3.2rem) !important;
+}
+html.pitchB .mb-eyebrow{color:#bde5ce !important;}
+html.pitchB #mbCard #mbPlayerName{
+  font-family:'Inter',sans-serif !important;font-weight:850 !important;
+  color:#fff !important;text-shadow:0 2px 6px rgba(0,0,0,0.3) !important;
+}
+/* Moneyball crests: clean transparent, no white holder */
+html.pitchB #mbFromBadge,html.pitchB #mbToBadge{
+  width:84px !important;height:84px !important;background:none !important;
+  border-radius:0 !important;padding:0 !important;object-fit:contain !important;
+}
+html.pitchB #mbFromBadge.crest-tall,html.pitchB #mbToBadge.crest-tall{
+  width:72px !important;height:100px !important;border-radius:0 !important;padding:0 !important;
+}
+html.pitchB #mbFeedback:not(:empty){
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;border:2px solid #b5d5be !important;
+  border-radius:16px !important;box-shadow:0 4px #143b22,0 8px 15px #0008 !important;
+}
+
+/* ── Moneyball: round fee for display (floating point fix) ── */
+
+/* ── Keyboard action bar ── */
+html.pitchB #kbBar{background:#0b2019 !important;border-top:2px solid #bbdfc6 !important;}
+html.pitchB #kbBar button{border:2px solid #bbdfc6 !important;}
+html.pitchB #kbBar button.primary{
+  background:linear-gradient(#f3fff6,#9ce1b6) !important;color:#0b2c1b !important;
+}
+
+/* ── Lang ball ── */
+html.pitchB .lang-ball{border-color:#bbdfc6 !important;background:#0b2019 !important;box-shadow:0 2px 0 #4c9369 !important;}
+html.pitchB .lang-menu{background:#0b2019 !important;border:2px solid #bbdfc6 !important;border-radius:14px !important;box-shadow:0 4px 0 #123c28 !important;}
+html.pitchB .lang-menu button:hover{background:#173e2b !important;}
+html.pitchB .lang-menu button.on{background:#c7f7d8 !important;color:#0b2019 !important;}
+
+/* ── Misc text overrides ── */
+html.pitchB .mp-sub,html.pitchB .sxi-title-pre,html.pitchB .sxi-sub,html.pitchB .hero-sub,
+html.pitchB .eg-sub,html.pitchB .eg-ne-sub,html.pitchB .footer{color:#c3e0c9 !important;}
+html.pitchB .jm-club.found{background:linear-gradient(#175c62,#0c434f) !important;}
+html.pitchB .jm-club.found .jm-club-name{color:#b0ffe8 !important;}
+
+/* ── Journeyman / Shirt Number / Guess the Badge titles (keep 3D but green-toned) ── */
+html.pitchB .jm-title,html.pitchB .sn-title,html.pitchB .gtb-title,html.pitchB .gwo-title{
+  -webkit-text-stroke:0 !important;paint-order:normal !important;transform:none !important;
+  text-shadow:0 2px #b5d2c0,0 4px #5e8970,0 7px #16402c,0 12px 15px #0009 !important;
+  color:#fbfff9 !important;
+}
+html.pitchB .jm-player-name,html.pitchB .jm-score-ring-num,
+html.pitchB .sn-shirt-num,html.pitchB .sn-slot-num{
+  -webkit-text-stroke:0 !important;text-shadow:0 2px #76a984,0 4px #284831 !important;
+}
+
+/* ── Kit improvements: subtle shading ── */
+html.pitchB .kit-svg{filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3));}
+html.pitchB .pcard .kit-svg .kit-body{filter:brightness(1.02) saturate(1.05);}
+
+/* ── Footer ── */
+html.pitchB .footer{color:#a0c5aa !important;}
+
+/* ── Game info box ── */
+html.pitchB .game-info-box{background:linear-gradient(145deg,#193e2c,#0b2217) !important;border:2px solid #b5d5be !important;border-radius:16px !important;}
+
+/* ── Phones: padding fix ── */
+@media(max-width:640px){
+  html.pitchB #woScreen,html.pitchB #wtScreen{padding-top:56px !important;}
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   pitchB — STARTING XI
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* ── SXI title ── */
+html.pitchB .sxi-title-pre{
+  font-family:'Inter',sans-serif !important;font-weight:700 !important;
+  color:#bde5ce !important;letter-spacing:3px !important;
+}
+html.pitchB .sxi-title{
+  font-style:italic !important;color:#fbfff9 !important;transform:none !important;
+  -webkit-text-stroke:0 !important;paint-order:normal !important;
+  text-shadow:0 2px #b5d2c0,0 4px #5e8970,0 7px #16402c,0 12px 15px #0009 !important;
+  line-height:1.06 !important;
+}
+html.pitchB .sxi-title span{
+  background:linear-gradient(#e6ffed,#8ed2a9) !important;color:#132e20 !important;
+  border:1px solid #ecfff0 !important;border-radius:9px !important;padding:0 12px !important;
+  box-shadow:0 4px 0 #508966,0 7px 0 #183d2a,0 10px 14px #0009 !important;
+  text-shadow:none !important;display:inline-block !important;line-height:.95 !important;
+  vertical-align:baseline !important;transform:skewX(-5deg) !important;
+  -webkit-text-stroke:0 !important;font-style:italic !important;
+}
+html.pitchB .sxi-sub{color:#c3e0c9 !important;}
+
+/* ── SXI category cards (competition list) ── */
+html.pitchB .sxi-cat-card{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;border-radius:16px !important;
+  box-shadow:0 4px 0 #123522,0 8px 15px #0008 !important;
+}
+html.pitchB .sxi-cat-card:hover{
+  border-color:#c8f7d8 !important;background:linear-gradient(145deg,#1f4f38,#0f2d1f) !important;
+  transform:translateY(-2px) !important;box-shadow:0 5px 0 #123522,0 9px 16px #0008 !important;
+}
+html.pitchB .sxi-cat-name{
+  font-family:'Inter',sans-serif !important;font-weight:800 !important;
+  color:#f4fff7 !important;letter-spacing:.5px !important;
+}
+html.pitchB .sxi-cat-count{color:#a0c5aa !important;}
+html.pitchB .sxi-cat-trophy{filter:drop-shadow(0 0 6px rgba(200,247,216,0.25)) !important;}
+
+/* ── SXI team cards (3-column grid) ── */
+html.pitchB .sxi-section-grid{gap:8px !important;}
+html.pitchB .sxi-team-card{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;border-radius:14px !important;
+  padding:10px 4px !important;
+  box-shadow:0 3px 0 #123522,0 6px 12px #0008 !important;
+}
+html.pitchB .sxi-team-card:hover{
+  border-color:#c8f7d8 !important;background:linear-gradient(145deg,#1f4f38,#0f2d1f) !important;
+  transform:translateY(-3px) !important;box-shadow:0 5px 0 #123522,0 9px 16px #0008 !important;
+}
+html.pitchB .sxi-team-name{
+  font-family:'Inter',sans-serif !important;font-weight:800 !important;
+  color:#f4fff7 !important;letter-spacing:.2px !important;font-size:0.78rem !important;
+  line-height:1.15 !important;
+}
+html.pitchB .sxi-team-year{color:#a0c5aa !important;font-weight:600 !important;font-size:0.62rem !important;}
+html.pitchB .sxi-team-opp{color:#8aad94 !important;font-size:0.56rem !important;}
+html.pitchB .sxi-team-card img{
+  filter:drop-shadow(0 0 8px rgba(200,247,216,0.2)) !important;
+}
+
+/* ── SXI team picker header ── */
+html.pitchB #sxiTeamPicker .mp-loose-btn{color:#a0c5aa !important;}
+html.pitchB #sxiTeamPicker .section-label{color:#c3e0c9 !important;}
+html.pitchB #sxiTeamPicker .mp-label{color:#8aad94 !important;}
+
+/* ── SXI mode choice overlay ── */
+html.pitchB #sxiModeChoice{background:var(--bl-veil) !important;}
+html.pitchB #sxiModeChoice .eg-mc-how{color:#8aad94 !important;}
+html.pitchB #sxiModeChoice .eg-mc-title{color:#f4fff7 !important;}
+html.pitchB #sxiModeChoice .eg-mc-btn{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;border-radius:16px !important;
+  box-shadow:0 4px 0 #123522,0 8px 15px #0008 !important;
+}
+html.pitchB #sxiModeChoice .eg-mc-btn:hover{
+  border-color:#c8f7d8 !important;background:linear-gradient(145deg,#1f4f38,#0f2d1f) !important;
+}
+html.pitchB #sxiModeChoice .eg-mc-bl{color:#f4fff7 !important;}
+html.pitchB #sxiModeChoice .eg-mc-bs{color:#a0c5aa !important;}
+html.pitchB #sxiModeChoice .eg-mc-bi{filter:grayscale(0.3) !important;}
+
+/* ── SXI type choice overlay (2-player: pressure vs lives) ── */
+html.pitchB #sxiTypeChoice{background:var(--bl-veil) !important;}
+html.pitchB #sxiTypeChoice .eg-mc-btn{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;border-radius:16px !important;
+  box-shadow:0 4px 0 #123522,0 8px 15px #0008 !important;
+}
+html.pitchB #sxiTypeChoice .eg-mc-btn:hover{
+  border-color:#c8f7d8 !important;
+}
+html.pitchB #sxiTypeChoice .eg-mc-bl{color:#f4fff7 !important;}
+html.pitchB #sxiTypeChoice .eg-mc-bs{color:#a0c5aa !important;}
+
+/* ── SXI name entry (2-player) ── */
+html.pitchB #sxiNameEntry .sxi-ne-input{
+  background:#102d1d !important;border-color:#a0c8aa !important;
+  color:#eaffed !important;
+}
+html.pitchB #sxiNameEntry .sxi-ne-input::placeholder{color:#8aad94 !important;}
+html.pitchB #sxiNameEntry .sxi-ne-input.p1{
+  border-color:#a0c8aa !important;color:#c7f7d8 !important;
+  background:rgba(74,222,128,0.06) !important;
+}
+html.pitchB #sxiNameEntry .sxi-ne-input.p2{
+  border-color:#91c7e3 !important;color:#b0dcf5 !important;
+  background:rgba(96,165,250,0.06) !important;
+}
+
+/* ── SXI pitch: keep existing mowing stripes, refine border ── */
+html.pitchB .sxi-pitch{
+  border:3px solid #b5d5be !important;border-radius:12px !important;
+  box-shadow:0 4px 0 #123522,0 8px 20px #0008,inset 0 0 40px rgba(0,0,0,0.15) !important;
+}
+html.pitchB .sxi-pitch-line{background:rgba(255,255,255,0.22) !important;}
+
+/* ── SXI position dots (unfound) ── */
+html.pitchB .sxi-pos-dot{
+  background:rgba(10,30,20,0.7) !important;border:2px solid rgba(180,210,190,0.3) !important;
+  color:rgba(180,210,190,0.5) !important;
+}
+/* ── SXI position dots (found — solo green, keep p1/p2 as-is) ── */
+html.pitchB .sxi-pos.filled-solo .sxi-pos-dot{
+  background:rgba(74,222,128,0.35) !important;border-color:#74f5ad !important;
+  box-shadow:0 0 12px rgba(74,222,128,0.5) !important;color:#74f5ad !important;
+}
+/* ── SXI position names: crisp white sans-serif ── */
+html.pitchB .sxi-pos-name{
+  font-family:'Inter',sans-serif !important;font-weight:700 !important;
+  color:#fff !important;background:rgba(10,30,20,0.75) !important;
+  border-radius:5px !important;text-shadow:none !important;
+  -webkit-text-stroke:0 !important;
+}
+html.pitchB .sxi-pos.filled-solo .sxi-pos-name{color:#c7f7d8 !important;}
+
+/* ── SXI input wrap ── */
+html.pitchB .sxi-input-wrap{
+  background:#102d1d !important;border:2px solid #a0c8aa !important;
+  border-radius:14px !important;
+}
+html.pitchB .sxi-input-wrap:focus-within{border-color:#74f5ad !important;}
+html.pitchB .sxi-input-wrap.correct{border-color:#74f5ad !important;}
+html.pitchB .sxi-input-wrap.wrong{border-color:#ff8995 !important;}
+html.pitchB .sxi-input{color:#eaffed !important;font-family:'Inter',sans-serif !important;font-weight:600 !important;}
+html.pitchB .sxi-input::placeholder{color:#6a9a7a !important;}
+
+/* ── SXI status text ── */
+html.pitchB .sxi-status{color:#74f5ad !important;}
+
+/* ── SXI score boxes (2-player) ── */
+html.pitchB .sxi-score-box{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #385d49 !important;border-radius:12px !important;
+}
+html.pitchB .sxi-score-box.active{border-color:#c7f7d8 !important;}
+html.pitchB .sxi-score-box.active.p2{border-color:#91c7e3 !important;}
+html.pitchB .sxi-score-name{color:#8aad94 !important;}
+html.pitchB .sxi-score-num{color:#f4fff7 !important;}
+
+/* ── SXI turn badge ── */
+html.pitchB .sxi-turn-badge{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #385d49 !important;color:#c3e0c9 !important;
+  font-family:'Inter',sans-serif !important;font-weight:700 !important;
+}
+html.pitchB .sxi-turn-badge.p1{border-color:#c7f7d8 !important;color:#c7f7d8 !important;}
+html.pitchB .sxi-turn-badge.p2{border-color:#91c7e3 !important;color:#b0dcf5 !important;}
+
+/* ── SXI timer ── */
+html.pitchB .sxi-timer-num{color:#f4fff7 !important;}
+html.pitchB .sxi-timer-label{color:#8aad94 !important;}
+html.pitchB .sxi-timer-bar{background:#1a3326 !important;}
+html.pitchB .sxi-timer-fill{background:#74f5ad !important;}
+html.pitchB .sxi-timer-fill.danger{background:#ff8995 !important;}
+
+/* ── SXI form badge ── */
+html.pitchB .sxi-form-badge{color:#8aad94 !important;}
+
+/* ── SXI team badge (above pitch during game) ── */
+html.pitchB #sxiTeamBadge{color:#f4fff7 !important;font-family:'Inter',sans-serif !important;font-weight:800 !important;}
+
+/* ── SXI end card ── */
+html.pitchB .sxi-end-card{
+  background:linear-gradient(145deg,#122e21,#091a10) !important;
+  border:2px solid #b5d5be !important;border-radius:20px !important;
+  box-shadow:0 4px 0 #0a2217,0 10px 24px #0008 !important;
+}
+html.pitchB .sxi-stars{filter:grayscale(0.3) brightness(1.2) !important;}
+
+/* ── SXI give-up button ── */
+html.pitchB #sxiScreen button[onclick*="sxiGiveUp"]{
+  background:#173e2b !important;color:#c3e0c9 !important;
+  border:1px solid #9ec5aa !important;border-radius:10px !important;
+  padding:8px 20px !important;box-shadow:0 3px 0 #0b271a !important;
+  font-weight:700 !important;letter-spacing:.5px !important;
+}
+
+/* ── SXI section label ── */
+html.pitchB #sxiScreen .section-label{color:#c3e0c9 !important;}
+
+/* ── SXI heart artwork ── */
+.sxi-heart{display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;transition:opacity 0.3s;}
+.sxi-heart.lost{opacity:0.2;}
+.sxi-heart svg{width:22px;height:20px;}
+
+/* ── SXI end card elements (base) ── */
+.sxi-end-score{font-family:'Anton',sans-serif;font-size:2.2rem;color:#fff;letter-spacing:2px;}
+.sxi-end-team{color:#555;font-size:0.78rem;margin-bottom:20px;}
+.sxi-end-perfect{color:#4ade80;font-weight:700;margin-bottom:14px;}
+.sxi-end-plabel{font-size:0.6rem;font-weight:700;color:#555;letter-spacing:2px;margin-bottom:4px;text-transform:uppercase;}
+.sxi-end-missed-label{font-size:0.6rem;font-weight:700;color:#333;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;}
+.sxi-end-missed-wrap{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:16px;}
+.sxi-end-missed-pill{background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.25);border-radius:7px;padding:4px 10px;font-size:0.7rem;color:#f87171;}
+.sxi-end-compete{background:var(--gold);color:#000;border:none;padding:14px 36px;border-radius:12px;font-family:'Anton',sans-serif;font-size:1.1rem;letter-spacing:2px;cursor:pointer;}
+.sxi-end-nav{background:none;border:1px solid #333;color:#aaa;padding:10px 20px;border-radius:10px;font-family:inherit;font-size:0.78rem;cursor:pointer;}
+.sxi-end-again{position:absolute;top:12px;right:12px;background:#4ade80;color:#000;border:none;padding:6px 12px;border-radius:8px;font-family:inherit;font-weight:800;font-size:0.68rem;cursor:pointer;letter-spacing:1px;}
+
+/* ── SXI end card pitchB overrides ── */
+html.pitchB .sxi-end-score{font-family:'Inter',sans-serif !important;font-weight:800 !important;color:#f4fff7 !important;}
+html.pitchB .sxi-end-team{color:#a0c5aa !important;}
+html.pitchB .sxi-end-perfect{color:#74f5ad !important;}
+html.pitchB .sxi-end-plabel{color:#8aad94 !important;}
+html.pitchB .sxi-end-missed-label{color:#8aad94 !important;}
+html.pitchB .sxi-end-missed-pill{
+  background:rgba(180,210,190,0.08) !important;border:1px solid rgba(180,210,190,0.25) !important;
+  color:#c3e0c9 !important;
+}
+html.pitchB .sxi-end-compete{
+  background:linear-gradient(#f3fff6,#9ce1b6) !important;color:#0b2c1b !important;
+  border:1px solid #f0fff3 !important;border-radius:12px !important;
+  box-shadow:0 3px 0 #57976e,0 6px 0 #1e5135,0 9px 14px #0006 !important;
+  font-family:'Inter',sans-serif !important;font-weight:800 !important;
+}
+html.pitchB .sxi-end-nav{
+  background:#173e2b !important;color:#e5f5e8 !important;
+  border:1px solid #9ec5aa !important;box-shadow:0 3px 0 #0b271a !important;
+  border-radius:10px !important;font-weight:700 !important;
+}
+html.pitchB .sxi-end-again{
+  background:linear-gradient(#f3fff6,#9ce1b6) !important;color:#0b2c1b !important;
+  border:1px solid #f0fff3 !important;border-radius:8px !important;
+  box-shadow:0 2px 0 #57976e !important;
+}
+
+/* Starting XI FINAL — free-standing kit reveal, no white box */
+html.pitchB #sxiTypeChoice{background:rgba(5,29,18,.95)!important;z-index:450!important;max-width:100vw!important;padding:50px 16px 24px!important}
+html.pitchB #sxiTypeChoice .eg-mc-btns{width:100%!important;max-width:360px!important;gap:12px!important}
+html.pitchB #sxiTypeChoice .eg-mc-btn{min-height:175px!important;box-shadow:inset 0 1px 0 #d4fbe17c,0 4px 0 #285e3e,0 8px 16px #0008!important}
+html.pitchB #sxiTypeChoice .eg-mc-bl{font:850 17px/1.15 Inter,system-ui!important;color:#eefdf3!important;letter-spacing:0!important}
+html.pitchB #sxiTypeChoice .eg-mc-bi svg{width:56px;height:56px;filter:drop-shadow(0 3px 4px #0007)}
+html.pitchB #sxiNameEntry .sxi-ne-input{font:750 1rem Inter,system-ui!important;color:#fff!important;border-radius:14px!important}
+html.pitchB #sxiNameEntry .sxi-ne-input.p1{border:2px solid #eea6ac!important}
+html.pitchB #sxiNameEntry .sxi-ne-input.p2{border:2px solid #a4d0ff!important}
+html.pitchB #sxiNameEntry button[onclick="sxiConfirmNames()"],html.pitchB #sxiEnd button.sxi-end-compete{background:linear-gradient(168deg,#64da97,#219653 42%,#126b39)!important;color:#fff!important;border:1px solid #b8f5ce!important;border-radius:15px!important;min-height:60px!important;width:min(100%,340px)!important;box-shadow:inset 0 2px 0 #e9ffedbb,0 5px #0f512c,0 8px #07321f,0 14px 18px #0008!important;font:850 19px/1.15 Inter,system-ui!important;letter-spacing:0!important;text-shadow:0 1px 2px #07351a!important}
+html.pitchB #sxiNameEntry button:not([onclick="sxiConfirmNames()"]),html.pitchB #sxiEnd button.sxi-end-nav,html.pitchB #sxiEnd button.sxi-end-again{background:linear-gradient(165deg,#214d37,#102d21)!important;color:#effff5!important;border:1px solid #a1c8ad!important;border-radius:13px!important;padding:11px 16px!important;min-height:42px!important;font:800 14px Inter,system-ui!important;box-shadow:inset 0 1px #c7f0d83c,0 4px #102a1b,0 7px #091a10!important}
+html.pitchB #sxiScoreRow .sxi-score-box{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;min-height:45px;padding:4px 10px!important}
+html.pitchB #sxiScoreRow .sxi-score-box.active{border-bottom:2px solid #eaffef!important}
+html.pitchB #sxiScoreRow #sxiSB0 .sxi-score-name{color:#f1a5ad!important}
+html.pitchB #sxiScoreRow #sxiSB1 .sxi-score-name{color:#aad6ff!important}
+html.pitchB #sxiTurnBadge{background:transparent!important;border:0!important;box-shadow:none!important;font:800 1rem Inter,system-ui!important;letter-spacing:0!important;margin:4px auto 8px!important;color:#e7fff0!important}
+html.pitchB #sxiPitch .sxi-pos-dot{color:#d2ebd7!important;border-color:#89bf96!important}
+html.pitchB #sxiEnd,html.pitchB #sxiEnd .sxi-end-card{background:transparent!important;border:0!important;box-shadow:none!important;padding:22px 10px!important}
+html.pitchB #sxiEnd .sxi-end-again{position:static!important;margin:14px auto 0!important;display:block!important}
+html.pitchB #sxiEnd .sxi-end-missed-pill{color:#e5f5e8!important;border-color:#83ac8e!important;background:#173b28!important}
+html.pitchB #sxiGame .sxi-pos.sxi-revealed .sxi-pos-dot{width:61px!important;height:61px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;position:relative;overflow:visible!important}
+html.pitchB #sxiGame .sxi-pos.sxi-revealed .sxi-pos-dot svg{width:61px!important;height:68px!important;display:block!important;filter:drop-shadow(0 3px 3px #0008)}
+html.pitchB #sxiGame .sxi-pos.sxi-revealed .sxi-pos-name{font:900 .96rem/1 Inter,system-ui!important;padding:2px 0 3px!important;background:transparent!important;color:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important;white-space:nowrap!important;text-shadow:0 2px 3px #092412,0 1px 2px #000!important}
+html.pitchB #sxiGame .sxi-pos.filled-p1.sxi-revealed .sxi-pos-name,
+html.pitchB #sxiGame .sxi-pos.filled-p2.sxi-revealed .sxi-pos-name{border-bottom:2px solid transparent!important;text-decoration:none!important}
+html.pitchB #sxiGame .sxi-pos.sxi-revealed .sxi-pos-dot.sxi-pop{animation:sxi-shirt-pop 520ms cubic-bezier(.2,.75,.28,1) both}
+@keyframes sxi-shirt-pop{0%{opacity:.72;transform:scale(.87);filter:drop-shadow(0 0 9px #fff)}38%{opacity:1;transform:scale(1.09);filter:drop-shadow(0 0 13px #d7ffe1)}100%{opacity:1;transform:scale(1);filter:none}}
+html.pitchB #sxiGame #sxiStatus{font:800 .9rem Inter,system-ui!important;color:#d8ffe3!important}
+html.pitchB #sxiGame button[onclick="sxiGiveUp()"]{background:linear-gradient(165deg,#f96e75,#de394c 55%,#a51c31)!important;color:#fff!important;border:1px solid #ffb7be!important;box-shadow:inset 0 1px #fff5,0 4px #851b2d,0 7px 10px #0007!important;font:850 .95rem Inter,system-ui!important;min-width:104px!important}
+@media(max-width:375px){html.pitchB #sxiGame .sxi-pos.sxi-revealed .sxi-pos-dot,html.pitchB #sxiGame .sxi-pos.sxi-revealed .sxi-pos-dot svg{width:51px!important;height:57px!important}html.pitchB #sxiGame .sxi-pos.sxi-revealed .sxi-pos-name{font-size:.82rem!important}}
+@media(max-width:640px){html.pitchB #sxiGame #sxiPitch{padding-bottom:95%!important;height:0!important;min-height:0!important}html.pitchB #sxiGame .sxi-input-wrap{min-height:48px!important}}
+@media(prefers-reduced-motion:reduce){html.pitchB #sxiGame .sxi-pos.sxi-revealed .sxi-pos-dot.sxi-pop{animation:none!important}html.pitchB #sxiNameEntry button,html.pitchB #sxiEnd button,html.pitchB #sxiTypeChoice button{transition:none!important;transform:none!important}}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   pitchB — SQUAD NUMBERS
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+html.pitchB .sn-squad-name{color:#eaffed !important;text-shadow:0 2px #1a3e28 !important;}
+html.pitchB .sn-squad-year{color:#9bb5a6 !important;}
+
+html.pitchB .sn-shirt{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;border-radius:18px !important;
+  box-shadow:0 6px 24px rgba(0,0,0,0.5),inset 0 1px 0 rgba(200,247,216,0.08) !important;
+}
+html.pitchB .sn-shirt-num{
+  color:#eaffed !important;
+  text-shadow:0 2px #76a984,0 4px #284831 !important;
+}
+
+html.pitchB .sn-slot{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:1px solid #3a6b4e !important;border-radius:12px !important;
+  box-shadow:0 2px 8px rgba(0,0,0,0.3) !important;
+}
+html.pitchB .sn-slot.active{
+  border-color:#e8b923 !important;
+  box-shadow:0 0 16px rgba(232,185,35,0.2) !important;
+}
+html.pitchB .sn-slot.correct{
+  border-color:#4ade80 !important;
+  background:linear-gradient(145deg,#143d28,#0a2a1a) !important;
+}
+html.pitchB .sn-slot.wrong{border-color:#ef4444 !important;}
+html.pitchB .sn-slot-num{
+  color:#e8b923 !important;
+  text-shadow:0 1px #3a2d08 !important;
+}
+html.pitchB .sn-slot-name{color:#eaffed !important;}
+html.pitchB .sn-slot-name.hidden{color:#2a4a38 !important;}
+
+html.pitchB .sn-grid{gap:6px !important;}
+
+html.pitchB .sn-btn-sec{
+  background:linear-gradient(180deg,#2a1414,#1a0a0a) !important;
+  border:1px solid #6b2a2a !important;color:#e88 !important;
+  box-shadow:0 3px 0 #1a0808,0 4px 12px rgba(0,0,0,0.3) !important;
+}
+
+html.pitchB .sn-pick-card .sn-squad-year{color:#9bb5a6 !important;}
+html.pitchB .sn-pick-name{color:#eaffed !important;text-shadow:0 1px #284831 !important;}
+html.pitchB .sn-pick-desc{color:#9bb5a6 !important;}
+
+/* score/progress boxes (inline-styled in HTML) */
+html.pitchB #snProgress{color:#eaffed !important;text-shadow:0 2px #76a984 !important;}
+html.pitchB #snInput{
+  background:#102d1d !important;border-color:#3a6b4e !important;
+  color:#eaffed !important;
+}
+html.pitchB .mp-eyebrow{color:#9bb5a6 !important;}
+
+/* stat boxes (PLAYER/SCORE) across games */
+html.pitchB .game-stat-box{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border-color:#b5d5be !important;
+  box-shadow:0 3px 12px rgba(0,0,0,0.4) !important;
+}
+html.pitchB .game-stat-label{color:#9bb5a6 !important;}
+html.pitchB .game-stat-val{color:#eaffed !important;text-shadow:0 1px #284831 !important;}
+
+/* 1v1 turn badge */
+html.pitchB .game-turn-badge-inner{
+  border-color:#b5d5be !important;color:#c8f7d8 !important;
+  background:rgba(181,213,190,0.08) !important;
+}
+
+/* score strip (shared CW/Auction/JM 1v1) */
+html.pitchB .cw-score-num{color:#eaffed !important;}
+
+/* pass screen inline overrides */
+html.pitchB #jmPassTitle{color:#eaffed !important;}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   pitchB — JOURNEYMAN
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+html.pitchB .jm-player-name{
+  color:#eaffed !important;
+  text-shadow:0 2px #1a3e28 !important;
+}
+html.pitchB .jm-hint{color:#9bb5a6 !important;}
+html.pitchB .jm-club-years{color:#9bb5a6 !important;}
+html.pitchB .jm-club-name.hidden{color:#2a4a38 !important;}
+
+html.pitchB .jm-score-ring{
+  border-color:#b5d5be !important;
+  box-shadow:0 0 20px rgba(181,213,190,0.15) !important;
+}
+html.pitchB .jm-score-ring-num{
+  color:#eaffed !important;
+  text-shadow:0 2px #76a984,0 4px #284831 !important;
+}
+
+html.pitchB .jm-club.found{
+  background:linear-gradient(145deg,#143d28,#0a2a1a) !important;
+  border-color:#4ade80 !important;
+}
+html.pitchB .jm-club.found .jm-club-name{color:#b5ffd4 !important;}
+html.pitchB .jm-club.found .jm-club-idx{color:#4ade80 !important;}
+
+html.pitchB .jm-btn:nth-of-type(2),
+html.pitchB #jmScreen .sn-btn-sec,
+html.pitchB .jm-giveup{
+  background:linear-gradient(180deg,#2a1414,#1a0a0a) !important;
+  border:1px solid #6b2a2a !important;color:#e88 !important;
+  box-shadow:0 3px 0 #1a0808,0 4px 12px rgba(0,0,0,0.3) !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   pitchB — JOURNEYMAN WHITE-CARD REVEAL + ATHLETIC FINAL
+   ═══════════════════════════════════════════════════════════════════════════════ */
+html.pitchB #jmScreen #jmPlayerName{font:900 clamp(1.75rem,7.8vw,2.7rem)/1.05 Inter,system-ui!important;letter-spacing:-.03em!important;text-shadow:0 3px 7px #0008!important;margin:8px 0 4px!important}
+html.pitchB #jmScreen #jm1v1P1Name,html.pitchB #jmScreen #jm1v1P2Name{font:800 .9rem Inter,system-ui!important;background:transparent!important}
+html.pitchB #jmScreen #jm1v1P1Score,html.pitchB #jmScreen #jm1v1P2Score{font:900 2.2rem/1 Inter,system-ui!important}
+html.pitchB #jmScreen #jm1v1P1Name{color:#f1a5ad!important}
+html.pitchB #jmScreen #jm1v1P2Name{color:#aad6ff!important}
+html.pitchB #jmScreen #jm1v1ScoreStrip .cw-score-strip{display:flex!important;gap:12px!important;justify-content:center!important;margin:0 0 14px!important}
+html.pitchB #jmScreen #jmFeedback{padding:9px 10px 12px!important;margin:4px 0 10px!important;border-bottom:1px solid #8dbea34e!important}
+html.pitchB #jmScreen #jmFeedback>div{font:900 1.25rem/1.1 Inter,system-ui!important;color:#f5fff7!important}
+html.pitchB #jmScreen #jmFeedback span{color:#c3dfcb!important}
+html.pitchB #jmScreen #jmClubs .jm-club{display:flex!important;align-items:center!important;gap:10px!important;min-height:53px!important;height:53px!important;padding:6px 12px!important;border-radius:13px!important;margin:7px 0!important;box-sizing:border-box!important;background:#d3ffe20a!important;border:1px solid #b7e5ca40!important;box-shadow:none!important}
+html.pitchB #jmScreen #jmClubs .jm-club .jm-club-idx{font:800 .86rem Inter,system-ui!important;color:#a8c5b2!important;width:22px;flex:none}
+html.pitchB #jmScreen #jmClubs .jm-club .jm-club-name.hidden{font:800 1rem Inter,system-ui!important;color:#a8c5b2!important}
+html.pitchB #jmScreen #jmClubs .jm-club.found:not(.jm-missed){background:linear-gradient(164deg,#fff 0%,#f7fff9 55%,#d6eae0 100%)!important;border:1px solid #fff!important;box-shadow:inset 0 1px #fff,0 4px #a6cbb8,0 7px #37674d,0 10px 11px #0006!important}
+html.pitchB #jmScreen #jmClubs .jm-club.found:not(.jm-missed) .jm-club-name{color:#122d20!important;text-shadow:none!important;font:900 1.05rem Inter,system-ui!important}
+html.pitchB #jmScreen #jmClubs .jm-club.found:not(.jm-missed) .jm-club-idx{color:#527664!important}
+html.pitchB #jmScreen #jmClubs .jm-club.found .jm-crest{width:39px!important;height:39px!important;object-fit:contain!important;flex:none;background:none!important;border:0!important;filter:drop-shadow(0 2px 1px #0003)}
+html.pitchB #jmScreen #jmClubs .jm-club.jm-missed{background:#d3ffe20a!important;border:1px solid #b7e5ca40!important;box-shadow:none!important}
+html.pitchB #jmScreen #jmClubs .jm-club.jm-missed .jm-club-name{color:#c4dace!important}
+html.pitchB #jmScreen #jmClubs .jm-club.jm-missed .jm-crest{filter:drop-shadow(0 0 2px #fff9) drop-shadow(0 2px 2px #0007)!important}
+html.pitchB #jmScreen #jmClubs .jm-club.found:not(.jm-missed) .jm-result-tag{color:#24613d!important}
+html.pitchB #jmScreen #jmClubs .jm-club .jm-result-tag{margin-left:auto;font:800 .7rem Inter,system-ui!important}
+html.pitchB #jmScreen .jm-missed .jm-result-tag{color:#bac9c0!important}
+html.pitchB #jmScreen #jmInputArea button{min-height:45px!important;border-radius:12px!important}
+html.pitchB #jmScreen #jmClubs .jm-club-name{font:850 1.032rem Inter,system-ui!important;color:#f0fff4!important;text-shadow:none!important}
+html.pitchB #jmScreen #jmClubs .jm-club-idx{font:700 .85rem Inter,system-ui!important;color:#aecbbb!important;width:19px;text-align:center}
+html.pitchB #jmScreen:has(#jmEndArea.jm-final-1v1:not([style*="display: none"])){padding-top:50px!important}
+html.pitchB #jmScreen #jmEndArea.jm-final-1v1{flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;padding-top:1px!important;width:100%!important}
+html.pitchB #jmScreen .jm-final-1v1 #jmEndTitle{width:100%;text-align:center!important;font:900 clamp(2.2rem,9vw,3.5rem)/1 Inter,system-ui!important;text-shadow:0 2px 0 #b8e8c4,0 5px 0 #477c57,0 10px 14px #0009!important;letter-spacing:-.03em!important;margin:12px 0 2px!important}
+html.pitchB #jmScreen .jm-final-1v1 .jm-match-brow{font:800 .75rem Inter,system-ui;letter-spacing:.2em;color:#c9e8d3!important;margin:7px auto 0}
+html.pitchB #jmScreen .jm-final-1v1 .jm-final-board{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;width:min(100%,342px);margin:2px auto 4px;padding:13px 0 16px;border-top:1px solid #8ec3a14d;border-bottom:1px solid #8ec3a14d;text-align:center}
+html.pitchB #jmScreen .jm-final-1v1 .jm-final-board strong{font:950 4.5rem/.95 Inter,system-ui;color:#f4fff5;display:block;text-shadow:0 3px 0 #7da88c,0 7px 10px #0009}
+html.pitchB #jmScreen .jm-final-1v1 .jm-final-board .p1 span{color:#ffc0c6;font:850 .9rem Inter,system-ui}
+html.pitchB #jmScreen .jm-final-1v1 .jm-final-board .p2 span{color:#b5dbff;font:850 .9rem Inter,system-ui}
+html.pitchB #jmScreen .jm-final-1v1 .jm-final-board em{font:850 2rem Inter,system-ui;font-style:normal;color:#c1ddc9}
+html.pitchB #jmScreen .jm-final-1v1 .jm-final-emblem{margin:0 auto;width:58px;height:58px;filter:drop-shadow(0 4px 6px #0008)}
+html.pitchB #jmScreen #jmEndArea.jm-final-1v1>div:last-child{display:flex!important;flex-direction:column!important;gap:14px!important;width:min(100%,342px)!important;margin:16px auto!important}
+html.pitchB #jmScreen #jmEndArea.jm-final-1v1 button{font:850 16px/1.15 Inter,system-ui!important;letter-spacing:0!important;text-transform:none!important;border-radius:15px!important;display:flex!important;justify-content:center!important;align-items:center!important;gap:12px!important;min-height:60px!important;width:100%!important}
+html.pitchB #jmScreen #jmEndArea.jm-final-1v1 #jmPlayAgainBtn{min-height:78px!important;font-size:19px!important;background:linear-gradient(168deg,#64da97,#219653 42%,#126b39)!important;color:#fff!important;border:1px solid #b8f5ce!important;box-shadow:inset 0 2px 0 #e9ffedbb,0 5px #0f512c,0 8px #07321f,0 14px 18px #0008!important;text-shadow:0 2px 3px #07351ac0!important}
+html.pitchB #jmScreen #jmEndArea.jm-final-1v1 .sn-btn-sec{background:linear-gradient(165deg,#214d37,#102d21)!important;color:#effff5!important;border:1px solid #a1c8ad!important;box-shadow:inset 0 2px 0 #b5e6c62e,0 4px #102a1b,0 7px #091a10,0 11px 12px #0006!important}
+html.pitchB #jmScreen #jmEndArea.jm-final-1v1 button:active{transform:translateY(4px)!important;box-shadow:0 1px #0c3b20!important}
+html.pitchB #jmScreen #jmEndArea button svg{width:24px;height:24px;flex:none}
+@media(prefers-reduced-motion:reduce){html.pitchB #jmScreen #jmEndArea.jm-final-1v1 button{transition:none!important;transform:none!important}}
+html.pitchB #jmScreen #jmEndTitle{font:900 clamp(2.2rem,9vw,3.5rem)/1 Inter,system-ui!important;text-shadow:0 2px 0 #b8e8c4,0 5px 0 #477c57,0 10px 14px #0009!important;letter-spacing:-.03em!important;margin:12px 0 2px!important}
+html.pitchB #jmScreen #jmEndSub{width:100%;font:750 1rem/1.4 Inter,system-ui!important;color:#c3dfcb!important;text-align:center!important;margin:0 0 15px!important}
+html.pitchB #jmScreen #jmEndArea>div:last-child{display:flex!important;flex-direction:column!important;gap:14px!important;width:min(100%,342px)!important;margin:16px auto!important}
+html.pitchB #jmScreen #jmEndArea button{font:850 16px/1.15 Inter,system-ui!important;letter-spacing:0!important;text-transform:none!important;border-radius:15px!important;display:flex!important;justify-content:center!important;align-items:center!important;gap:12px!important;min-height:60px!important;width:100%!important}
+html.pitchB #jmScreen #jmEndArea #jmPlayAgainBtn{min-height:78px!important;font-size:19px!important;background:linear-gradient(168deg,#64da97,#219653 42%,#126b39)!important;color:#fff!important;border:1px solid #b8f5ce!important;box-shadow:inset 0 2px 0 #e9ffedbb,0 5px #0f512c,0 8px #07321f,0 14px 18px #0008!important;text-shadow:0 2px 3px #07351ac0!important}
+html.pitchB #jmScreen #jmEndArea .sn-btn-sec{background:linear-gradient(165deg,#214d37,#102d21)!important;color:#effff5!important;border:1px solid #a1c8ad!important;box-shadow:inset 0 2px 0 #b5e6c62e,0 4px #102a1b,0 7px #091a10,0 11px 12px #0006!important}
+html.pitchB #jmScreen #jmEndArea button:active{transform:translateY(4px)!important;box-shadow:0 1px #0c3b20!important}
+@media(prefers-reduced-motion:reduce){html.pitchB #jmScreen #jmEndArea button{transition:none!important;transform:none!important}}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   pitchB — NAME ENTRY (shared: Closest Wins, Auction, Journeyman 1v1)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+html.pitchB .eg-ne-title{
+  font-style:italic !important;color:#fbfff9 !important;
+  -webkit-text-stroke:0 !important;paint-order:normal !important;
+  text-shadow:0 2px #b5d2c0,0 4px #5e8970,0 7px #16402c,0 12px 15px #0009 !important;
+}
+html.pitchB .eg-ne-sub{color:#9bb5a6 !important;}
+html.pitchB .eg-ne-input{
+  background:#102d1d !important;border-color:#3a6b4e !important;
+  color:#eaffed !important;
+}
+html.pitchB .eg-ne-input.p1:focus{border-color:#FFD700 !important;}
+html.pitchB .eg-ne-input.p2:focus{border-color:#60a5fa !important;}
+html.pitchB .eg-ne-go{
+  background:linear-gradient(#f3fff6,#9ce1b6) !important;color:#0b2c1b !important;
+  border:1px solid #f0fff3 !important;border-radius:12px !important;
+  box-shadow:0 3px 0 #57976e,0 6px 0 #1e5135,0 9px 14px #0006 !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   pitchB — CATEGORY PICKER (shared: CW, Auction, HoL)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+html.pitchB .eg-category-card{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;border-radius:16px !important;
+  box-shadow:0 4px #143b22,0 8px 15px #0008 !important;
+}
+html.pitchB .eg-category-card:hover{
+  border-color:#c8f7d8 !important;
+  background:linear-gradient(145deg,#1e4a34,#0e2a1c) !important;
+}
+html.pitchB .eg-cat-label{color:#eaffed !important;}
+html.pitchB .eg-cat-desc{color:#9bb5a6 !important;}
+html.pitchB .eg-cat-arrow{color:#c8f7d8 !important;}
+html.pitchB .eg-title{
+  font-style:italic !important;color:#fbfff9 !important;
+  -webkit-text-stroke:0 !important;paint-order:normal !important;
+  text-shadow:0 2px #b5d2c0,0 4px #5e8970,0 7px #16402c,0 12px 15px #0009 !important;
+}
+html.pitchB .eg-sub{color:#9bb5a6 !important;}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   pitchB — CLOSEST WINS
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+html.pitchB .cw-score-sep{color:#3a6b4e !important;}
+html.pitchB .cw-round-tag{color:#9bb5a6 !important;}
+html.pitchB .cw-question-card{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;border-radius:18px !important;
+  box-shadow:0 4px #143b22,0 8px 15px #0008 !important;
+}
+html.pitchB .cw-question-player{color:#eaffed !important;}
+html.pitchB .cw-question-stat{color:#e8b923 !important;}
+
+html.pitchB .cw-input{
+  background:#102d1d !important;border-color:#3a6b4e !important;
+  color:#eaffed !important;
+}
+html.pitchB .cw-input:focus{border-color:#e8b923 !important;}
+
+/* pass-the-device screen */
+html.pitchB .cw-pass-title{color:#eaffed !important;}
+html.pitchB .cw-pass-sub{color:#9bb5a6 !important;}
+html.pitchB .cw-pass-btn{
+  background:linear-gradient(#f3fff6,#9ce1b6) !important;color:#0b2c1b !important;
+  border:1px solid #f0fff3 !important;border-radius:14px !important;
+  box-shadow:0 3px 0 #57976e,0 6px 0 #1e5135,0 9px 14px #0006 !important;
+}
+
+/* reveal */
+html.pitchB .cw-reveal-answer{color:#9bb5a6 !important;}
+html.pitchB .cw-reveal-num{
+  color:#eaffed !important;
+  text-shadow:0 2px #76a984 !important;
+}
+html.pitchB .cw-guess-card{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #3a6b4e !important;border-radius:16px !important;
+}
+html.pitchB .cw-guess-card.winner{
+  border-color:#4ade80 !important;
+  box-shadow:0 0 24px rgba(74,222,128,0.15) !important;
+}
+html.pitchB .cw-guess-card.perfect{
+  border-color:#FFD700 !important;
+  box-shadow:0 0 24px rgba(255,215,0,0.2) !important;
+}
+html.pitchB .cw-guess-num{color:#eaffed !important;}
+html.pitchB .cw-guess-diff{color:#9bb5a6 !important;}
+html.pitchB .cw-round-result{color:#eaffed !important;}
+html.pitchB .cw-round-result.perfect{color:#FFD700 !important;}
+html.pitchB .cw-round-result.tie{color:#9bb5a6 !important;}
+
+/* end screen */
+html.pitchB .cw-end-title{
+  color:#eaffed !important;
+  text-shadow:0 2px #76a984,0 5px 12px #0008 !important;
+}
+html.pitchB .cw-end-sub{color:#9bb5a6 !important;}
+html.pitchB .cw-alltime{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;border-radius:16px !important;
+  box-shadow:0 4px #143b22,0 8px 15px #0008 !important;
+}
+html.pitchB .cw-alltime-label{color:#9bb5a6 !important;}
+html.pitchB #closestWinsScreen #cwEndView #cwClosestCard,html.pitchB #closestWinsScreen #cwEndView .cw-alltime{display:none!important}
+html.pitchB #closestWinsScreen #cwEndView .cw-end-btns{display:grid!important;grid-template-columns:1fr 1fr!important;gap:15px 10px!important;width:min(100%,342px)!important;margin:26px auto!important;padding:0!important}
+html.pitchB #closestWinsScreen #cwEndView .cw-end-btns button{font:850 14px/1.15 Inter,system-ui,sans-serif!important;letter-spacing:0!important;border-radius:15px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;text-transform:none!important;min-height:60px!important;width:100%!important;margin:0!important;padding:10px 10px!important;transition:transform .12s,box-shadow .12s!important;font-family:Inter,system-ui,sans-serif!important}
+html.pitchB #closestWinsScreen #cwEndView .cw-end-btns .cw-btn-primary{grid-column:1/-1!important;min-height:78px!important;font-size:19px!important;background:linear-gradient(168deg,#64da97 0%,#219653 42%,#126b39 100%)!important;color:#fff!important;border:1px solid #b8f5ce!important;box-shadow:inset 0 2px 0 #e9ffedbb,inset 0 -2px 0 #07351a66,0 5px #0f512c,0 8px #07321f,0 14px 18px #0008!important;text-shadow:0 2px 3px #07351ac0!important}
+html.pitchB #closestWinsScreen #cwEndView .cw-end-btns .cw-btn-secondary{background:linear-gradient(165deg,#ecf9ed 0%,#c4e6d3 55%,#a6cbb6 100%)!important;color:#103e26!important;border:1px solid #f5fffa!important;box-shadow:inset 0 2px 0 #fff,0 4px #668f75,0 7px #1a4730,0 11px 12px #0006!important}
+html.pitchB #closestWinsScreen #cwEndView .cw-end-btns button:last-child{background:linear-gradient(165deg,#214d37,#102d21)!important;color:#effff5!important;border:1px solid #a1c8ad!important;box-shadow:inset 0 2px 0 #b5e6c62e,0 4px #102a1b,0 7px #091a10,0 11px 12px #0006!important}
+html.pitchB #closestWinsScreen #cwEndView .cw-end-btns button:active{transform:translateY(4px)!important;box-shadow:0 1px 0 #0c3b20!important}
+html.pitchB #closestWinsScreen #cwEndView .cw-end-btns svg{width:23px!important;height:23px!important;flex:none!important;filter:drop-shadow(0 1px 1px #0004)}
+html.pitchB #closestWinsScreen #cwEndView .cw-end-btns .cw-btn-primary svg{width:32px!important;height:32px!important}
+@media(max-width:360px){html.pitchB #closestWinsScreen #cwEndView .cw-end-btns button{font-size:12px!important;gap:5px!important}}
+@media(prefers-reduced-motion:reduce){html.pitchB #closestWinsScreen #cwEndView .cw-end-btns button{transition:none!important;transform:none!important}}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   pitchB — THE AUCTION
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+html.pitchB .auc-category-banner{
+  background:linear-gradient(135deg,rgba(200,247,216,0.12),rgba(200,247,216,0.03)) !important;
+  border:2px solid #b5d5be !important;
+  box-shadow:0 0 28px rgba(181,213,190,0.1) !important;
+}
+html.pitchB .auc-category-banner .lbl{color:#9bb5a6 !important;}
+html.pitchB .auc-category-banner .val{color:#eaffed !important;}
+html.pitchB .auc-category-banner .desc{color:#9bb5a6 !important;}
+
+html.pitchB .auc-cat-chip{
+  background:rgba(200,247,216,0.1) !important;
+  border-color:#b5d5be !important;color:#c8f7d8 !important;
+}
+
+html.pitchB .auc-coin-amt{color:#eaffed !important;}
+html.pitchB .auc-coin-amt small{color:#9bb5a6 !important;}
+html.pitchB .auc-squad-line{color:#9bb5a6 !important;}
+html.pitchB .auc-player-meta{color:#9bb5a6 !important;}
+html.pitchB .auc-bid-hint{color:#9bb5a6 !important;}
+html.pitchB .auc-bid-hint b{color:#e8b923 !important;}
+
+html.pitchB .auc-highbid-box{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;border-radius:14px !important;
+  box-shadow:0 4px #143b22,0 8px 15px #0008 !important;
+}
+html.pitchB .auc-highbid-label{color:#9bb5a6 !important;}
+html.pitchB .auc-highbid-val{color:#74f5ad !important;}
+html.pitchB #auctionScreen .auc-hb-who{color:#9bb5a6 !important;}
+
+html.pitchB .auc-reveal-stat{color:#e8b923 !important;}
+html.pitchB .auc-player-stat-line{color:#e8b923 !important;}
+html.pitchB .auc-no-funds{color:#f87171 !important;}
+
+html.pitchB .auc-pass-action-btn{
+  background:linear-gradient(180deg,#2a1414,#1a0a0a) !important;
+  border:1px solid #6b2a2a !important;color:#e88 !important;
+  box-shadow:0 3px 0 #1a0808,0 4px 12px rgba(0,0,0,0.3) !important;
+  border-radius:14px !important;
+}
+
+/* Auction FINAL Spotlight — free-standing bags, unboxed coin pot */
+html.pitchB #auctionScreen .auc-cat-chip{display:none!important}
+html.pitchB #auctionScreen .auc-coin-row{gap:14px!important;margin:10px 0!important}
+html.pitchB #auctionScreen .auc-coin-side{width:47%;display:flex;flex-direction:column;align-items:center;position:relative;padding:0!important;border:none!important;background:none!important;box-shadow:none!important;outline:none!important;transform:none!important;opacity:1!important}
+html.pitchB #auctionScreen .auc-coin-name{font:850 13px Inter,system-ui!important;background:transparent!important;color:#f1a5ad!important;padding:0!important;margin:0!important}
+html.pitchB #auctionScreen .auc-coin-side.p2 .auc-coin-name{color:#aad6ff!important}
+html.pitchB #auctionScreen .auc-coin-side.is-turn .auc-coin-name{border-bottom:2px solid #fff!important}
+html.pitchB #auctionScreen .auc-coin-amt{position:relative!important;width:88px;height:77px;margin-top:5px;background:url('data/Realistic-Auction-Bag.png') center/contain no-repeat!important;text-shadow:0 1px 2px #392810;-webkit-text-stroke:0!important;font:800 26px Inter!important;color:#fff1d0!important;padding-top:31px!important;filter:drop-shadow(0 5px 5px #0008)}
+html.pitchB #auctionScreen .auc-coin-amt small{display:none!important}
+html.pitchB #auctionScreen #aucPlayerAvatar,html.pitchB #auctionScreen #aucPlayerAvatar svg{width:118px!important;height:118px!important}
+html.pitchB #auctionScreen #aucPlayerName{font-size:25px!important}
+html.pitchB #auctionScreen .cw-question-card{padding:10px 14px!important}
+html.pitchB #auctionScreen .auc-highbid-box{min-height:100px;position:relative;background:none!important;border:0!important;box-shadow:none!important}
+.rally-pot{display:flex;justify-content:center;align-items:center;min-height:34px;pointer-events:none}
+.rally-pot img{width:33px;height:33px;object-fit:contain;margin-left:-5px;filter:drop-shadow(0 2px 1px #0009)}
+.rally-pot-label{font:900 32px Inter,system-ui;color:#ffde70;text-align:center}
+.rally-flying-coin{position:fixed;width:33px;height:33px;pointer-events:none;z-index:10001;will-change:transform}
+.rally-bag-spin{position:absolute;right:10px;top:13px;width:20px;animation:rallyIdleSpin 1.5s linear infinite;pointer-events:none}
+@keyframes rallyIdleSpin{to{transform:rotateY(360deg)}}
+html.pitchB #auctionScreen .auc-category-banner .desc{display:none!important}
+html.pitchB #auctionScreen .cw-timer-wrap{scale:.75;margin:-5px 0!important}
+html.pitchB #auctionScreen .auc-squad-col{background:transparent!important;border:none!important;box-shadow:none!important}
+html.pitchB #auctionScreen .auc-squad-col.winner{border-bottom:2px solid #b5d5be!important}
+html.pitchB #auctionScreen .auc-squad-col-name.p1,html.pitchB #auctionScreen .cw-guess-name.p1{color:#f1a5ad!important}
+html.pitchB #auctionScreen .auc-squad-col-name.p2,html.pitchB #auctionScreen .cw-guess-name.p2{color:#aad6ff!important}
+html.pitchB #auctionScreen .auc-squad-player-row{padding:8px 0!important;color:#e5f7ea!important}
+html.pitchB #auctionScreen .auc-squad-total{color:#f9d57f!important}
+html.pitchB #auctionScreen .cw-alltime{background:none!important;border:none!important;box-shadow:none!important}
+@media(prefers-reduced-motion:reduce){.rally-bag-spin{animation:none}.rally-flying-coin{display:none}}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   pitchB — DAILY CHALLENGE (pitchB touch-ups for puzzle screens)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+html.pitchB .dc-eyebrow{
+  background:#142c20 !important;color:#d9f6e3 !important;
+  border:1px solid #abcdb6 !important;
+}
+html.pitchB .dc-title{
+  -webkit-text-stroke:0 !important;paint-order:normal !important;
+  text-shadow:0 2px #b5d2c0,0 4px #5e8970,0 7px #16402c,0 12px 15px #0009 !important;
+  color:#fbfff9 !important;
+}
+html.pitchB .dc-sub{
+  background:rgba(200,247,216,0.15) !important;
+  color:#d6ecdf !important;
+}
+html.pitchB .dc-note{
+  background:rgba(200,247,216,0.12) !important;
+  color:#d6ecdf !important;
+}
+html.pitchB .dc-card{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;border-radius:18px !important;
+  box-shadow:0 4px #143b22,0 8px 15px #0008 !important;
+}
+html.pitchB .dc-sk{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;border-radius:22px !important;
+  box-shadow:0 4px #143b22,0 8px 15px #0008 !important;
+}
+html.pitchB .dc-chip{
+  background:#102a21 !important;
+  border:1px solid #abcdb6 !important;
+  box-shadow:0 2px 0 #0b271a !important;
+}
+html.pitchB .dc-btn{
+  background:linear-gradient(#f3fff6,#9ce1b6) !important;color:#0b2c1b !important;
+  border:1px solid #f0fff3 !important;
+  box-shadow:0 3px 0 #57976e,0 6px 14px #0006 !important;
+}
+html.pitchB .dc-btn.sec{
+  background:#173e2b !important;color:#e5f5e8 !important;
+  border:1px solid #9ec5aa !important;
+  box-shadow:0 3px 0 #0b271a !important;
+}
+html.pitchB .dc-how{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;
+}
+html.pitchB .dc-ph h2{
+  text-shadow:0 2px #b5d2c0,0 4px #5e8970 !important;
+}
+html.pitchB .dc-input input{
+  background:#102d1d !important;border:2px solid #3a6b4e !important;
+  color:#eaffed !important;
+}
+html.pitchB .dc-input input:focus{border-color:#74f5ad !important;}
+html.pitchB .dc-result{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;
+  box-shadow:0 4px #143b22,0 8px 15px #0008 !important;
+}
+html.pitchB .dc-total{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;
+  box-shadow:0 4px #143b22,0 8px 15px #0008 !important;
+}
+html.pitchB .dc-line{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;
+  box-shadow:0 4px #143b22,0 8px 15px #0008 !important;
+}
+html.pitchB .dc-clue{
+  background:#102d1d !important;
+  border:2px solid #3a6b4e !important;
+}
+html.pitchB .dc-pathrow{
+  background:#102d1d !important;
+  border:2px solid #3a6b4e !important;
+}
+html.pitchB .dc-node{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;
+  box-shadow:0 3px 0 #0b271a !important;
+}
+html.pitchB .dc-link{
+  background:linear-gradient(#f3fff6,#c8f7d8) !important;
+  color:#0b2c1b !important;
+}
+html.pitchB .dc-link.todo{
+  background:transparent !important;color:#eaffed !important;
+  border:2px dashed #b5d5be !important;
+}
+html.pitchB .dc-pc{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;
+  box-shadow:0 4px #143b22,0 8px 15px #0008 !important;
+}
+html.pitchB .dc-pc.dim{border-color:#3a6b4e !important;}
+html.pitchB .dc-pc .nm{color:#eaffed !important;}
+html.pitchB .dc-verdict{
+  border:2px solid #b5d5be !important;
+  box-shadow:0 3px 0 #0b271a !important;
+}
+html.pitchB .dc-q{
+  background:rgba(200,247,216,0.12) !important;
+  color:#d6ecdf !important;
+}
+html.pitchB .dc-hl .up{background:#15803d !important;}
+html.pitchB .dc-hl .down{background:#b91c1c !important;}
+html.pitchB .dc-sug{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;
+}
+html.pitchB .dc-sug button{border-bottom-color:#2a4a38 !important;}
+html.pitchB .dc-msg:not(:empty){
+  background:rgba(200,247,216,0.15) !important;
+  color:#0b2c1b !important;
+}
+html.pitchB .dc-guess{
+  background:#1a2a20 !important;
+  border:2px solid #3a6b4e !important;
+}
+html.pitchB .dc-guess.ok{
+  background:#12301f !important;
+  border-color:#22c55e !important;
+}
+html.pitchB .dc-d i{
+  background:#102d1d !important;
+  border-color:#3a6b4e !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   pitchB — SHARED INTERFACE (VAR Room, Auth, Friends, Notifications, How to Play)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* ── VAR Room / Settings Modal ── */
+html.pitchB .var-panel{
+  background:linear-gradient(180deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;border-radius:16px !important;
+  box-shadow:0 4px 0 #0b271a,0 8px 15px #0008 !important;
+}
+html.pitchB .var-header{
+  background:linear-gradient(180deg,#1e4a35,#15382a) !important;
+  border-bottom:1px solid #4a7a5c !important;
+}
+html.pitchB .var-header-icon{
+  background:#102d1d !important;border-color:#4a7a5c !important;
+}
+html.pitchB .var-header-text{color:#fbfff9 !important;}
+html.pitchB .var-header-sub{color:#9bb5a6 !important;}
+html.pitchB .var-row{border-bottom-color:#2a5a3e !important;}
+html.pitchB .var-row-icon{color:#9bb5a6 !important;}
+html.pitchB .var-row-label{color:#eaffed !important;}
+html.pitchB .var-row-hint{color:#7a9f88 !important;}
+html.pitchB .var-toggle{background:#2a4a38 !important;}
+html.pitchB .var-toggle.on{background:#22c55e !important;}
+html.pitchB .var-close{
+  background:linear-gradient(#f3fff6,#9ce1b6) !important;color:#0b2c1b !important;
+  border:1px solid #f0fff3 !important;border-radius:10px !important;
+  box-shadow:0 3px 0 #57976e,0 6px 0 #1e5135,0 9px 14px #0006 !important;
+  font-weight:700 !important;
+}
+html.pitchB .var-unit-btn{
+  background:#102d1d !important;border-color:#4a7a5c !important;color:#eaffed !important;
+}
+
+/* ── Auth Modals (Sign In / Create Account / Email Verification) ── */
+html.pitchB .auth-box{
+  background:linear-gradient(180deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;border-radius:20px !important;
+  box-shadow:0 4px 0 #0b271a,0 8px 15px #0008 !important;
+}
+html.pitchB .auth-box h2{color:#fbfff9 !important;}
+html.pitchB .auth-box p{color:#9bb5a6 !important;}
+html.pitchB .auth-close{color:#7a9f88 !important;}
+html.pitchB .auth-close:hover{color:#eaffed !important;}
+html.pitchB .auth-toggle{color:#9bb5a6 !important;}
+html.pitchB .auth-toggle span{color:#9ce1b6 !important;}
+html.pitchB .auth-msg.error{color:#f87171 !important;}
+html.pitchB .auth-msg.success{color:#4ade80 !important;}
+
+/* ── Friends Panel ── */
+html.pitchB #friendsPanel{background:#0b2217 !important;}
+html.pitchB .fp-close{color:#7a9f88 !important;}
+html.pitchB .fp-close:hover{color:#eaffed !important;}
+html.pitchB .fp-title{color:#fbfff9 !important;}
+html.pitchB .fp-sub{color:#9bb5a6 !important;}
+html.pitchB .fp-section-title{color:#7a9f88 !important;}
+html.pitchB .fp-search-input{
+  background:#102d1d !important;border-color:#4a7a5c !important;color:#eaffed !important;
+}
+html.pitchB .fp-search-input:focus{border-color:#9ce1b6 !important;}
+html.pitchB .fp-search-btn{
+  background:rgba(156,225,182,0.12) !important;border-color:#2d6b3e !important;color:#9ce1b6 !important;
+}
+html.pitchB .fp-user-row{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border-color:#4a7a5c !important;
+}
+html.pitchB .fp-user-avatar{
+  background:linear-gradient(135deg,#2d5a42,#15382a) !important;border-color:#4a7a5c !important;
+}
+html.pitchB .fp-user-name{color:#eaffed !important;}
+html.pitchB .fp-add-btn{
+  background:rgba(156,225,182,0.12) !important;border-color:#2d6b3e !important;color:#9ce1b6 !important;
+}
+html.pitchB .fp-notif-card{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border-color:#3a5a46 !important;
+}
+html.pitchB .fp-notif-card.unread{border-color:#4a7a5c !important;}
+html.pitchB .fp-notif-head{color:#eaffed !important;}
+html.pitchB .fp-notif-time{color:#7a9f88 !important;}
+html.pitchB .fp-accept{background:rgba(156,225,182,0.15) !important;color:#9ce1b6 !important;}
+html.pitchB .fp-decline{background:rgba(248,113,113,0.12) !important;color:#f87171 !important;}
+
+/* Friends panel tabs */
+html.pitchB .fp-tabs{border-bottom-color:#2a5a3e !important;}
+html.pitchB .fp-tab{color:#7a9f88 !important;border-bottom-color:transparent !important;}
+html.pitchB .fp-tab.active{
+  color:#eaffed !important;background:rgba(156,225,182,0.08) !important;
+  border-bottom-color:#9ce1b6 !important;
+}
+html.pitchB .fp-empty{color:#7a9f88 !important;}
+
+/* Challenge friend button in friends panel */
+html.pitchB .fp-challenge-btn{
+  background:rgba(232,185,35,0.1) !important;border-color:#7a5f00 !important;color:#e8b923 !important;
+}
+
+/* ── Notification dropdown ── */
+html.pitchB .notif-dropdown{
+  background:linear-gradient(180deg,#193e2c,#0b2217) !important;
+  border-color:#4a7a5c !important;
+}
+html.pitchB .notif-item{
+  background:#102d1d !important;border-color:#2a5a3e !important;color:#d6ecdf !important;
+}
+html.pitchB .notif-item-title{color:#eaffed !important;}
+html.pitchB .notif-item-sub{color:#7a9f88 !important;}
+html.pitchB .notif-accept-btn{background:rgba(156,225,182,0.15) !important;color:#9ce1b6 !important;}
+html.pitchB .notif-decline-btn{background:rgba(248,113,113,0.12) !important;color:#f87171 !important;}
+html.pitchB .notif-empty{color:#7a9f88 !important;}
+
+/* ── Game Info / How to Play Modal ── */
+html.pitchB .game-info-box{
+  background:linear-gradient(180deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;border-radius:20px !important;
+  box-shadow:0 4px 0 #0b271a,0 8px 15px #0008 !important;
+}
+html.pitchB .game-info-title{color:#fbfff9 !important;}
+html.pitchB .game-info-body{color:#d6ecdf !important;}
+html.pitchB .game-info-close{color:#7a9f88 !important;}
+html.pitchB .game-info-close:hover{color:#eaffed !important;}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   pitchB — MULTIPLAYER SCREENS (Challenge, Waiting, Incoming)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* ── Challenge a Friend ── */
+html.pitchB #sxiFriendPick{background:rgba(11,32,25,0.97) !important;}
+html.pitchB .sfp-title{color:#fbfff9 !important;}
+html.pitchB .sfp-sub{color:#9bb5a6 !important;}
+html.pitchB .sfp-friend-btn{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border-color:#4a7a5c !important;color:#eaffed !important;
+}
+html.pitchB .sfp-friend-btn:hover{
+  border-color:#9ce1b6 !important;background:linear-gradient(145deg,#1e4a35,#102d1d) !important;
+}
+html.pitchB .sfp-back{color:#7a9f88 !important;}
+
+/* ── Waiting for Opponent ── */
+html.pitchB #sxiWaiting{background:rgba(11,32,25,0.97) !important;}
+html.pitchB .sw-title{color:#fbfff9 !important;}
+html.pitchB .sw-sub{color:#9bb5a6 !important;}
+html.pitchB .sw-cancel{
+  background:linear-gradient(#4a2222,#2a1414) !important;
+  border:1px solid #6b2a2a !important;color:#f87171 !important;border-radius:10px !important;
+  box-shadow:0 3px 0 #3a1515,0 6px 0 #1a0808 !important;
+}
+
+/* ── Incoming Challenge ── */
+html.pitchB #gameInvitePopup{
+  background:linear-gradient(180deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;border-radius:16px !important;
+  box-shadow:0 4px 0 #0b271a,0 8px 15px #0008 !important;
+}
+html.pitchB .gip-title{color:#fbfff9 !important;}
+html.pitchB .gip-sub{color:#9bb5a6 !important;}
+html.pitchB .gip-accept{
+  background:linear-gradient(#f3fff6,#9ce1b6) !important;color:#0b2c1b !important;
+  border:1px solid #f0fff3 !important;border-radius:10px !important;
+  box-shadow:0 3px 0 #57976e,0 6px 0 #1e5135 !important;
+  font-weight:700 !important;
+}
+html.pitchB .gip-decline{
+  background:linear-gradient(#4a2222,#2a1414) !important;color:#f87171 !important;
+  border:1px solid #6b2a2a !important;border-radius:10px !important;
+  box-shadow:0 3px 0 #3a1515,0 6px 0 #1a0808 !important;
+  font-weight:700 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   pitchB — WIDE MENUS (1 Player / 1v1 game picker)
+   Full-bleed game artwork, two wide cards per row mobile, title/info/arrow
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+html.pitchB .game-pick-grid{
+  grid-template-columns:repeat(2,1fr) !important;gap:12px !important;
+}
+html.pitchB .game-pick-card{
+  min-height:154px !important;border-radius:14px !important;
+}
+html.pitchB .game-pick-card::after{
+  background:linear-gradient(to top,rgba(11,34,23,0.85) 0%,rgba(11,34,23,0.3) 50%,transparent 100%) !important;
+}
+html.pitchB .game-pick-badge{
+  position:absolute !important;top:10px !important;left:12px !important;z-index:3 !important;
+  background:none !important;border:none !important;border-radius:0 !important;
+  padding:0 !important;box-shadow:none !important;transform:none !important;
+  font-family:'Anton',sans-serif !important;font-size:1.1rem !important;
+  color:#fff !important;text-shadow:0 2px 6px #000a !important;
+  letter-spacing:0.5px !important;line-height:1.15 !important;
+  white-space:normal !important;max-width:calc(100% - 50px) !important;
+}
+html.pitchB .game-pick-stat{display:none !important;}
+html.pitchB .game-pick-btn{display:none !important;}
+html.pitchB .cat-modetag{display:none !important;}
+html.pitchB .game-pick-content{
+  padding:0 !important;height:100% !important;
+}
+html.pitchB .game-info-btn{
+  top:10px !important;right:10px !important;width:28px !important;height:28px !important;
+  background:rgba(255,255,255,0.18) !important;border:1px solid rgba(255,255,255,0.35) !important;
+  backdrop-filter:blur(6px) !important;z-index:4 !important;
+}
+html.pitchB .game-pick-card .game-pick-content::after{
+  content:'›' !important;
+  position:absolute !important;bottom:10px !important;right:12px !important;
+  width:32px !important;height:32px !important;border-radius:50% !important;
+  background:linear-gradient(#f3fff6,#9ce1b6) !important;color:#0b2c1b !important;
+  display:flex !important;align-items:center !important;justify-content:center !important;
+  font-size:1.2rem !important;font-weight:800 !important;
+  box-shadow:0 2px 0 #57976e,0 4px 6px #0006 !important;
+  z-index:3 !important;
+}
+@media(min-width:641px){
+  html.pitchB .game-pick-grid{grid-template-columns:repeat(3,1fr) !important;gap:14px !important;}
+  html.pitchB .game-pick-card{min-height:200px !important;}
+  html.pitchB .game-pick-badge{font-size:1.3rem !important;}
+}
+@media(max-width:640px){
+  html.pitchB .game-pick-grid{grid-template-columns:repeat(2,1fr) !important;gap:10px !important;}
+  html.pitchB .game-pick-card{min-height:140px !important;}
+  html.pitchB .game-pick-badge{font-size:0.95rem !important;top:8px !important;left:10px !important;}
+}
+
+/* Text-only cards: hide the large Anton inline-styled titles (badge shows the name instead) */
+html.pitchB .game-pick-card .game-pick-content>div[style*="Anton"]{
+  display:none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   pitchB — FOOTBALL UNDER PRESSURE (FUP / El Grande)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* Category menu */
+html.pitchB #elGrandeMenu .mp-eyebrow{color:#9bb5a6 !important;}
+html.pitchB .eg-sub{color:#9bb5a6 !important;}
+
+/* Category cards */
+html.pitchB .eg-category-card{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;border-radius:14px !important;
+  box-shadow:0 4px 0 #0b271a,0 8px 15px #0008 !important;
+  color:#eaffed !important;
+}
+html.pitchB .eg-category-card:hover{
+  border-color:#9ce1b6 !important;background:linear-gradient(145deg,#1e4a35,#102d1d) !important;
+}
+html.pitchB .eg-cat-label{color:#eaffed !important;}
+html.pitchB .eg-cat-desc{color:#9bb5a6 !important;}
+html.pitchB .eg-cat-icon{filter:brightness(1.2) !important;}
+html.pitchB .eg-cat-arrow{color:#9ce1b6 !important;}
+
+/* Quiz list cards */
+html.pitchB .eg-quiz-card{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;border-radius:14px !important;
+  box-shadow:0 4px 0 #0b271a,0 8px 15px #0008 !important;
+}
+html.pitchB .eg-quiz-title{color:#eaffed !important;}
+html.pitchB .eg-quiz-desc{color:#9bb5a6 !important;}
+html.pitchB .eg-quiz-arrow{color:#9ce1b6 !important;}
+
+/* Mode picker */
+html.pitchB .eg-mc{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;border-radius:14px !important;
+  box-shadow:0 4px 0 #0b271a,0 8px 15px #0008 !important;
+}
+html.pitchB .eg-mc-title{color:#eaffed !important;}
+html.pitchB .eg-mc-bs{color:#9bb5a6 !important;}
+html.pitchB .eg-mc .eg-mc-btn{
+  background:linear-gradient(#f3fff6,#9ce1b6) !important;color:#0b2c1b !important;
+  border:1px solid #f0fff3 !important;border-radius:10px !important;
+  box-shadow:0 3px 0 #57976e,0 6px 0 #1e5135 !important;
+}
+
+/* Gameplay */
+html.pitchB .eg-turn-badge.p1{
+  border-color:#e8b923 !important;color:#e8b923 !important;
+  background:rgba(25,62,44,0.85) !important;
+}
+html.pitchB .eg-turn-badge.p2{
+  border-color:#60a5fa !important;color:#60a5fa !important;
+  background:rgba(25,62,44,0.85) !important;
+}
+html.pitchB .eg-score-box{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #4a7a5c !important;border-radius:12px !important;
+}
+html.pitchB .eg-score-box.active-player{border-color:#e8b923 !important;}
+html.pitchB .eg-score-name{color:#9bb5a6 !important;}
+html.pitchB .eg-score-num{color:#eaffed !important;}
+html.pitchB .eg-input-wrap{
+  background:#102d1d !important;border-color:#4a7a5c !important;border-radius:12px !important;
+}
+html.pitchB .eg-input-wrap:focus-within{border-color:#9ce1b6 !important;}
+html.pitchB .eg-input{color:#eaffed !important;}
+html.pitchB .eg-input::placeholder{color:#7a9f88 !important;}
+html.pitchB .eg-named-chip{
+  background:rgba(25,62,44,0.75) !important;border-color:#4a7a5c !important;color:#d6ecdf !important;
+}
+html.pitchB .eg-named-chip.p1{border-color:rgba(232,185,35,0.5) !important;color:#e8b923 !important;}
+html.pitchB .eg-named-chip.p2{border-color:rgba(96,165,250,0.5) !important;color:#60a5fa !important;}
+html.pitchB .eg-giveup-btn{
+  background:linear-gradient(#4a2222,#2a1414) !important;color:#f87171 !important;
+  border:1px solid #6b2a2a !important;border-radius:10px !important;
+  box-shadow:0 3px 0 #3a1515,0 6px 0 #1a0808 !important;
+}
+html.pitchB .eg-timer-track{stroke:#2a5a3e !important;}
+html.pitchB .eg-timer-num{color:#eaffed !important;}
+
+/* Game over */
+html.pitchB .eg-gameover{color:#eaffed !important;}
+html.pitchB .eg-see-missing-btn{color:#9ce1b6 !important;border-color:#2d6b3e !important;}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   pitchB — TOP 10
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+html.pitchB #top10Screen .mp-eyebrow{color:#9bb5a6 !important;}
+html.pitchB #top10Screen .mp-title{color:#fbfff9 !important;
+  text-shadow:0 2px #b5d2c0,0 4px #5e8970,0 7px #16402c,0 12px 15px #0009 !important;
+}
+html.pitchB #top10Screen .mp-sub{color:#9bb5a6 !important;}
+html.pitchB #top10Screen .mp-label{color:#7a9f88 !important;}
+
+/* League cards */
+html.pitchB .t10-league-card{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #4a7a5c !important;border-radius:14px !important;
+  box-shadow:0 4px 0 #0b271a,0 8px 15px #0008 !important;
+  color:#eaffed !important;
+}
+html.pitchB .t10-league-card:hover{border-color:#9ce1b6 !important;}
+
+/* Stat buttons */
+html.pitchB .t10-stat-btn{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #4a7a5c !important;border-radius:12px !important;
+  box-shadow:0 4px 0 #0b271a,0 8px 15px #0008 !important;
+  color:#eaffed !important;
+}
+html.pitchB .t10-stat-btn.active{
+  border-color:#9ce1b6 !important;background:linear-gradient(145deg,#1e4a35,#15382a) !important;
+}
+
+/* Mode buttons */
+html.pitchB .t10-mode-btn{
+  background:#102d1d !important;border:1px solid #4a7a5c !important;
+  color:#9bb5a6 !important;border-radius:10px !important;
+}
+html.pitchB .t10-mode-btn#t10Mode1p[style*="background:#e8b923"],
+html.pitchB .t10-mode-btn[style*="background:#e8b923"]{
+  background:linear-gradient(#f3fff6,#9ce1b6) !important;color:#0b2c1b !important;
+  border:1px solid #f0fff3 !important;
+  box-shadow:0 3px 0 #57976e,0 6px 0 #1e5135 !important;
+}
+
+/* Play area */
+html.pitchB .game-stat-box{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #4a7a5c !important;border-radius:12px !important;
+}
+html.pitchB .game-stat-label{color:#9bb5a6 !important;}
+html.pitchB .game-stat-val{color:#eaffed !important;}
+html.pitchB .t10-slot{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:1px solid #3a5a46 !important;border-radius:10px !important;
+}
+html.pitchB .t10-slot-num{color:#5a8a6e !important;}
+html.pitchB .t10-slot-bar{background:#0b2217 !important;}
+html.pitchB .t10-slot-name{color:#eaffed !important;}
+html.pitchB .t10-slot.found{
+  background:linear-gradient(145deg,#1e5135,#15402a) !important;
+  border-color:#4ade80 !important;
+}
+html.pitchB .t10-slot.found .t10-slot-num{color:#9ce1b6 !important;}
+html.pitchB .t10-slot.revealed{
+  background:linear-gradient(145deg,#1a2a22,#0f1c16) !important;
+  border-color:#3a5a46 !important;
+}
+html.pitchB .t10-slot.revealed .t10-slot-name{color:#5a8a6e !important;}
+html.pitchB .t10-slot.revealed .t10-slot-val{color:#3a5a46 !important;}
+
+/* Top 10 FINAL — reveal sweep, owner markers, missed labels */
+html.pitchB #t10Bar2p{gap:6px!important;margin-bottom:12px!important;align-items:center}
+html.pitchB #t10Bar2p>div{padding:5px 8px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-width:0}
+html.pitchB #t10P1Card>div:first-child{color:#ffb0b9!important;font:850 12px Inter,system-ui!important;letter-spacing:1px!important}
+html.pitchB #t10P2Card>div:first-child{color:#a8d6ff!important;font:850 12px Inter,system-ui!important;letter-spacing:1px!important}
+html.pitchB #t10Score1,html.pitchB #t10Score2{font-size:2.45rem!important;color:#f2fff7!important;text-shadow:0 3px 2px #061d12!important}
+html.pitchB #t10Bar2p>div:nth-child(2)>div:first-child{color:#c5e6d1!important;font:750 10px Inter,system-ui!important;letter-spacing:1.5px!important}
+html.pitchB #t10TurnEl{font:850 17px Inter,system-ui!important;color:#eafff0!important;white-space:nowrap}
+html.pitchB #t10Bar2p[data-turn='0'] #t10P1Card{border-bottom:3px solid #ed8492!important}
+html.pitchB #t10Bar2p[data-turn='1'] #t10P2Card{border-bottom:3px solid #83bfff!important}
+html.pitchB #t10GameTitle{margin-bottom:12px!important}
+html.pitchB #t10GameTitle>div:first-child{font:850 11px Inter,system-ui!important;color:#b2d9bf!important;letter-spacing:1.4px!important}
+html.pitchB #t10GameTitle>div:last-child{font:900 clamp(18px,4.7vw,23px)/1.15 Inter,system-ui!important;color:#f4fff8!important;letter-spacing:0!important}
+html.pitchB #t10Input{font:750 15px Inter,system-ui!important;border:1.5px solid #9ec9ab!important;min-height:46px;padding:10px 13px!important;margin-bottom:12px!important;box-shadow:0 2px 0 #225239!important}
+html.pitchB #t10Slots{gap:5px!important;margin-bottom:13px!important}
+html.pitchB #t10Slots .t10-slot{display:flex!important;min-height:39px;box-sizing:border-box;padding:6px 10px!important;gap:8px!important;border:1px solid #729b8185!important;border-radius:8px!important;background:linear-gradient(145deg,#1e513b8c,#0b302661)!important;box-shadow:0 2px 0 #0c2e22!important;transform:none!important}
+html.pitchB #t10Slots .t10-slot-num{width:26px!important;font:850 15px Inter,system-ui!important;color:#aacdb6!important;text-shadow:none!important;flex-shrink:0}
+html.pitchB #t10Slots .t10-slot-bar{height:11px!important;background:#94c5a522!important;max-width:100%;border:1px solid #b9e1c01a!important}
+html.pitchB #t10Slots .t10-slot.found{background:linear-gradient(170deg,#ffffff,#d5ebdc 90%)!important;border:1px solid #effff4!important;box-shadow:0 3px 0 #759e84,0 5px 6px #07241980!important}
+html.pitchB #t10Slots .t10-slot.found .t10-slot-num{color:#256344!important}
+html.pitchB #t10Slots .t10-slot.found .t10-slot-name,html.pitchB #t10Slots .t10-slot.found .t10-slot-val{color:#103623!important;text-shadow:none!important}
+html.pitchB #t10Slots .t10-slot.found[data-owner='0']{border-left:5px solid #e35b70!important}
+html.pitchB #t10Slots .t10-slot.found[data-owner='1']{border-left:5px solid #569ee1!important}
+html.pitchB #t10Slots .t10-slot-name{font:850 clamp(13px,3.7vw,16px)/1.15 Inter,system-ui!important;letter-spacing:0!important;min-width:0;overflow-wrap:anywhere;text-shadow:none!important}
+html.pitchB #t10Slots .t10-slot-val{font:900 16px Inter,system-ui!important;white-space:nowrap}
+html.pitchB #t10Slots .t10-slot.revealed{background:linear-gradient(145deg,#1941328f,#112f25ba)!important;border-color:#839e8d77!important;box-shadow:none!important}
+html.pitchB #t10Slots .t10-slot.revealed :is(.t10-slot-name,.t10-slot-val,.t10-slot-num){color:#b6d1c1!important;text-shadow:none!important}
+html.pitchB #t10Slots .t10-slot-badge{width:28px!important;height:28px!important;flex-shrink:0;object-fit:contain}
+html.pitchB #t10Slots .t10-slot-sub{font:700 10px Inter,system-ui!important;letter-spacing:0!important;max-width:90px;overflow-wrap:anywhere}
+html.pitchB #t10GiveUpBtn{width:min(100%,180px)!important;min-height:46px!important;margin:7px auto 0!important;background:linear-gradient(165deg,#f86e78,#dc394d 55%,#a71d33)!important;color:#fff!important;border:1px solid #ffb7be!important;box-shadow:inset 0 2px #fff6,0 4px #851b2d,0 7px 10px #0007!important;font:850 15px Inter,system-ui!important;letter-spacing:0!important}
+html.pitchB #t10End{margin-top:12px!important;padding:12px 6px 0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+html.pitchB #t10End>div:first-child{font:900 clamp(24px,7vw,31px)/1.15 Inter,system-ui!important;color:#f7fff9!important;letter-spacing:-.5px!important;text-shadow:0 3px 2px #061d12!important}
+html.pitchB #t10End>div:nth-child(2){font:900 23px Inter,system-ui!important;color:#d6f6df!important;margin-bottom:14px!important}
+html.pitchB #t10End>div:last-child{gap:9px!important}
+html.pitchB #t10End button{font:850 15px Inter,system-ui!important;min-height:46px!important;letter-spacing:0!important;border-radius:13px!important;min-width:116px;padding:10px 15px!important}
+html.pitchB #t10End button[onclick='t10StartGame()']{background:linear-gradient(165deg,#6ede9e,#229b56 52%,#0e6b37)!important;color:#fff!important;border:1px solid #baf4cc!important;box-shadow:inset 0 1px #e6ffebbb,0 4px #0c4d2c,0 7px #092e1c!important}
+html.pitchB #t10End button[onclick='t10BackToPicker()']{background:linear-gradient(165deg,#254f39,#102c21)!important;color:#f1fff6!important;border:1px solid #b2d6be!important;box-shadow:inset 0 1px #d8f8de55,0 4px #0b281c!important}
+html.pitchB #t10Game.t10-end-state #t10Bar2p>div:nth-child(2){visibility:hidden!important}
+html.pitchB #t10Game.t10-end-state #t10Bar2p>div{border-bottom:0!important}
+html.pitchB #top10Screen #t10Bar2p>div:nth-child(2){background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+html.pitchB #t10Game #t10Bar2p>div:nth-child(2){background:transparent!important;box-shadow:none!important;border:0!important}
+html.pitchB #t10Slots .t10-slot.revealed .t10-missed-label{font:750 10px Inter,system-ui!important;letter-spacing:0!important;color:#a8c1ae!important;flex-shrink:0;margin-left:4px;white-space:nowrap}
+html.pitchB #t10Slots .t10-slot.found.t10-reveal-wipe{animation:t10-reveal-wipe 420ms cubic-bezier(.2,.75,.3,1) both}
+@keyframes t10-reveal-wipe{from{clip-path:inset(0 100% 0 0);filter:brightness(1.25)}to{clip-path:inset(0 0 0 0);filter:brightness(1)}}
+@media(prefers-reduced-motion:reduce){html.pitchB #t10Slots .t10-slot.found.t10-reveal-wipe{animation:none!important}html.pitchB #t10Game .t10-slot{transition:none!important}}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   pitchB — CAREER PATH
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+html.pitchB #careerScreen .mp-eyebrow{color:#9bb5a6 !important;}
+html.pitchB #careerScreen .mp-title,html.pitchB .cp-title{
+  color:#fbfff9 !important;
+  text-shadow:0 2px #b5d2c0,0 4px #5e8970,0 7px #16402c,0 12px 15px #0009 !important;
+}
+html.pitchB #careerScreen .mp-sub{color:#9bb5a6 !important;}
+html.pitchB .cp-club-row{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #4a7a5c !important;border-radius:12px !important;
+  box-shadow:0 3px 0 #0b271a !important;
+}
+html.pitchB .cp-club-row.revealed{border-color:#9ce1b6 !important;}
+html.pitchB .cp-club-name{color:#eaffed !important;}
+html.pitchB .cp-club-years{color:#9bb5a6 !important;}
+html.pitchB .cp-hidden{color:#7a9f88 !important;}
+html.pitchB .cp-score-box{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #4a7a5c !important;border-radius:12px !important;
+}
+html.pitchB .cp-score-label{color:#9bb5a6 !important;}
+html.pitchB .cp-score-val{color:#eaffed !important;}
+html.pitchB .cp-next-btn{
+  background:linear-gradient(#f3fff6,#9ce1b6) !important;color:#0b2c1b !important;
+  border:1px solid #f0fff3 !important;border-radius:10px !important;
+  box-shadow:0 3px 0 #57976e,0 6px 0 #1e5135 !important;
+}
+html.pitchB .cp-giveup{color:#9ce1b6 !important;}
+html.pitchB .cp-correct-msg{color:#4ade80 !important;}
+
+/* Career Path inline-styled stat boxes */
+html.pitchB #careerScreen>div[style*="display:flex"][style*="gap:12px"]>div[style*="background:#111"]{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #4a7a5c !important;border-radius:12px !important;
+}
+html.pitchB #cpProgress{color:#9ce1b6 !important;}
+html.pitchB #cpInput{
+  background:#102d1d !important;border-color:#4a7a5c !important;color:#eaffed !important;
+}
+html.pitchB #cpInput::placeholder{color:#7a9f88 !important;}
+html.pitchB #careerScreen button[onclick*="cpSubmit"]{
+  background:linear-gradient(#f3fff6,#9ce1b6) !important;color:#0b2c1b !important;
+  border:1px solid #f0fff3 !important;border-radius:10px !important;
+  box-shadow:0 3px 0 #57976e,0 6px 0 #1e5135 !important;
+}
+html.pitchB #cpRevealBtn{
+  background:rgba(156,225,182,0.1) !important;border-color:#2d6b3e !important;color:#9ce1b6 !important;
+  border-radius:10px !important;
+}
+html.pitchB #careerScreen .mp-loose-btn{color:#9bb5a6 !important;}
+
+/* Top 10 inline-styled stat boxes */
+html.pitchB #t10Bar1p>div[style*="background:#111"],
+html.pitchB #t10Bar2p>div[style*="background:#111"]{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #4a7a5c !important;border-radius:12px !important;
+}
+html.pitchB #t10Found1p{color:#9ce1b6 !important;}
+html.pitchB #t10Input{
+  background:#102d1d !important;border-color:#4a7a5c !important;color:#eaffed !important;
+}
+html.pitchB #t10Input::placeholder{color:#7a9f88 !important;}
+html.pitchB #t10GiveUpBtn{
+  background:linear-gradient(145deg,#2a1414,#1a0a0a) !important;
+  border:2px solid #6b2a2a !important;color:#f5c6c6 !important;
+  border-radius:10px !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   pitchB — GUESS THE BADGE
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+html.pitchB #gtbScreen .mp-eyebrow{color:#9bb5a6 !important;}
+html.pitchB .gtb-title{
+  text-shadow:0 2px #b5d2c0,0 4px #5e8970,0 7px #16402c,0 12px 15px #0009 !important;
+}
+html.pitchB .gtb-badge-card{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;border-radius:16px !important;
+  box-shadow:0 4px 0 #0b271a,0 8px 15px #0008 !important;
+}
+html.pitchB #gtbBadgeWrap{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;border-radius:16px !important;
+  box-shadow:0 4px 0 #0b271a,0 8px 15px #0008 !important;
+}
+html.pitchB .gtb-eyebrow{color:#9bb5a6 !important;}
+html.pitchB #gtbScreen .mb-statbox{
+  background:linear-gradient(145deg,#193e2c,#0b2217) !important;
+  border:2px solid #4a7a5c !important;border-radius:12px !important;
+}
+html.pitchB #gtbScore{color:#9ce1b6 !important;}
+html.pitchB #gtbInput{
+  background:#102d1d !important;border-color:#4a7a5c !important;color:#eaffed !important;
+}
+html.pitchB #gtbInput::placeholder{color:#7a9f88 !important;}
+html.pitchB #gtbScreen button[onclick*="gtbGuess"]{
+  background:linear-gradient(#f3fff6,#9ce1b6) !important;color:#0b2c1b !important;
+  border:1px solid #f0fff3 !important;border-radius:10px !important;
+  box-shadow:0 3px 0 #57976e,0 6px 0 #1e5135 !important;
+}
+html.pitchB #gtbCountryHint button{
+  background:rgba(156,225,182,0.1) !important;border-color:#2d6b3e !important;color:#9ce1b6 !important;
+  border-radius:10px !important;
+}
+html.pitchB #gtbHint{color:#9bb5a6 !important;}
+html.pitchB .gtb-hint-btn{
+  background:rgba(156,225,182,0.1) !important;border-color:#2d6b3e !important;color:#9ce1b6 !important;
+  border-radius:10px !important;
+}
+html.pitchB .gtb-hint-text{color:#9bb5a6 !important;}
+html.pitchB .gtb-correct{color:#4ade80 !important;font-weight:700 !important;}
+html.pitchB .gtb-wrong{color:#f87171 !important;font-weight:700 !important;}
+html.pitchB #gtbNextBtn,html.pitchB .gtb-next-btn{
+  background:linear-gradient(#f3fff6,#9ce1b6) !important;color:#0b2c1b !important;
+  border:1px solid #f0fff3 !important;border-radius:10px !important;
+  box-shadow:0 3px 0 #57976e,0 6px 0 #1e5135 !important;
+}
+html.pitchB .gtb-end-title{color:#fbfff9 !important;}
+html.pitchB .gtb-end-score{color:#9ce1b6 !important;}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   pitchB — EMAIL VERIFICATION MODAL
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+html.pitchB .verify-modal{
+  background:linear-gradient(180deg,#193e2c,#0b2217) !important;
+  border:2px solid #b5d5be !important;border-radius:20px !important;
+  box-shadow:0 4px 0 #0b271a,0 8px 15px #0008 !important;
+}
+html.pitchB .verify-title{color:#fbfff9 !important;}
+html.pitchB .verify-sub{color:#9bb5a6 !important;}
+html.pitchB .verify-email{color:#9ce1b6 !important;font-weight:700 !important;}
+html.pitchB .verify-code-input{
+  background:#102d1d !important;border-color:#4a7a5c !important;color:#eaffed !important;
+}
+html.pitchB .verify-confirm-btn{
+  background:linear-gradient(#f3fff6,#9ce1b6) !important;color:#0b2c1b !important;
+  border:1px solid #f0fff3 !important;border-radius:10px !important;
+  box-shadow:0 3px 0 #57976e,0 6px 0 #1e5135 !important;
+}
+html.pitchB .verify-resend{color:#9ce1b6 !important;}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   pitchB — REALISTIC ICONS for FUP
+   Replace emoji ⚽ and 👟 with realistic football/boot images via CSS
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+html.pitchB .eg-mc-icon[data-icon="⚽"]{
+  font-size:0 !important;width:64px !important;height:64px !important;
+  background:url('realistic-football.png') center/contain no-repeat !important;
+  display:block !important;margin:0 auto 12px !important;
+}
+html.pitchB .eg-mc-icon[data-icon="👟"]{
+  font-size:0 !important;width:64px !important;height:64px !important;
+  background:url('realistic-golden-boot.png') center/contain no-repeat !important;
+  display:block !important;margin:0 auto 12px !important;
+}
+html.pitchB .eg-cat-icon[data-icon="⚽"]{
+  font-size:0 !important;width:48px !important;height:48px !important;
+  background:url('realistic-football.png') center/contain no-repeat !important;
+}
+html.pitchB .eg-cat-icon[data-icon="👟"]{
+  font-size:0 !important;width:48px !important;height:48px !important;
+  background:url('realistic-golden-boot.png') center/contain no-repeat !important;
+}
+
+/* ── Footer ── */
+html.pitchB .footer{color:#5a7a66 !important;}

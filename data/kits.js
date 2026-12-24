@@ -12,7 +12,7 @@ const KIT_DATA = {
   "Bobby Charlton":       { body:"#da291c", accent:"#ffe500", stripe:null,      num:9,  label:"CHARLTON" },
   "Ronaldinho":           { body:"#003da5", accent:"#f5a800", stripe:"#a50044", style:"barca", num:10, label:"RONALDINHO" },
   "David Beckham":        { body:"#da291c", accent:"#ffe500", stripe:null,      num:7,  label:"BECKHAM" },
-  "Zlatan Ibrahimović":   { body:"#004170", accent:"#ee0000", stripe:null,      num:10, label:"IBRAHIMOVIĆ" },
+  "Zlatan Ibrahimović":   { body:"#004170", accent:"#ee0000", letterColor:"#ffffff", stripe:null, num:10, label:"IBRAHIMOVIĆ" },
   "Ronaldo Nazário":      { body:"#f5f5f5", accent:"#d4a017", stripe:null,      num:9,  label:"RONALDO" },
   "Zinedine Zidane":      { body:"#f5f5f5", accent:"#d4a017", stripe:null,      num:5,  label:"ZIDANE" },
   "Thierry Henry":        { body:"#ef0107", accent:"#ffffff", stripe:null,      num:14, label:"HENRY" },
@@ -43,16 +43,19 @@ const KIT_DATA = {
   "Marcelo":              { body:"#f5f5f5", accent:"#d4a017", stripe:null,      num:12, label:"MARCELO" },
 };
 
+let _kitId = 0;
+
 function generateKitSVG(playerName, kitOverride) {
-  const k = kitOverride || KIT_DATA[playerName];     // current players bring their own kit (built from their club's colours by tools/build-hol.mjs)
+  const k = kitOverride || KIT_DATA[playerName];
   if (!k) return null;
 
+  const uid = 'k' + (++_kitId);
   const W = 340, H = 380;
   const bodyPath = "M 125 68 Q 170 88 215 68 L 275 92 L 312 108 L 308 168 L 268 150 L 264 310 Q 264 326 248 326 L 92 326 Q 76 326 76 310 L 72 150 L 28 168 L 24 108 L 65 92 Z";
 
   let stripesHTML = "";
   if (k.stripe && k.style === "barca") {
-    stripesHTML = `<g clip-path="url(#kc)">
+    stripesHTML = `<g clip-path="url(#${uid}c)">
       <rect x="26"  y="60" width="27" height="280" fill="${k.stripe}"/>
       <rect x="80"  y="60" width="27" height="280" fill="${k.stripe}"/>
       <rect x="134" y="60" width="27" height="280" fill="${k.stripe}"/>
@@ -61,14 +64,14 @@ function generateKitSVG(playerName, kitOverride) {
       <rect x="296" y="60" width="27" height="280" fill="${k.stripe}"/>
     </g>`;
   } else if (k.stripe && k.style === "juve") {
-    stripesHTML = `<g clip-path="url(#kc)">
+    stripesHTML = `<g clip-path="url(#${uid}c)">
       <rect x="22"  y="60" width="40" height="280" fill="${k.stripe}"/>
       <rect x="102" y="60" width="40" height="280" fill="${k.stripe}"/>
       <rect x="182" y="60" width="40" height="280" fill="${k.stripe}"/>
       <rect x="262" y="60" width="40" height="280" fill="${k.stripe}"/>
     </g>`;
   } else if (k.stripe && k.style === "milan") {
-    stripesHTML = `<g clip-path="url(#kc)">
+    stripesHTML = `<g clip-path="url(#${uid}c)">
       <rect x="22"  y="60" width="38" height="280" fill="${k.stripe}"/>
       <rect x="98"  y="60" width="38" height="280" fill="${k.stripe}"/>
       <rect x="174" y="60" width="38" height="280" fill="${k.stripe}"/>
@@ -78,21 +81,49 @@ function generateKitSVG(playerName, kitOverride) {
 
   const bodyStroke = k.body === "#f5f5f5" ? "#cccccc" : k.body;
   const isLight = k.body === "#f5f5f5";
-  const numColor = isLight ? (k.accent === "#d4a017" ? k.accent : "#111111") : k.accent;
+  const numColor = k.letterColor || (isLight ? (k.accent === "#d4a017" ? k.accent : "#111111") : k.accent);
   const nameColor = numColor;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" height="100%">
   <defs>
-    <filter id="ds">
+    <filter id="${uid}ds">
       <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#00000045"/>
     </filter>
-    <clipPath id="kc">
+    <clipPath id="${uid}c">
       <path d="${bodyPath}"/>
     </clipPath>
+    <linearGradient id="${uid}side" x1="0%" y1="10%" x2="100%" y2="10%">
+      <stop offset="0%" stop-color="#000" stop-opacity=".40"/>
+      <stop offset="20%" stop-color="#000" stop-opacity=".12"/>
+      <stop offset="45%" stop-color="#fff" stop-opacity=".18"/>
+      <stop offset="62%" stop-color="#fff" stop-opacity=".09"/>
+      <stop offset="80%" stop-color="#000" stop-opacity=".16"/>
+      <stop offset="100%" stop-color="#000" stop-opacity=".38"/>
+    </linearGradient>
+    <linearGradient id="${uid}ht" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff" stop-opacity=".24"/>
+      <stop offset="20%" stop-color="#fff" stop-opacity=".06"/>
+      <stop offset="70%" stop-color="#000" stop-opacity=".05"/>
+      <stop offset="100%" stop-color="#000" stop-opacity=".29"/>
+    </linearGradient>
+    <pattern id="${uid}weave" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 0L4 4 M4 0L0 4" stroke="#fff" stroke-opacity=".04" stroke-width=".55"/>
+    </pattern>
   </defs>
-  <g filter="url(#ds)">
+  <g filter="url(#${uid}ds)">
     <path d="${bodyPath}" fill="${k.body}" stroke="${bodyStroke}" stroke-width="1.5"/>
     ${stripesHTML}
+    <g clip-path="url(#${uid}c)">
+      <rect x="10" y="50" width="320" height="285" fill="url(#${uid}side)"/>
+      <rect x="10" y="50" width="320" height="285" fill="url(#${uid}ht)"/>
+      <rect x="10" y="50" width="320" height="285" fill="url(#${uid}weave)"/>
+      <path d="M73 93 Q95 110 76 151 M267 93 Q245 110 264 151" fill="none" stroke="#000" stroke-opacity=".24" stroke-width="3"/>
+      <path d="M77 96 Q98 112 80 148 M263 96 Q242 112 260 148" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1.8"/>
+      <path d="M84 175Q91 228 89 301 M256 175Q249 228 251 301" fill="none" stroke="#000" stroke-opacity=".15" stroke-width="4"/>
+      <path d="M92 180Q101 237 98 297 M247 180Q239 237 242 297" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3"/>
+      <path d="M27 157L73 140 M267 140L309 157 M81 315Q170 322 259 315" fill="none" stroke="#000" stroke-opacity=".20" stroke-width="4"/>
+      <path d="M28 153L72 136 M268 136L310 153 M81 311Q170 318 259 311" fill="none" stroke="#fff" stroke-opacity=".20" stroke-width="2"/>
+    </g>
     <path d="${bodyPath}" fill="none" stroke="${bodyStroke}" stroke-width="1.5"/>
     <path d="M 140 68 Q 170 84 200 68 L 197 58 Q 170 72 143 58 Z" fill="${k.accent}" stroke="${k.accent === "#ffffff" ? "#cccccc" : k.accent}" stroke-width="1"/>
   </g>
