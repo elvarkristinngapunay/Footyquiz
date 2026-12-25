@@ -113,6 +113,7 @@ function generateKitSVG(playerName, kitOverride) {
   <g filter="url(#${uid}ds)">
     <path d="${bodyPath}" fill="${k.body}" stroke="${bodyStroke}" stroke-width="1.5"/>
     ${stripesHTML}
+    ${k.sleeves ? `<g clip-path="url(#${uid}c)"><path d="M24 108 L65 92 L105 76 Q95 110 72 150 L28 168 Z" fill="${k.sleeves}"/><path d="M312 108 L275 92 L235 76 Q245 110 268 150 L308 168 Z" fill="${k.sleeves}"/></g>` : ''}
     <g clip-path="url(#${uid}c)">
       <rect x="10" y="50" width="320" height="285" fill="url(#${uid}side)"/>
       <rect x="10" y="50" width="320" height="285" fill="url(#${uid}ht)"/>

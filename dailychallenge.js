@@ -330,7 +330,7 @@
     const ans = show ? st.ans[i] : null;
     const card = (p, key) => {
       const mine = show && ans.pick === p.n;
-      return `<div class="dc-pc ${show ? (mine ? (ans.ok ? 'right' : 'wrong') : 'dim') : 'pick'}" ${show ? '' : `data-k="${key}"`}>${mine ? '<div class="dc-mine">YOUR PICK</div>' : ''}${kit(p.n) || ''}<div class="nm">${esc(p.n)}</div><div class="sb">${p.fl} ${esc(p.nat)}</div><div class="val ${show ? '' : 'hid'}" style="font-size:1.1rem">${show ? fmtBorn(p.b) : 'born ?'}</div>${show ? `<div class="dc-age ${p.n === older ? 'old' : 'young'}">${p.n === older ? 'OLDER' : 'YOUNGER'}</div>` : ''}</div>`;
+      return `<div class="dc-pc ${show ? (mine ? (ans.ok ? 'right' : 'wrong') : 'dim') : 'pick'}" ${show ? '' : `data-k="${key}"`}>${mine ? '<div class="dc-mine">YOUR PICK</div>' : ''}<div class="nm">${esc(p.n)}</div><div class="sb"><span class="dc-preview-flag">${p.fl}</span><span class="dc-preview-country">${esc(p.nat)}</span></div><div class="val ${show ? '' : 'hid'}" style="font-size:1.1rem">${show ? fmtBorn(p.b) : 'born ?'}</div>${show ? `<div class="dc-age ${p.n === older ? 'old' : 'young'}">${p.n === older ? 'OLDER' : 'YOUNGER'}</div>` : ''}</div>`;
     };
     host.innerHTML = dots + `<div class="dc-q">Round ${i + 1} of 5 — who is <b>older</b>?</div>` +
       (show ? `<div class="dc-verdict ${ans.ok ? 'ok' : 'no'}">${ans.ok ? '✓ CORRECT' : '✗ WRONG'}</div>` : '') +
@@ -429,7 +429,7 @@
     const won = score > 0;
     const headColor = won ? '#4ade80' : '#f87171';
     const subStyle = won ? 'font-size:1.1rem;color:#fff;font-weight:700;margin-top:6px;' : 'font-size:0.85rem;color:var(--bl-incard);font-weight:700;margin-top:2px;';
-    return `<div class="dc-result">${score >= 100 ? confetti() : ''}<div class="rt" style="color:${headColor};font-size:2.4rem;">${won ? '✅ ' : ''}${esc(title)}</div><div style="${subStyle}">${sub}</div><div class="dc-score" style="margin-top:8px">+${score}<small> / 100</small></div><div class="dc-actions" style="margin-top:10px"><button class="dc-btn big" onclick="dcBackHome()">Continue ›</button></div></div>`;
+    return `<div class="dc-result">${score >= 100 ? confetti() : ''}<div class="rt" style="color:${headColor};font-size:2.4rem;">${won ? '✅ ' : ''}${esc(title)}</div><div class="sm" style="${subStyle}">${sub}</div><div class="dc-score" style="margin-top:8px">+${score}<small> / 100</small></div><div class="dc-actions" style="margin-top:10px"><button class="dc-btn big" onclick="dcBackHome()">Continue ›</button></div></div>`;
   };
 
   // ── the screens ────────────────────────────────────────────────────────────────────────────────────────────────

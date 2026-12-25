@@ -4022,7 +4022,15 @@ function egStadiumOneEdit(a,b){
   return edits+(i<a.length||j<b.length?1:0)===1;
 }
 function egFindPlayer(input,allowTypo=false){
-  if(!egDataset.stadiumAnswers){ const norm=egNormalize(input); return egDataset.players.find(p=>egNormalize(p.name)===norm||p.aliases.some(a=>egNormalize(a)===norm)); }
+  if(!egDataset.stadiumAnswers){
+    const norm=egNormalize(input);
+    const matches=egDataset.players.filter(p=>egNormalize(p.name)===norm||p.aliases.some(a=>egNormalize(a)===norm));
+    if(matches.length<=1) return matches[0]||null;
+    const eligible=matches.filter(p=>!egAlreadyNamed(p));
+    if(!eligible.length) return matches[0];
+    const nameHit=eligible.find(p=>egNormalize(p.name)===norm);
+    return nameHit||eligible[0];
+  }
   const norm=egStadiumNormalize(input);
   const names=p=>[p.name,...p.aliases].map(egStadiumNormalize);
   const exact=egDataset.players.filter(p=>names(p).includes(norm));
@@ -4859,13 +4867,15 @@ function showResult(correct,leftVal,rightVal){
       </div>
       <button class="btn btn-higher" style="background:#2a1f00;color:var(--gold);border-color:#4a3800;" onclick="startGame('${category}')">Play Again</button>
       <button class="btn" style="background:transparent;color:#555;border:1px solid #222;font-size:0.8rem;" onclick="goMenu()">Back to Menu</button>`;
+    document.getElementById("resultEl").innerHTML="";
   } else {
-    btnsDiv.innerHTML=`<button class="btn btn-higher" id="btnNext" onclick="nextRound()">Next →</button>`;
+    btnsDiv.innerHTML='';
+    const resEl=document.getElementById("resultEl");
+    resEl.innerHTML=`<div style="text-align:center;padding:16px 0 8px;"><button class="btn btn-higher" id="btnNext" onclick="nextRound()" style="min-width:200px;">Next →</button></div>`;
     setupHolTouch(document.getElementById('btnNext'),nextRound);
   }
 
-  document.getElementById("resultEl").innerHTML="";
-  setTimeout(()=>rc.scrollIntoView({behavior:"smooth",block:"nearest"}),100);
+  setTimeout(()=>{const target=document.getElementById(gameOver?"rightCard":"resultEl");if(target)target.scrollIntoView({behavior:"smooth",block:"nearest"});},100);
 }
 
 // ── NEXT ROUND ────────────────────────────────────────────────────────────────
@@ -5633,7 +5643,8 @@ function sxiSubmit(){
     const starter=sxiTeam.starters[si];
     if(typeof generateKitSVG==='function'){
       try{
-        const kitSvg=generateKitSVG(starter.name);
+        const ctxKit=typeof resolveStarterKit==='function'?resolveStarterKit(sxiTeam.id,starter):null;
+        const kitSvg=generateKitSVG(starter.name,ctxKit);
         if(kitSvg){
           const tmp=document.createElement('div');tmp.innerHTML=kitSvg;
           const svg=tmp.querySelector('svg');
@@ -6695,6 +6706,7 @@ function updateFriendsNav(){
 <script src="data/career-path.js?v=3"></script>
 <script src="data/sxi-teams.js"></script>
 <script src="data/sxi-pl-winners.js"></script>
+<script src="data/sxi-kits.js?v=1"></script>
 <script src="data/trophies.js"></script>
 <script src="data/moneyball-transfers.js?v=9"></script>
 <script src="data/top10.js?v=12"></script>
@@ -8945,84 +8957,84 @@ function snNext(){
 // ====================== JOURNEYMAN ======================
 const JM_PLAYERS = [
   { name:'Zlatan Ibrahimović', clubs:['Malmö','Ajax','Juventus','Inter Milan','Barcelona','AC Milan','PSG','Manchester United','LA Galaxy','AC Milan'] },
-  { name:'David Beckham', clubs:['Manchester United','Real Madrid','LA Galaxy','AC Milan','PSG'] },
+  { name:'David Beckham', clubs:['Manchester United','Preston North End','Real Madrid','LA Galaxy','AC Milan','PSG'], loanOnly:['Preston North End','AC Milan'] },
   { name:'Thierry Henry', clubs:['Monaco','Juventus','Arsenal','Barcelona','New York Red Bulls'] },
-  { name:'Ronaldinho', clubs:['Grêmio','PSG','Barcelona','AC Milan','Flamengo','Atlético Mineiro'] },
+  { name:'Ronaldinho', clubs:['Grêmio','PSG','Barcelona','AC Milan','Flamengo','Atlético Mineiro','Querétaro','Fluminense'] },
   { name:'Cesc Fàbregas', clubs:['Arsenal','Barcelona','Chelsea','Monaco','Como'] },
-  { name:'Mario Balotelli', clubs:['Inter Milan','Manchester City','AC Milan','Liverpool','Nice','Marseille','Brescia','Adana Demirspor','Genoa','Al Ittifaq'] },
-  { name:'Pierre-Emerick Aubameyang', clubs:['AC Milan','Dijon','Lille','Monaco','Saint-Étienne','Borussia Dortmund','Arsenal','Barcelona','Chelsea','Marseille','Al-Qadsiah','Deportivo La Coruña'] },
-  { name:'Samuel Eto\'o', clubs:['Real Madrid','Mallorca','Barcelona','Inter Milan','Anzhi Makhachkala','Chelsea','Everton'] },
+  { name:'Mario Balotelli', clubs:['Lumezzane','Inter Milan','Manchester City','AC Milan','Liverpool','Nice','Marseille','Brescia','Monza','Adana Demirspor','Sion','Genoa','Al Ittifaq'] },
+  { name:'Pierre-Emerick Aubameyang', clubs:['Dijon','Lille','Monaco','Saint-Étienne','Borussia Dortmund','Arsenal','Barcelona','Chelsea','Marseille','Al-Qadsiah','Deportivo La Coruña'], loanOnly:['Dijon','Lille','Monaco'] },
+  { name:'Samuel Eto\'o', clubs:['Real Madrid','Leganés','Mallorca','Barcelona','Inter Milan','Anzhi Makhachkala','Chelsea','Everton','Sampdoria','Antalyaspor','Konyaspor','Qatar SC'], loanOnly:['Leganés'] },
   { name:'Robin van Persie', clubs:['Feyenoord','Arsenal','Manchester United','Fenerbahçe'] },
-  { name:'Alexis Sánchez', clubs:['Cobreloa','Udinese','Barcelona','Arsenal','Manchester United','Inter Milan','Marseille'] },
-  { name:'Robert Lewandowski', clubs:['Lech Poznań','Borussia Dortmund','Bayern Munich','Barcelona','Chicago Fire'] },
+  { name:'Alexis Sánchez', clubs:['Cobreloa','Colo-Colo','River Plate','Udinese','Barcelona','Arsenal','Manchester United','Inter Milan','Marseille','Sevilla','CF Montréal'], loanOnly:['Colo-Colo','River Plate'] },
+  { name:'Robert Lewandowski', clubs:['Delta Warsaw','Znicz Pruszków','Lech Poznań','Borussia Dortmund','Bayern Munich','Barcelona','Chicago Fire'] },
   { name:'Gonzalo Higuaín', clubs:['River Plate','Real Madrid','Napoli','Juventus','AC Milan','Chelsea','Inter Miami'] },
   { name:'Angel Di María', clubs:['Rosario Central','Benfica','Real Madrid','Manchester United','PSG','Juventus','Benfica'] },
-  { name:'James Rodríguez', clubs:['Banfield','Porto','Monaco','Real Madrid','Bayern Munich','Everton','Al-Rayyan','Olympiacos','São Paulo','Rayo Vallecano','León','Minnesota United'] },
+  { name:'James Rodríguez', clubs:['Envigado','Banfield','Porto','Monaco','Real Madrid','Bayern Munich','Everton','Al-Rayyan','Olympiacos','São Paulo','Rayo Vallecano','León','Minnesota United','Atlético Nacional'], loanOnly:['Bayern Munich'] },
   { name:'Edinson Cavani', clubs:['Danubio','Palermo','Napoli','PSG','Manchester United','Valencia','Boca Juniors'] },
   { name:'Cristiano Ronaldo', clubs:['Sporting CP','Manchester United','Real Madrid','Juventus','Manchester United','Al Nassr'] },
-  { name:'Neymar', clubs:['Santos','Barcelona','PSG','Al Hilal','Santos'] },
+  { name:'Neymar', clubs:['Santos','Barcelona','PSG','Al-Hilal','Santos'] },
   { name:'Wayne Rooney', clubs:['Everton','Manchester United','DC United','Derby County'] },
-  { name:'Andrea Pirlo', clubs:['Brescia','Inter Milan','AC Milan','Juventus','New York City FC'] },
-  { name:'Frank Lampard', clubs:['West Ham','Chelsea','Manchester City','New York City FC'] },
+  { name:'Andrea Pirlo', clubs:['Brescia','Inter Milan','Reggina','AC Milan','Juventus','New York City FC'], loanOnly:['Reggina'] },
+  { name:'Frank Lampard', clubs:['Swansea City','West Ham','Chelsea','Manchester City','New York City FC'], loanOnly:['Swansea City'] },
   { name:'Fernando Torres', clubs:['Atlético Madrid','Liverpool','Chelsea','AC Milan','Atlético Madrid','Sagan Tosu'] },
-  { name:'Didier Drogba', clubs:['Le Mans','Guingamp','Marseille','Chelsea','Shanghai Shenhua','Galatasaray','Chelsea','Montreal Impact'] },
-  { name:'Carlos Tevez', clubs:['Boca Juniors','Corinthians','West Ham','Manchester United','Manchester City','Juventus','Boca Juniors'] },
+  { name:'Didier Drogba', clubs:['Le Mans','Guingamp','Marseille','Chelsea','Shanghai Shenhua','Galatasaray','Chelsea','Montreal Impact','Phoenix Rising'] },
+  { name:'Carlos Tevez', clubs:['Boca Juniors','Corinthians','West Ham','Manchester United','Manchester City','Juventus','Shanghai Shenhua','Boca Juniors'] },
   { name:'Gareth Bale', clubs:['Southampton','Tottenham','Real Madrid','LAFC'] },
   { name:'Mesut Özil', clubs:['Schalke 04','Werder Bremen','Real Madrid','Arsenal','Fenerbahçe','İstanbul Başakşehir'] },
-  { name:'Karim Benzema', clubs:['Lyon','Real Madrid','Al-Ittihad'] },
+  { name:'Karim Benzema', clubs:['Lyon','Real Madrid','Al-Ittihad','Al-Hilal'] },
   { name:'Clarence Seedorf', clubs:['Ajax','Sampdoria','Real Madrid','Inter Milan','AC Milan','Botafogo'] },
   { name:'Patrick Vieira', clubs:['Cannes','AC Milan','Arsenal','Juventus','Inter Milan','Manchester City'] },
   { name:'Michael Owen', clubs:['Liverpool','Real Madrid','Newcastle United','Manchester United','Stoke City'] },
-  { name:'Xabi Alonso', clubs:['Real Sociedad','Liverpool','Real Madrid','Bayern Munich'] },
+  { name:'Xabi Alonso', clubs:['Real Sociedad','Eibar','Liverpool','Real Madrid','Bayern Munich'], loanOnly:['Eibar'] },
   { name:'Dani Alves', clubs:['Bahia','Sevilla','Barcelona','Juventus','PSG','São Paulo','Barcelona','Pumas UNAM'] },
-  { name:'Philippe Coutinho', clubs:['Vasco da Gama','Inter Milan','Espanyol','Liverpool','Barcelona','Bayern Munich','Aston Villa','Al-Duhail','Vasco da Gama'] },
-  { name:'Ivan Rakitić', clubs:['Basel','Schalke 04','Sevilla','Barcelona','Sevilla'] },
-  { name:'Diego Forlán', clubs:['Independiente','Manchester United','Villarreal','Atlético Madrid','Inter Milan','Internacional','Cerezo Osaka','Peñarol','Mumbai City'] },
-  { name:'Emmanuel Adebayor', clubs:['Metz','Monaco','Arsenal','Manchester City','Real Madrid','Tottenham','Crystal Palace','İstanbul Başakşehir'] },
-  { name:'Hernán Crespo', clubs:['River Plate','Parma','Lazio','Inter Milan','Chelsea','AC Milan','Parma'] },
-  { name:'Robinho', clubs:['Santos','Real Madrid','Manchester City','AC Milan','Santos','Atlético Mineiro'] },
-  { name:'Juan Sebastián Verón', clubs:['Estudiantes','Boca Juniors','Sampdoria','Parma','Lazio','Manchester United','Chelsea','Estudiantes'] },
-  { name:'David Trezeguet', clubs:['Platense','Monaco','Juventus','Hercules','River Plate','Newell\'s Old Boys'] },
-  { name:'Nicolas Anelka', clubs:['PSG','Arsenal','Real Madrid','Liverpool','Manchester City','Bolton','Chelsea','Shanghai Shenhua','West Brom'] },
-  { name:'Luis Suárez', clubs:['Nacional','Groningen','Ajax','Liverpool','Barcelona','Atlético Madrid','Nacional','Inter Miami','Grêmio'] },
+  { name:'Philippe Coutinho', clubs:['Vasco da Gama','Inter Milan','Espanyol','Liverpool','Barcelona','Bayern Munich','Aston Villa','Al-Duhail','Vasco da Gama','Santos'], loanOnly:['Bayern Munich'] },
+  { name:'Ivan Rakitić', clubs:['Basel','Schalke 04','Sevilla','Barcelona','Sevilla','Al-Shabab','Hajduk Split'] },
+  { name:'Diego Forlán', clubs:['Independiente','Manchester United','Villarreal','Atlético Madrid','Inter Milan','Internacional','Cerezo Osaka','Peñarol','Mumbai City','Kitchee'] },
+  { name:'Emmanuel Adebayor', clubs:['Metz','Monaco','Arsenal','Manchester City','Real Madrid','Tottenham','Crystal Palace','İstanbul Başakşehir','Kayserispor','Olimpia'], loanOnly:['Real Madrid'] },
+  { name:'Hernán Crespo', clubs:['River Plate','Parma','Lazio','Inter Milan','Chelsea','AC Milan','Genoa'], loanOnly:['AC Milan'] },
+  { name:'Robinho', clubs:['Santos','Real Madrid','Manchester City','AC Milan','Guangzhou Evergrande','Atlético Mineiro','Sivasspor','İstanbul Başakşehir'] },
+  { name:'Juan Sebastián Verón', clubs:['Estudiantes','Boca Juniors','Sampdoria','Parma','Lazio','Manchester United','Chelsea','Inter Milan','Estudiantes'], loanOnly:['Inter Milan'] },
+  { name:'David Trezeguet', clubs:['Platense','Monaco','Juventus','Hercules','Baniyas','River Plate','Newell\'s Old Boys','Pune City'] },
+  { name:'Nicolas Anelka', clubs:['PSG','Arsenal','Real Madrid','Liverpool','Manchester City','Fenerbahçe','Bolton','Chelsea','Shanghai Shenhua','Juventus','West Brom','Mumbai City'], loanOnly:['Liverpool','Juventus'] },
+  { name:'Luis Suárez', clubs:['Nacional','Groningen','Ajax','Liverpool','Barcelona','Atlético Madrid','Grêmio','Inter Miami'] },
   { name:'Sergio Agüero', clubs:['Independiente','Atlético Madrid','Manchester City','Barcelona'] },
   { name:'Memphis Depay', clubs:['PSV','Manchester United','Lyon','Barcelona','Atlético Madrid','Corinthians'] },
   { name:'Romelu Lukaku', clubs:['Anderlecht','Chelsea','West Brom','Everton','Manchester United','Inter Milan','Chelsea','Roma','Napoli','Fenerbahçe'] },
-  { name:'David Luiz', clubs:['Vitória','Benfica','Chelsea','PSG','Chelsea','Arsenal','Flamengo'] },
-  { name:'Thiago Silva', clubs:['Fluminense','AC Milan','PSG','Chelsea','Fluminense'] },
+  { name:'David Luiz', clubs:['Vitória','Benfica','Chelsea','PSG','Chelsea','Arsenal','Flamengo','Fortaleza','Pafos'] },
+  { name:'Thiago Silva', clubs:['RS Futebol','Juventude','Fluminense','AC Milan','PSG','Chelsea','Fluminense','Porto'] },
   { name:'Willian', clubs:['Corinthians','Shakhtar Donetsk','Anzhi Makhachkala','Chelsea','Arsenal','Corinthians','Fulham','Olympiacos','Fulham','Grêmio'] },
-  { name:'Yaya Touré', clubs:['Beveren','Metalurh Donetsk','Olympiacos','Monaco','Barcelona','Manchester City'] },
-  { name:'Samir Nasri', clubs:['Marseille','Arsenal','Manchester City','Antalyaspor','West Ham','Anderlecht'] },
+  { name:'Yaya Touré', clubs:['Beveren','Metalurh Donetsk','Olympiacos','Monaco','Barcelona','Manchester City','Qingdao Huanghai'] },
+  { name:'Samir Nasri', clubs:['Marseille','Arsenal','Manchester City','Sevilla','Antalyaspor','West Ham','Anderlecht'], loanOnly:['Sevilla'] },
   { name:'Christian Eriksen', clubs:['Ajax','Tottenham','Inter Milan','Brentford','Manchester United','Wolfsburg'] },
   { name:'Álvaro Morata', clubs:['Real Madrid','Juventus','Chelsea','Atlético Madrid','Juventus','Atlético Madrid','AC Milan','Galatasaray','Como','Leganés'] },
   { name:'Lukas Podolski', clubs:['Köln','Bayern Munich','Arsenal','Inter Milan','Galatasaray','Vissel Kobe','Antalyaspor','Górnik Zabrze'] },
-  { name:'Edgar Davids', clubs:['Ajax','AC Milan','Juventus','Barcelona','Inter Milan','Tottenham'] },
-  { name:'Peter Schmeichel', clubs:['Brøndby','Manchester United','Sporting CP','Aston Villa','Manchester City'] },
+  { name:'Edgar Davids', clubs:['Ajax','AC Milan','Juventus','Barcelona','Inter Milan','Tottenham','Crystal Palace','Barnet'], loanOnly:['Barcelona'] },
+  { name:'Peter Schmeichel', clubs:['Gladsaxe-Hero','Hvidovre','Brøndby','Manchester United','Sporting CP','Aston Villa','Manchester City'] },
   { name:'Fabio Cannavaro', clubs:['Napoli','Parma','Inter Milan','Juventus','Real Madrid','Al Ahli'] },
-  { name:'Ashley Cole', clubs:['Arsenal','Chelsea','Roma','LA Galaxy','Derby County'] },
-  { name:'Henrik Larsson', clubs:['Helsingborgs','Feyenoord','Celtic','Barcelona','Helsingborgs'] },
+  { name:'Ashley Cole', clubs:['Arsenal','Crystal Palace','Chelsea','Roma','LA Galaxy','Derby County'], loanOnly:['Crystal Palace'] },
+  { name:'Henrik Larsson', clubs:['Högaborgs BK','Helsingborgs','Feyenoord','Celtic','Barcelona','Manchester United'], loanOnly:['Manchester United'] },
   { name:'Arjen Robben', clubs:['Groningen','PSV','Chelsea','Real Madrid','Bayern Munich'] },
-  { name:'Rio Ferdinand', clubs:['West Ham','Leeds United','Manchester United','QPR'] },
-  { name:'Rivaldo', clubs:['Palmeiras','Deportivo La Coruña','Barcelona','AC Milan','Olympiacos'] },
-  { name:'Eric Cantona', clubs:['Auxerre','Marseille','Montpellier','Nîmes','Leeds United','Manchester United'] },
-  { name:'Peter Crouch', clubs:['QPR','Portsmouth','Aston Villa','Southampton','Liverpool','Portsmouth','Tottenham','Stoke City'] },
-  { name:'David Villa', clubs:['Sporting Gijón','Zaragoza','Valencia','Barcelona','Atlético Madrid','New York City FC','Vissel Kobe'] },
+  { name:'Rio Ferdinand', clubs:['West Ham','Bournemouth','Leeds United','Manchester United','QPR'], loanOnly:['Bournemouth'] },
+  { name:'Rivaldo', clubs:['Santa Cruz','Mogi Mirim','Corinthians','Palmeiras','Deportivo La Coruña','Barcelona','AC Milan','Cruzeiro','Olympiacos','AEK Athens','Bunyodkor','São Paulo','Kabuscorp','São Caetano'], loanOnly:['Corinthians','São Paulo'] },
+  { name:'Eric Cantona', clubs:['Auxerre','Martigues','Marseille','Bordeaux','Montpellier','Nîmes','Leeds United','Manchester United'], loanOnly:['Martigues','Bordeaux'] },
+  { name:'Peter Crouch', clubs:['QPR','Portsmouth','Aston Villa','Norwich City','Southampton','Liverpool','Tottenham','Stoke City','Burnley'], loanOnly:['Norwich City'] },
+  { name:'David Villa', clubs:['Sporting Gijón','Zaragoza','Valencia','Barcelona','Atlético Madrid','Melbourne City','New York City FC','Vissel Kobe'], loanOnly:['Melbourne City'] },
   { name:'Javier Mascherano', clubs:['River Plate','Corinthians','West Ham','Liverpool','Barcelona','Hebei China Fortune','Estudiantes'] },
   { name:'Bastian Schweinsteiger', clubs:['Bayern Munich','Manchester United','Chicago Fire'] },
-  { name:'Antonio Valencia', clubs:['El Nacional','Villarreal','Wigan Athletic','Manchester United','LDU Quito'] },
-  { name:'Santi Cazorla', clubs:['Villarreal','Recreativo','Málaga','Arsenal','Villarreal','Al Sadd'] },
-  { name:'Gervinho', clubs:['Le Mans','Lille','Arsenal','Roma','Hebei China Fortune','Parma','Trabzonspor','Aris Thessaloniki'] },
+  { name:'Antonio Valencia', clubs:['El Nacional','Villarreal','Recreativo','Wigan Athletic','Manchester United','LDU Quito','Querétaro'], loanOnly:['Recreativo'] },
+  { name:'Santi Cazorla', clubs:['Villarreal','Recreativo','Málaga','Arsenal','Villarreal','Al Sadd','Real Oviedo'] },
+  { name:'Gervinho', clubs:['Beveren','Le Mans','Lille','Arsenal','Roma','Hebei China Fortune','Parma','Trabzonspor','Aris Thessaloniki'] },
   { name:'Hugo Lloris', clubs:['Nice','Lyon','Tottenham','LAFC'] },
-  { name:'Alexandre Pato', clubs:['Internacional','AC Milan','Corinthians','Chelsea','Villarreal','Tianjin Quanjian','São Paulo','Orlando City'] },
-  { name:'Diego Costa', clubs:['Atlético Madrid','Chelsea','Atlético Madrid','Atlético Mineiro','Wolverhampton'] },
+  { name:'Alexandre Pato', clubs:['Internacional','AC Milan','Corinthians','São Paulo','Chelsea','Villarreal','Tianjin Quanjian','Orlando City'], loanOnly:['São Paulo','Chelsea'] },
+  { name:'Diego Costa', clubs:['Penafiel','Braga','Celta','Albacete','Valladolid','Atlético Madrid','Rayo Vallecano','Chelsea','Atlético Mineiro','Wolverhampton','Botafogo','Grêmio'], loanOnly:['Penafiel','Braga','Celta','Albacete','Rayo Vallecano'] },
   { name:'Pepe', clubs:['Marítimo','Porto','Real Madrid','Beşiktaş','Porto'] },
-  { name:'Riyad Mahrez', clubs:['Le Havre','Leicester City','Manchester City','Al-Ahli'] },
+  { name:'Riyad Mahrez', clubs:['Quimper','Le Havre','Leicester City','Manchester City','Al-Ahli'] },
   { name:'Raúl', clubs:['Real Madrid','Schalke 04','Al Sadd','New York Cosmos'] },
-  { name:'Kevin-Prince Boateng', clubs:['Hertha Berlin','Tottenham','Portsmouth','AC Milan','Schalke 04','Las Palmas','Eintracht Frankfurt','Sassuolo','Barcelona','Fiorentina','Monza','Hertha Berlin'] },
-  { name:'Miralem Pjanić', clubs:['Lyon','Roma','Juventus','Barcelona','Beşiktaş','Sharjah FC'] },
+  { name:'Kevin-Prince Boateng', clubs:['Hertha Berlin','Tottenham','Borussia Dortmund','Portsmouth','AC Milan','Schalke 04','Las Palmas','Eintracht Frankfurt','Sassuolo','Barcelona','Fiorentina','Beşiktaş','Monza','Hertha Berlin'], loanOnly:['Borussia Dortmund','Barcelona','Beşiktaş'] },
+  { name:'Miralem Pjanić', clubs:['Metz','Lyon','Roma','Juventus','Barcelona','Beşiktaş','Sharjah FC','CSKA Moscow'], loanOnly:['Beşiktaş'] },
   { name:'Ronaldo Nazário', clubs:['Cruzeiro','PSV','Barcelona','Inter Milan','Real Madrid','AC Milan','Corinthians'] },
   { name:'James Milner', clubs:['Leeds United','Swindon Town','Newcastle United','Aston Villa','Manchester City','Liverpool','Brighton'] },
-  { name:'Adama Traoré', clubs:['Barcelona','Aston Villa','Middlesbrough','Wolverhampton','Fulham','West Ham'] },
+  { name:'Adama Traoré', clubs:['Barcelona','Aston Villa','Middlesbrough','Wolverhampton','Fulham','West Ham','Deportivo La Coruña'] },
   { name:'Kolo Touré', clubs:['ASEC Mimosas','Arsenal','Manchester City','Liverpool','Celtic'] },
   { name:'Alex Oxlade-Chamberlain', clubs:['Southampton','Arsenal','Liverpool','Beşiktaş','Celtic'] },
   { name:'João Cancelo', clubs:['Benfica','Valencia','Inter Milan','Juventus','Manchester City','Bayern Munich','Barcelona','Al-Hilal','Barcelona'] },
@@ -9032,16 +9044,161 @@ const JM_PLAYERS = [
   { name:'Xherdan Shaqiri', clubs:['Basel','Bayern Munich','Inter Milan','Stoke City','Liverpool','Lyon','Chicago Fire'] },
   { name:'Tammy Abraham', clubs:['Chelsea','Bristol City','Swansea','Aston Villa','Roma','AC Milan','Beşiktaş'] },
   { name:'Ivan Perišić', clubs:['Roeselare','Club Brugge','Borussia Dortmund','Wolfsburg','Inter Milan','Bayern Munich','Tottenham','Hajduk Split','PSV'] },
-  { name:'Jesse Lingard', clubs:['Manchester United','Leicester City','Birmingham','Brighton','Derby County','West Ham','Nottingham Forest','FC Seoul','Corinthians'] },
+  { name:'Jesse Lingard', clubs:['Leicester City','Birmingham','Brighton','Manchester United','Derby County','West Ham','Nottingham Forest','FC Seoul','Corinthians'], loanOnly:['Leicester City','Birmingham','Brighton','Derby County','West Ham'] },
   { name:'João Félix', clubs:['Benfica','Atlético Madrid','Chelsea','Barcelona','AC Milan','Al-Nassr'] },
-  { name:'Kevin De Bruyne', clubs:['Genk','Chelsea','Werder Bremen','Wolfsburg','Manchester City','Napoli'] },
-  { name:'Harry Kane', clubs:['Tottenham','Leyton Orient','Millwall','Norwich','Leicester City','Bayern Munich'] },
+  { name:'Kevin De Bruyne', clubs:['Genk','Werder Bremen','Chelsea','Wolfsburg','Manchester City','Napoli'], loanOnly:['Werder Bremen'] },
+  { name:'Harry Kane', clubs:['Leyton Orient','Tottenham','Millwall','Norwich City','Leicester City','Bayern Munich'], loanOnly:['Leyton Orient','Millwall','Norwich City','Leicester City'] },
   { name:'Alexander Isak', clubs:['AIK','Borussia Dortmund','Willem II','Real Sociedad','Newcastle United','Liverpool'] },
   { name:'Sadio Mané', clubs:['Metz','Red Bull Salzburg','Southampton','Liverpool','Bayern Munich','Al-Nassr'] },
-  { name:'Darwin Núñez', clubs:['Peñarol','Almería','Benfica','Liverpool','Al-Hilal'] },
+  { name:'Darwin Núñez', clubs:['Peñarol','Almería','Benfica','Liverpool','Al-Hilal','Al-Diriyah'], loanOnly:['Al-Diriyah'] },
   { name:'N\'Golo Kanté', clubs:['Boulogne','Caen','Leicester City','Chelsea','Al-Ittihad','Fenerbahçe'] },
   { name:'Gerard Deulofeu', clubs:['Barcelona','Everton','Sevilla','AC Milan','Watford','Udinese'] }
 ];
+const JM_CLUB_ALIASES=(function(){
+  const m={};
+  const raw={
+    'Manchester United':['Man Utd','Man United','MUFC'],
+    'Manchester City':['Man City','MCFC'],
+    'PSG':['Paris Saint-Germain','Paris Saint Germain','Paris SG'],
+    'Bayern Munich':['Bayern','Bayern München','Bayern Muenchen','Bayern Munchen','FC Bayern'],
+    'Atlético Madrid':['Atletico Madrid','Atletico de Madrid'],
+    'Inter Milan':['Inter','Internazionale','Inter Milano'],
+    'AC Milan':['Milan','Rossoneri'],
+    'Borussia Dortmund':['Dortmund','BVB'],
+    'Juventus':['Juve'],
+    'Tottenham':['Spurs','Tottenham Hotspur'],
+    'Newcastle United':['Newcastle','Toon'],
+    'Wolverhampton':['Wolves','Wolverhampton Wanderers'],
+    'West Brom':['West Bromwich Albion','WBA'],
+    'West Ham':['West Ham United'],
+    'QPR':['Queens Park Rangers'],
+    'Bournemouth':['AFC Bournemouth'],
+    'Brighton':['Brighton and Hove Albion','Brighton & Hove Albion','BHAFC'],
+    'Birmingham':['Birmingham City'],
+    'Derby County':['Derby'],
+    'Nottingham Forest':['Forest','NFFC'],
+    'Stoke City':['Stoke'],
+    'Swansea City':['Swansea'],
+    'Norwich City':['Norwich'],
+    'Leicester City':['Leicester'],
+    'Leeds United':['Leeds'],
+    'Crystal Palace':['Palace','CPFC'],
+    'Sunderland':['Black Cats'],
+    'Barcelona':['Barca','Barça','FCB'],
+    'Sevilla':['Sevilla FC'],
+    'Villarreal':['Yellow Submarine'],
+    'Real Sociedad':['La Real','Sociedad'],
+    'Deportivo La Coruña':['Deportivo','Depor'],
+    'Rayo Vallecano':['Rayo'],
+    'Celta':['Celta Vigo','Celta de Vigo','RC Celta'],
+    'Leganés':['Leganes','CD Leganes'],
+    'Zaragoza':['Real Zaragoza'],
+    'Málaga':['Malaga'],
+    'Galatasaray':['Gala'],
+    'Fenerbahçe':['Fenerbahce','Fener'],
+    'Beşiktaş':['Besiktas'],
+    'İstanbul Başakşehir':['Istanbul Basaksehir','Basaksehir'],
+    'Porto':['FC Porto'],
+    'Benfica':['SL Benfica'],
+    'Sporting CP':['Sporting','Sporting Lisbon'],
+    'Ajax':['AFC Ajax'],
+    'PSV':['PSV Eindhoven'],
+    'Marseille':['OM','Olympique Marseille'],
+    'Lyon':['Olympique Lyon','Olympique Lyonnais','OL'],
+    'Monaco':['AS Monaco'],
+    'Saint-Étienne':['Saint Etienne','St Etienne'],
+    'Nîmes':['Nimes'],
+    'Lille':['LOSC','LOSC Lille'],
+    'Brøndby':['Brondby'],
+    'Helsingborgs':['Helsingborgs IF'],
+    'Celtic':['Glasgow Celtic'],
+    'Schalke 04':['Schalke','FC Schalke 04'],
+    'Werder Bremen':['Bremen'],
+    'Eintracht Frankfurt':['Frankfurt','Eintracht'],
+    'Hertha Berlin':['Hertha','Hertha BSC'],
+    'Köln':['FC Koln','Cologne','1. FC Koln'],
+    'Boca Juniors':['Boca'],
+    'River Plate':['River'],
+    'São Paulo':['Sao Paulo'],
+    'Grêmio':['Gremio'],
+    'Vasco da Gama':['Vasco'],
+    'Atlético Mineiro':['Atletico Mineiro','Galo'],
+    'Peñarol':['Penarol'],
+    'Fluminense':['Flu'],
+    'Colo-Colo':['Colo Colo'],
+    'Atlético Nacional':['Atletico Nacional'],
+    'New York City FC':['NYCFC','NYC FC'],
+    'New York Red Bulls':['NY Red Bulls','Red Bulls'],
+    'LA Galaxy':['Los Angeles Galaxy'],
+    'LAFC':['Los Angeles FC'],
+    'Inter Miami':['Miami'],
+    'DC United':['D.C. United'],
+    'CF Montréal':['CF Montreal','Montreal Impact','Montreal'],
+    'Toronto FC':['Toronto','TFC'],
+    'Chicago Fire':['Chicago'],
+    'Al-Hilal':['Al Hilal'],
+    'Al-Ittihad':['Al Ittihad'],
+    'Al Nassr':['Al-Nassr'],
+    'Al-Ahli':['Al Ahli'],
+    'Al-Qadsiah':['Al Qadsiah'],
+    'Al-Duhail':['Al Duhail'],
+    'Al-Rayyan':['Al Rayyan'],
+    'Al-Shabab':['Al Shabab'],
+    'Sharjah FC':['Sharjah'],
+    'Al-Diriyah':['Al Diriyah'],
+    'Al Ittifaq':['Al-Ittifaq'],
+    'Shanghai Shenhua':['Shanghai'],
+    'Tianjin Quanjian':['Tianjin','Tianjin Tianhai'],
+    'Qingdao Huanghai':['Qingdao'],
+    'Guangzhou Evergrande':['Guangzhou','Guangzhou FC'],
+    'Hebei China Fortune':['Hebei'],
+    'Anzhi Makhachkala':['Anzhi'],
+    'Shakhtar Donetsk':['Shakhtar'],
+    'Club Brugge':['Brugge'],
+    'Red Bull Salzburg':['Salzburg','RB Salzburg'],
+    'Pumas UNAM':['Pumas','UNAM'],
+    'Melbourne City':['Melbourne'],
+    'Górnik Zabrze':['Gornik Zabrze','Gornik'],
+    'Lech Poznań':['Lech Poznan','Lech'],
+    'Znicz Pruszków':['Znicz Pruszkow','Znicz'],
+    'Hajduk Split':['Hajduk'],
+    'AEK Athens':['AEK'],
+    'CSKA Moscow':['CSKA'],
+    'Aris Thessaloniki':['Aris'],
+    'Al-Mokawloon':['Al Mokawloon'],
+    'Sporting Gijón':['Sporting Gijon'],
+    'Högaborgs BK':['Hogaborgs','Hogaborgs BK'],
+    'Marítimo':['Maritimo'],
+    'Real Oviedo':['Oviedo'],
+    'Orlando City':['OC','Orlando'],
+    'New York Cosmos':['NY Cosmos','Cosmos'],
+    'Wolfsburg':['VfL Wolfsburg'],
+    'Bolton':['Bolton Wanderers'],
+    'Almería':['Almeria'],
+    'Recreativo':['Recreativo de Huelva'],
+    'Wigan Athletic':['Wigan'],
+    'LDU Quito':['LDU','Liga de Quito'],
+    'Mumbai City':['Mumbai City FC'],
+    'Pune City':['FC Pune City'],
+    'São Caetano':['Sao Caetano'],
+    'Mogi Mirim':['Mogi'],
+    'Al Sadd':['Al-Sadd'],
+    'Preston North End':['Preston','PNE'],
+    'Leyton Orient':['Orient'],
+    'Swindon Town':['Swindon'],
+    'Bristol City':['Bristol'],
+    'Al Ahli':['Al-Ahli Dubai']
+  };
+  function n(s){return(s||'').toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ');}
+  for(const[canon,aliases]of Object.entries(raw)){
+    const nc=n(canon);
+    for(const a of aliases){
+      const na=n(a);
+      if(na&&na!==nc) m[na]=canon;
+    }
+  }
+  return m;
+})();
 const JM_PER_ROUND=5;
 let jmQueue=[], jmIdx=0, jmScore=0, jmFound=[], jmTotal=0, jmDone=false;
 
@@ -9112,6 +9269,7 @@ function jm1v1NextRound(){
     return;
   }
   jm1v1ClubScores={p1:0,p2:0};
+  jm1v1PassCount=0;
   jm1v1Turn=1;
   jmIdx=jm1v1Round;
   document.getElementById('jm1v1RoundTag').textContent=`ROUND ${jm1v1Round+1} OF ${JM_1V1_ROUNDS}`;
@@ -9221,15 +9379,18 @@ function jmLoadPlayer(){
 function jmRenderClubs(newlyFoundIdx){
   const p=jmQueue[jmIdx];
   const unique=[...new Set(p.clubs)];
+  const loans=p.loanOnly||[];
   const wrap=document.getElementById('jmClubs');
   wrap.innerHTML=unique.map((c,i)=>{
     const isFound=jmFound[i], isMissed=jmDone&&!isFound;
+    const isLoan=loans.indexOf(c)>=0;
     if(isFound || jmDone){
       const badgeUrl=(typeof CLUB_LOGOS!=='undefined')?CLUB_LOGOS[c]:'';
       const crestHtml=badgeUrl?`<img class="jm-crest" src="${badgeUrl}" alt="" onerror="this.remove()">`:'';
       const missedCls=isMissed?' jm-missed':'';
       const tag=isMissed?'<span class="jm-result-tag">Missed</span>':'';
-      return `<div class="jm-club found${missedCls}" ${i===newlyFoundIdx?'data-jm-new':''}><div class="jm-club-idx">${i+1}</div>${crestHtml}<div class="jm-club-name">${c}</div>${tag}</div>`;
+      const loanTag=isLoan?'<span class="jm-loan-tag">(Loan)</span>':'';
+      return `<div class="jm-club found${missedCls}" ${i===newlyFoundIdx?'data-jm-new':''}><div class="jm-club-idx">${i+1}</div>${crestHtml}<div class="jm-club-name">${c}${loanTag}</div>${tag}</div>`;
     }
     return `<div class="jm-club"><div class="jm-club-idx">${i+1}</div><div class="jm-club-name hidden">?</div></div>`;
   }).join('');
@@ -9250,9 +9411,16 @@ function jmSubmit(){
   let hit=-1;
   for(let i=0;i<unique.length;i++){
     if(jmFound[i]) continue;
-    const cn=jmNorm(unique[i]);
-    if(cn===guess || (guess.length>=4 && cn.includes(guess)) || (guess.length>=4 && guess.includes(cn))){
-      hit=i; break;
+    if(jmNorm(unique[i])===guess){ hit=i; break; }
+  }
+  if(hit<0 && typeof JM_CLUB_ALIASES!=='undefined'){
+    const canon=JM_CLUB_ALIASES[guess];
+    if(canon){
+      const nc=jmNorm(canon);
+      for(let i=0;i<unique.length;i++){
+        if(jmFound[i]) continue;
+        if(jmNorm(unique[i])===nc){ hit=i; break; }
+      }
     }
   }
   if(hit>=0){

@@ -1469,6 +1469,7 @@ html.pitchB .jm-club.found{
 }
 html.pitchB .jm-club.found .jm-club-name{color:#b5ffd4 !important;}
 html.pitchB .jm-club.found .jm-club-idx{color:#4ade80 !important;}
+html.pitchB .jm-loan-tag{font:600 10px/1 Inter,system-ui;color:#8ecbab;margin-left:5px;opacity:.8}
 
 html.pitchB .jm-btn:nth-of-type(2),
 html.pitchB #jmScreen .sn-btn-sec,
@@ -1917,6 +1918,37 @@ html.pitchB #dailyScreen .dc-result .rt{font:900 clamp(23px,6vw,31px)/1.15 Inter
 html.pitchB #dailyScreen .dc-result .dc-score{font:900 37px Inter,system-ui!important;color:#86edaa!important;line-height:1.1!important}
 html.pitchB #dailyScreen .dc-result .dc-score small{font:800 14px Inter,system-ui!important;color:#b8dbc4!important}
 @media(prefers-reduced-motion:reduce){html.pitchB #dailyScreen *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ── pitchB — DAILY CHALLENGE second batch (Moneyball, Stat Guess, Younger/Older) ── */
+html.pitchB #dailyScreen .dc-line:has(.dc-stats img.cb)>.season+div{font:900 clamp(26px,7vw,32px)/1.1 Inter,system-ui!important;color:#f7fff8!important;letter-spacing:-.35px!important;margin:12px auto 5px!important}
+html.pitchB #dailyScreen .dc-line:has(.dc-stats img.cb)>.season+div+div{font:750 13px Inter,system-ui!important;color:#bddcc9!important}
+html.pitchB #dailyScreen .dc-stat img.cb{width:85px!important;height:85px!important;max-width:90%;object-fit:contain!important;background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;filter:drop-shadow(0 1px 1px #e9fff799) drop-shadow(0 3px 4px #0009)!important}
+html.pitchB #dailyScreen .dc-stat .cbt{font:850 18px/1.1 Inter,system-ui!important;display:block;min-height:76px;align-content:center}
+html.pitchB #dailyScreen .dc-stat .k{font:850 12px/1.2 Inter,system-ui!important;letter-spacing:.4px!important;margin-top:7px!important}
+html.pitchB #dailyScreen .dc-stat:has(.cbt) .k{display:none!important}
+html.pitchB #dailyScreen .dc-line .dc-stats>div:not(.dc-stat){font-size:2rem!important;color:#d1f7de!important;align-self:center}
+html.pitchB #dailyScreen .dc-input:has(#dcFee) input,html.pitchB #dailyScreen .dc-input:has(#dcNum) input{font:800 16px Inter,system-ui!important;min-width:0}
+html.pitchB #dailyScreen #dcFeeGo,html.pitchB #dailyScreen #dcNumGo,html.pitchB #dailyScreen #dcNext{background:linear-gradient(165deg,#70de9d,#259b57 52%,#116b3b)!important;box-shadow:inset 0 1px #fff7,0 4px #0e522e,0 6px #0a2c1c!important;color:#fff!important;border:1px solid #bdf6cf!important}
+html.pitchB #dailyScreen .dc-guess.ok{background:linear-gradient(165deg,#f8fff9,#d2eddb)!important;border:1px solid #f6fff8!important;color:#153b27!important;box-shadow:0 3px #749d83!important}
+html.pitchB #dailyScreen .dc-line:has(.season):not(:has(.dc-stats))>.season+div{font:850 clamp(20px,5.4vw,24px)/1.27 Inter,system-ui!important;color:#f5fff7!important;margin:15px 1px!important;text-align:center!important}
+html.pitchB #dailyScreen .dc-result .sm{font:800 16px/1.3 Inter,system-ui!important;color:#d7f4e1!important;letter-spacing:0!important;margin:8px auto 15px!important}
+html.pitchB #dailyScreen .dc-result .sm b{font-weight:900;color:#fff!important}
+html.pitchB #dailyScreen .dc-dots{margin:9px auto 15px!important}
+html.pitchB #dailyScreen .dc-q{font:850 16px/1.3 Inter,system-ui!important;letter-spacing:0!important;color:#f0fff5!important;background:transparent!important;padding:4px 2px!important}
+html.pitchB #dailyScreen .dc-vs{gap:9px!important;align-items:stretch;margin:13px 0!important}
+html.pitchB #dailyScreen .dc-vs .dc-pc{background:linear-gradient(160deg,#234f37,#0d2d1f)!important;border:1px solid #aed5ba!important;border-radius:14px!important;box-shadow:0 3px #244d34,0 6px 10px #0007!important;padding:15px 7px 11px!important;min-height:158px!important;justify-content:center}
+html.pitchB #dailyScreen .dc-vs .dc-pc .nm{font:900 clamp(17px,4.5vw,21px)/1.12 Inter,system-ui!important;color:#f4fff7!important;letter-spacing:0!important;text-shadow:none!important;overflow-wrap:anywhere}
+html.pitchB #dailyScreen .dc-vs .dc-pc .sb{font:750 13px Inter,system-ui!important;color:#c9eacf!important;line-height:1.25!important;margin:5px 0}
+html.pitchB #dailyScreen .dc-vs .dc-pc .val{font:850 18px/1.15 Inter,system-ui!important;text-shadow:none!important;color:#f1fff4!important;margin-top:5px!important}
+html.pitchB #dailyScreen .dc-vs .dc-pc.right{background:linear-gradient(165deg,#72e0a1,#259d5a 55%,#13703d)!important;border:1px solid #d5ffe1!important;box-shadow:0 3px #11723a!important}
+html.pitchB #dailyScreen .dc-vs .dc-pc.wrong{background:linear-gradient(165deg,#fa747e,#c93c4d 55%,#9d2337)!important;border:1px solid #ffd8db!important;box-shadow:0 3px #7a2030!important}
+html.pitchB #dailyScreen .dc-vs .dc-pc.dim{opacity:1!important;border-color:#628670!important;box-shadow:none!important}
+html.pitchB #dailyScreen .dc-vs .dc-pc .dc-age{font:850 12px Inter,system-ui!important;margin-top:6px!important;padding:4px 7px!important}
+html.pitchB #dailyScreen .dc-vs .dc-pc .dc-mine{font:850 10px Inter,system-ui!important;letter-spacing:.2px!important;background:#f1fff7!important;color:#193925!important;box-shadow:none!important}
+html.pitchB #dailyScreen .dc-verdict.ok{color:#d5ffe4!important;background:#165c37!important;border:1px solid #80d8a1!important;box-shadow:none!important}
+html.pitchB #dailyScreen .dc-verdict.no{color:#ffe5e7!important;background:#7b2937!important;border:1px solid #ed9ca6!important;box-shadow:none!important}
+html.pitchB #dailyScreen .dc-vs .dc-pc .sb .dc-preview-flag{display:block;font-size:2.65rem!important;line-height:1.1;margin:0 auto 7px;filter:drop-shadow(0 2px 3px #0007)}
+html.pitchB #dailyScreen .dc-vs .dc-pc .sb .dc-preview-country{display:block;font:800 13px Inter,system-ui!important;color:#d4ecd9!important}
 
 /* ═══════════════════════════════════════════════════════════════════════════════
    pitchB — SHARED INTERFACE (VAR Room, Auth, Friends, Notifications, How to Play)
