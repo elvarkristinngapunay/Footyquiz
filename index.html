@@ -5383,7 +5383,7 @@ function sxiRenderTeamGrid(){
         : `<div class="sxi-team-flag">${t.flag}</div>`;
     }
     const isPLW=t.tournament==='Premier League Winners';
-    const label=isTOTT?`TOTT ${t.year}`:(isPLW?t.name:t.name+' '+t.year);
+    const label=isTOTT?`${t.year}`:(isPLW?t.name:t.name+' '+t.year);
     const sub=isTOTT?t.formation:(isPLW?t.season:`vs ${t.opponent}`);
     const third=isTOTT?'':(isPLW?'':t.score);
     return `<div class="sxi-team-card" onclick="sxiPickTeam('${t.id}')">
@@ -6706,7 +6706,7 @@ function updateFriendsNav(){
 <script src="data/career-path.js?v=3"></script>
 <script src="data/sxi-teams.js"></script>
 <script src="data/sxi-pl-winners.js"></script>
-<script src="data/sxi-kits.js?v=2"></script>
+<script src="data/sxi-kits.js?v=3"></script>
 <script src="data/trophies.js"></script>
 <script src="data/moneyball-transfers.js?v=9"></script>
 <script src="data/top10.js?v=12"></script>

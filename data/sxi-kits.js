@@ -1566,16 +1566,16 @@ const SXI_KIT_STYLES = {
     "gkAccent": "#FFD700"
   },
   "ajax-1995": {
-    "body": "#ffffff",
+    "body": "#1c2c5b",
     "accent": "#D2122E",
+    "letterColor": "#ffffff",
     "gkBody": "#333333",
     "gkAccent": "#FFD700"
   },
   "juventus-1996": {
-    "body": "#ffffff",
+    "body": "#2b5ea7",
     "accent": "#FFD700",
-    "stripe": "#111111",
-    "style": "juve",
+    "letterColor": "#ffffff",
     "gkBody": "#333333",
     "gkAccent": "#FF6600"
   },
