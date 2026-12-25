@@ -54,7 +54,13 @@ function generateKitSVG(playerName, kitOverride) {
   const bodyPath = "M 125 68 Q 170 88 215 68 L 275 92 L 312 108 L 308 168 L 268 150 L 264 310 Q 264 326 248 326 L 92 326 Q 76 326 76 310 L 72 150 L 28 168 L 24 108 L 65 92 Z";
 
   let stripesHTML = "";
-  if (k.stripe && k.style === "barca") {
+  if (k.stripe && k.style === "half") {
+    stripesHTML = `<g clip-path="url(#${uid}c)"><rect x="170" y="60" width="150" height="280" fill="${k.stripe}"/></g>`;
+  } else if (k.stripe && k.style === "national-stripe") {
+    stripesHTML = `<g clip-path="url(#${uid}c)">${[20,100,180,260].map(x=>`<rect x="${x}" y="60" width="40" height="280" fill="${k.stripe}"/>`).join("")}</g>`;
+  } else if (k.stripe && k.style === "checker") {
+    stripesHTML = `<g clip-path="url(#${uid}c)">${Array.from({length:7},(_,y)=>Array.from({length:8},(_,x)=>(x+y)%2===0?`<rect x="${10+x*40}" y="${50+y*40}" width="40" height="40" fill="${k.stripe}"/>`:"").join("")).join("")}</g>`;
+  } else if (k.stripe && k.style === "barca") {
     stripesHTML = `<g clip-path="url(#${uid}c)">
       <rect x="26"  y="60" width="27" height="280" fill="${k.stripe}"/>
       <rect x="80"  y="60" width="27" height="280" fill="${k.stripe}"/>
@@ -79,8 +85,8 @@ function generateKitSVG(playerName, kitOverride) {
     </g>`;
   }
 
-  const bodyStroke = k.body === "#f5f5f5" ? "#cccccc" : k.body;
-  const isLight = k.body === "#f5f5f5";
+  const bodyStroke = (k.body === "#f5f5f5" || k.body === "#ffffff") ? "#cccccc" : k.body;
+  const isLight = (k.body === "#f5f5f5" || k.body === "#ffffff");
   const numColor = k.letterColor || (isLight ? (k.accent === "#d4a017" ? k.accent : "#111111") : k.accent);
   const nameColor = numColor;
 
