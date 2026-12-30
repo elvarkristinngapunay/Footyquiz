@@ -704,13 +704,13 @@ html.pitchB .header img{height:52px !important;filter:none !important;}
 html.pitchB .header .nav-link,html.pitchB .header .auth-btn,html.pitchB .header .matchday-chip{
   font-family:'Inter',sans-serif !important;font-weight:750 !important;font-size:.67rem !important;
   letter-spacing:.45px !important;line-height:1.2 !important;
-  background:linear-gradient(180deg,#ffffff 0%,#f3f7f5 65%,#dbe6df 100%) !important;
+  background:#fff !important;
   color:#183525 !important;border:1px solid #fff !important;border-radius:9px !important;
   box-shadow:0 2px 0 #b1c9ba,0 4px 8px #0007,inset 0 1px 0 #fff !important;
   text-shadow:none !important;transform:none !important;padding:8px 12px !important;
 }
 html.pitchB .header .nav-link.active{
-  background:linear-gradient(#f8fffa,#daefde) !important;border-color:#c8eed3 !important;
+  background:#fff !important;border-color:#c8eed3 !important;
   color:#125131 !important;box-shadow:0 2px 0 #8ac39c,0 4px 9px #0008,inset 0 1px 0 #fff !important;
 }
 html.pitchB .header .auth-btn{padding:8px 11px !important;}
@@ -1495,7 +1495,7 @@ html.pitchB #jmScreen #jmFeedback span{color:#c3dfcb!important}
 html.pitchB #jmScreen #jmClubs .jm-club{display:flex!important;align-items:center!important;gap:10px!important;min-height:53px!important;height:53px!important;padding:6px 12px!important;border-radius:13px!important;margin:7px 0!important;box-sizing:border-box!important;background:#d3ffe20a!important;border:1px solid #b7e5ca40!important;box-shadow:none!important}
 html.pitchB #jmScreen #jmClubs .jm-club .jm-club-idx{font:800 .86rem Inter,system-ui!important;color:#a8c5b2!important;width:22px;flex:none}
 html.pitchB #jmScreen #jmClubs .jm-club .jm-club-name.hidden{font:800 1rem Inter,system-ui!important;color:#a8c5b2!important}
-html.pitchB #jmScreen #jmClubs .jm-club.found:not(.jm-missed){background:linear-gradient(164deg,#fff 0%,#f7fff9 55%,#d6eae0 100%)!important;border:1px solid #fff!important;box-shadow:inset 0 1px #fff,0 4px #a6cbb8,0 7px #37674d,0 10px 11px #0006!important}
+html.pitchB #jmScreen #jmClubs .jm-club.found:not(.jm-missed){background:#fff!important;border:1px solid #fff!important;box-shadow:inset 0 1px #fff,0 4px #a6cbb8,0 7px #37674d,0 10px 11px #0006!important}
 html.pitchB #jmScreen #jmClubs .jm-club.found:not(.jm-missed) .jm-club-name{color:#122d20!important;text-shadow:none!important;font:900 1.05rem Inter,system-ui!important}
 html.pitchB #jmScreen #jmClubs .jm-club.found:not(.jm-missed) .jm-club-idx{color:#527664!important}
 html.pitchB #jmScreen #jmClubs .jm-club.found .jm-crest{width:39px!important;height:39px!important;object-fit:contain!important;flex:none;background:none!important;border:0!important;filter:drop-shadow(0 2px 1px #0003)}
@@ -1897,7 +1897,7 @@ html.pitchB #dailyScreen .dc-stat{flex:1;text-align:center;min-width:0}
 html.pitchB #dailyScreen .dc-stat .v{font:900 2.75rem/1.1 Inter,system-ui!important;letter-spacing:-1.4px!important;color:#f0fff4!important;text-shadow:0 3px 3px #092719!important}
 html.pitchB #dailyScreen .dc-stat .k{font:850 11px Inter,system-ui!important;letter-spacing:.6px!important;color:#b4d6bf!important}
 html.pitchB #dailyScreen .dc-clues{gap:7px!important;margin-top:18px!important}
-html.pitchB #dailyScreen .dc-clue{background:linear-gradient(165deg,#fafffb,#d7eddf)!important;color:#163b27!important;border:1px solid #f0fff3!important;box-shadow:0 3px #749d83!important;border-radius:11px!important;min-height:46px!important;font:850 15px/1.2 Inter,system-ui!important;letter-spacing:0!important}
+html.pitchB #dailyScreen .dc-clue{background:#fff!important;color:#163b27!important;border:1px solid #f0fff3!important;box-shadow:0 3px #749d83!important;border-radius:11px!important;min-height:46px!important;font:850 15px/1.2 Inter,system-ui!important;letter-spacing:0!important}
 html.pitchB #dailyScreen .dc-clue.locked{background:#21473444!important;color:#c2dac9!important;border:1px dashed #8eb39b!important;box-shadow:none!important;opacity:1!important;font:700 13px Inter,system-ui!important}
 html.pitchB #dailyScreen .dc-clue img.cb{width:33px!important;height:33px!important}
 html.pitchB #dailyScreen .dc-clue .cbt{display:none!important}
@@ -1905,7 +1905,7 @@ html.pitchB #dailyScreen .dc-guess{font:800 14px Inter,system-ui!important;color
 html.pitchB #dailyScreen .dc-chain{margin:12px 0 15px!important}
 html.pitchB #dailyScreen .dc-node{background:linear-gradient(160deg,#1b3e2d,#0d291e)!important;border:1px solid #a9d1b6!important;border-radius:12px!important;padding:12px 14px!important;box-shadow:0 3px #0b2a1b!important;font:900 18px Inter,system-ui!important;color:#fff!important}
 html.pitchB #dailyScreen .dc-node.end{border-left:5px solid #a9d8bb!important}
-html.pitchB #dailyScreen .dc-node.you{background:linear-gradient(160deg,#fff,#d7eddd)!important;border:1px solid #f5fff7!important;box-shadow:0 3px #759a81!important;color:#103522!important}
+html.pitchB #dailyScreen .dc-node.you{background:#fff!important;border:1px solid #f5fff7!important;box-shadow:0 3px #759a81!important;color:#103522!important}
 html.pitchB #dailyScreen .dc-node small{font:800 11px Inter,system-ui!important;color:#a9d1b7!important;white-space:nowrap}
 html.pitchB #dailyScreen .dc-node.you small{color:#3b7653!important}
 html.pitchB #dailyScreen .dc-link{background:transparent!important;color:#f4fff6!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:9px 7px!important;min-height:37px;gap:5px!important;text-align:center;justify-content:center;font:800 13px/1.2 Inter,system-ui!important;max-width:95%;flex-wrap:wrap}
@@ -1929,7 +1929,7 @@ html.pitchB #dailyScreen .dc-stat:has(.cbt) .k{display:none!important}
 html.pitchB #dailyScreen .dc-line .dc-stats>div:not(.dc-stat){font-size:2rem!important;color:#d1f7de!important;align-self:center}
 html.pitchB #dailyScreen .dc-input:has(#dcFee) input,html.pitchB #dailyScreen .dc-input:has(#dcNum) input{font:800 16px Inter,system-ui!important;min-width:0}
 html.pitchB #dailyScreen #dcFeeGo,html.pitchB #dailyScreen #dcNumGo,html.pitchB #dailyScreen #dcNext{background:linear-gradient(165deg,#70de9d,#259b57 52%,#116b3b)!important;box-shadow:inset 0 1px #fff7,0 4px #0e522e,0 6px #0a2c1c!important;color:#fff!important;border:1px solid #bdf6cf!important}
-html.pitchB #dailyScreen .dc-guess.ok{background:linear-gradient(165deg,#f8fff9,#d2eddb)!important;border:1px solid #f6fff8!important;color:#153b27!important;box-shadow:0 3px #749d83!important}
+html.pitchB #dailyScreen .dc-guess.ok{background:#fff!important;border:1px solid #f6fff8!important;color:#153b27!important;box-shadow:0 3px #749d83!important}
 html.pitchB #dailyScreen .dc-line:has(.season):not(:has(.dc-stats))>.season+div{font:850 clamp(20px,5.4vw,24px)/1.27 Inter,system-ui!important;color:#f5fff7!important;margin:15px 1px!important;text-align:center!important}
 html.pitchB #dailyScreen .dc-result .sm{font:800 16px/1.3 Inter,system-ui!important;color:#d7f4e1!important;letter-spacing:0!important;margin:8px auto 15px!important}
 html.pitchB #dailyScreen .dc-result .sm b{font-weight:900;color:#fff!important}
@@ -1944,7 +1944,7 @@ html.pitchB #dailyScreen .dc-vs .dc-pc.right{background:linear-gradient(165deg,#
 html.pitchB #dailyScreen .dc-vs .dc-pc.wrong{background:linear-gradient(165deg,#fa747e,#c93c4d 55%,#9d2337)!important;border:1px solid #ffd8db!important;box-shadow:0 3px #7a2030!important}
 html.pitchB #dailyScreen .dc-vs .dc-pc.dim{opacity:1!important;border-color:#628670!important;box-shadow:none!important}
 html.pitchB #dailyScreen .dc-vs .dc-pc .dc-age{font:850 12px Inter,system-ui!important;margin-top:6px!important;padding:4px 7px!important}
-html.pitchB #dailyScreen .dc-vs .dc-pc .dc-mine{font:850 10px Inter,system-ui!important;letter-spacing:.2px!important;background:#f1fff7!important;color:#193925!important;box-shadow:none!important}
+html.pitchB #dailyScreen .dc-vs .dc-pc .dc-mine{font:850 10px Inter,system-ui!important;letter-spacing:.2px!important;background:#fff!important;color:#193925!important;box-shadow:none!important}
 html.pitchB #dailyScreen .dc-verdict.ok{color:#d5ffe4!important;background:#165c37!important;border:1px solid #80d8a1!important;box-shadow:none!important}
 html.pitchB #dailyScreen .dc-verdict.no{color:#ffe5e7!important;background:#7b2937!important;border:1px solid #ed9ca6!important;box-shadow:none!important}
 html.pitchB #dailyScreen .dc-vs .dc-pc .sb .dc-preview-flag{display:block;font-size:2.65rem!important;line-height:1.1;margin:0 auto 7px;filter:drop-shadow(0 2px 3px #0007)}
@@ -2264,7 +2264,7 @@ html.pitchB .eg-input::placeholder{color:#7a9f88 !important;}
 /* Answer chips — larger names and goal totals */
 html.pitchB #elGrandeGame .eg-named-cols{gap:8px!important;margin:13px 0 14px!important}
 html.pitchB #elGrandeGame .eg-named-col{gap:7px!important}
-html.pitchB #elGrandeGame .eg-named-chip:not(.eg-missed){background:linear-gradient(#fff,#d8eadd)!important;border:1px solid #effff4!important;border-radius:9px!important;color:#113524!important;font:900 clamp(16px,4.6vw,20px)/1.12 Inter,system-ui!important;letter-spacing:0!important;text-shadow:none!important;padding:9px 5px!important;box-shadow:0 3px #709780!important;min-height:56px;overflow-wrap:anywhere}
+html.pitchB #elGrandeGame .eg-named-chip:not(.eg-missed){background:#fff!important;border:1px solid #effff4!important;border-radius:9px!important;color:#113524!important;font:900 clamp(16px,4.6vw,20px)/1.12 Inter,system-ui!important;letter-spacing:0!important;text-shadow:none!important;padding:9px 5px!important;box-shadow:0 3px #709780!important;min-height:56px;overflow-wrap:anywhere}
 html.pitchB #elGrandeGame .eg-named-chip.p1{border-left:5px solid #e35b70!important}
 html.pitchB #elGrandeGame .eg-named-chip.p2{border-left:5px solid #569ee1!important}
 html.pitchB #elGrandeGame .eg-named-chip>div{font:850 clamp(14px,3.9vw,17px)/1.15 Inter,system-ui!important;opacity:1!important;color:#29563b!important;margin-top:4px!important}
@@ -2378,7 +2378,7 @@ html.pitchB #t10Slots{gap:5px!important;margin-bottom:13px!important}
 html.pitchB #t10Slots .t10-slot{display:flex!important;min-height:39px;box-sizing:border-box;padding:6px 10px!important;gap:8px!important;border:1px solid #729b8185!important;border-radius:8px!important;background:linear-gradient(145deg,#1e513b8c,#0b302661)!important;box-shadow:0 2px 0 #0c2e22!important;transform:none!important}
 html.pitchB #t10Slots .t10-slot-num{width:26px!important;font:850 15px Inter,system-ui!important;color:#aacdb6!important;text-shadow:none!important;flex-shrink:0}
 html.pitchB #t10Slots .t10-slot-bar{height:11px!important;background:#94c5a522!important;max-width:100%;border:1px solid #b9e1c01a!important}
-html.pitchB #t10Slots .t10-slot.found{background:linear-gradient(170deg,#ffffff,#d5ebdc 90%)!important;border:1px solid #effff4!important;box-shadow:0 3px 0 #759e84,0 5px 6px #07241980!important}
+html.pitchB #t10Slots .t10-slot.found{background:#fff!important;border:1px solid #effff4!important;box-shadow:0 3px 0 #759e84,0 5px 6px #07241980!important}
 html.pitchB #t10Slots .t10-slot.found .t10-slot-num{color:#256344!important}
 html.pitchB #t10Slots .t10-slot.found .t10-slot-name,html.pitchB #t10Slots .t10-slot.found .t10-slot-val{color:#103623!important;text-shadow:none!important}
 html.pitchB #t10Slots .t10-slot.found[data-owner='0']{border-left:5px solid #e35b70!important}

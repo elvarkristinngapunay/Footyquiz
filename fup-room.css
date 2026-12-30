@@ -1,0 +1,57 @@
+/* Under Pressure with a code. Buttons, cards and banners come from fup-modes.css. */
+#fmRoom{position:relative;z-index:2;flex-direction:column;align-items:center;gap:12px;max-width:520px;margin:0 auto;padding:14px 14px 40px;text-align:center;font-family:Inter,system-ui}
+html #fmRoom{padding-top:56px}                /* clears the fixed Back button */
+#fmRoom>div,#frForm{width:100%}
+#frPanel,#frActions,#frHead{display:flex;flex-direction:column;align-items:center;gap:12px}
+.fr-top{display:flex;justify-content:flex-end;min-height:24px;font:900 15px Inter,system-ui;color:#fff;text-shadow:0 1px 3px #000a}
+.fr-top b{font-size:17px;letter-spacing:3px}
+.fr-top em{font-style:normal;color:#ffd84d;margin-right:10px}
+.fr-title{font:900 clamp(21px,5.6vw,27px)/1.2 Inter,system-ui;color:#f4fff8}
+.fr-kind{font:900 14px Inter,system-ui;color:#fff;text-shadow:0 1px 3px #000a}
+.fr-label{display:block;width:min(100%,300px);text-align:left;font:900 15px Inter,system-ui;color:#fff;text-shadow:0 1px 3px #000a}
+.fr-field{display:block;width:100%;margin-top:6px;min-height:48px;padding:10px 12px;border-radius:12px;border:1.5px solid #a4cdb0;background:#102f21;color:#fff;font:800 17px Inter,system-ui}
+.fr-codein{text-transform:uppercase;letter-spacing:6px;text-align:center;font-size:22px}
+.fr-or{font:900 15px Inter,system-ui;color:#fff;text-shadow:0 1px 3px #000a;margin-top:4px}
+.fr-problem{font:850 14px Inter,system-ui;color:#fff;background:#a51f34;border-radius:10px;padding:10px 14px}
+.fr-bigcode{width:min(100%,300px);padding:12px;border-radius:16px;background:#fff;box-shadow:0 5px #709780;color:#0f3322}
+.fr-bigcode small{display:block;font:850 12px Inter,system-ui}
+.fr-bigcode b{display:block;font:900 46px/1.1 Inter,system-ui;letter-spacing:8px;padding-left:8px}
+.fr-modes{display:flex;gap:8px;width:100%}
+.fr-modes button{flex:1;min-height:52px;border-radius:12px;border:1px solid #b2d6be;background:#122e22;color:#e9fff2;font:850 13px/1.2 Inter,system-ui;padding:6px;cursor:pointer}
+.fr-modes button.on{background:linear-gradient(#f3fff6,#9ce1b6);color:#0b2c1b;box-shadow:0 3px #1e5135}
+#fmRoom .fm-btn:disabled{opacity:.6;cursor:default}
+#fmRoom .fm-note{color:#fff;font-weight:900;text-shadow:0 1px 3px #000a}
+#fmModes .fm-code-card{background:linear-gradient(165deg,#6ede9e,#229b56 52%,#0e6b37);border-color:#baf4cc;text-shadow:0 1px 2px #0007}
+#fmModes .fm-code-card small{color:#fff}
+.fr-scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;width:100%}
+.fr-score{padding:6px;border-radius:12px;background:#102d1dcc;border:2px solid transparent}
+.fr-score.turn{border-color:#ffd84d}
+.fr-score.out{opacity:.45}
+.fr-score span{display:block;font:850 14px/1.2 Inter,system-ui;color:#e8fff0;overflow-wrap:anywhere}
+.fr-score u{text-decoration:none;font-size:11px;color:#9ce1b6}
+.fr-score b{display:block;font:900 30px/1.15 Inter,system-ui;color:#fff}
+#frClock{flex-direction:column;align-items:center;gap:5px}
+#frClock b{font:900 36px/1 Inter,system-ui;color:#fff}
+#frClock span{width:100%;height:9px;border-radius:6px;background:#0b2217;overflow:hidden}
+#frClock i{display:block;height:100%;background:#78f0a0}
+#frClock.low i{background:#ff6b6b}
+#frClock.low b{color:#ffd0d0}
+.fr-turn{font:900 20px Inter,system-ui;color:#fff;text-shadow:0 1px 3px #000a}
+.fr-turn.you{font-size:26px;color:#ffd84d;text-shadow:0 2px #0b2217}
+#frForm{display:flex;gap:8px;padding:8px;border-radius:14px;background:#102f21;border:1.5px solid #a4cdb0;box-shadow:0 2px #39684a}
+#frForm.wrong{border-color:#ef4444;animation:shake .3s}
+#frInput{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:800 16px Inter,system-ui;padding:8px 5px}
+#frForm button{font:850 14px Inter,system-ui;min-height:44px;border-radius:12px;padding:0 16px;border:1px solid #effff4;background:linear-gradient(#f3fff6,#9ce1b6);color:#0b2c1b;cursor:pointer}
+#frNote{min-height:18px;font:850 14px Inter,system-ui;color:#fff;overflow-wrap:anywhere}
+#frChips{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+.fr-chip{background:#fff;border-radius:10px;color:#113524;font:900 clamp(15px,4.4vw,19px)/1.15 Inter,system-ui;padding:9px 6px;box-shadow:0 3px #709780;overflow-wrap:anywhere}
+.fr-chip small{display:block;font:850 14px/1.2 Inter,system-ui;color:#29563b;margin-top:3px}
+.fr-chip em{display:block;font:800 11px Inter,system-ui;color:#557a65;margin-top:3px;font-style:normal}
+.fr-group{display:flex;flex-direction:column;gap:8px}
+.fr-group-name{font:900 14px Inter,system-ui;color:#fff}
+
+/* "Join a game" on the front page and above the multiplayer games; shown once there is a server */
+.join-code{display:none;width:min(100%,520px);margin:0 auto 14px;padding:15px 18px;border-radius:16px;border:2px solid #baf4cc;background:linear-gradient(165deg,#6ede9e,#229b56 52%,#0e6b37);color:#fff;text-align:center;cursor:pointer;box-shadow:inset 0 1px #e6ffebbb,0 5px #0c4d2c,0 9px 14px #0006;text-shadow:0 1px 2px #0007;font-family:Inter,system-ui}
+.join-code.on{display:block}
+.join-code b{display:block;font:900 22px/1.15 Inter,system-ui}
+.join-code span{display:block;margin-top:4px;font:800 14px/1.3 Inter,system-ui}

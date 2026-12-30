@@ -1,0 +1,35 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$code": {
+        "made": {
+          ".write": "!data.exists() && $code.matches(/^[A-Z2-9]{5}$/)",
+          ".validate": "newData.val() === now"
+        },
+        "seats": {
+          "$player": {
+            ".write": "!data.exists() && root.child('rooms').child($code).child('made').exists()",
+            ".validate": "newData.isString() && newData.val().length >= 16 && newData.val().length <= 64"
+          }
+        },
+        "proof": {
+          "$key": { ".write": "!data.exists()", ".validate": "newData.isString() && newData.val().length <= 64" }
+        },
+        "events": {
+          ".read": true,
+          "$key": {
+            ".write": "!data.exists() && root.child('rooms').child($code).child('made').exists()",
+            ".validate": "newData.hasChildren(['p','t','type','data']) && newData.child('t').val() === now && newData.parent().parent().child('proof').child($key).exists() && newData.parent().parent().child('proof').child($key).val() === newData.parent().parent().child('seats').child(newData.child('p').val()).val()",
+            "p": { ".validate": "newData.isString() && newData.val().length <= 32" },
+            "t": { ".validate": true },
+            "type": { ".validate": "newData.val().matches(/^(join|leave|setup|start|bid|call|go|answer|giveup|list)$/)" },
+            "data": { ".validate": "newData.isString() && newData.val().length <= 8000" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    }
+  }
+}

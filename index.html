@@ -1575,7 +1575,9 @@ body::before{display:none;}
 .jm-btn{background:linear-gradient(180deg,#a78bfa,#7c3aed);color:#000;border:none;padding:14px;border-radius:14px;font-family:'Anton',sans-serif;font-size:1rem;letter-spacing:1px;cursor:pointer;box-shadow:0 4px 0 #5b21b6,0 6px 16px rgba(0,0,0,0.4);transition:transform 0.1s,box-shadow 0.1s;width:100%;font-weight:700;}
 .jm-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #5b21b6,0 3px 8px rgba(0,0,0,0.3);}
 </style>
-<link rel="stylesheet" href="mowpop.css?v=42">
+<link rel="stylesheet" href="mowpop.css?v=43">
+<link rel="stylesheet" href="fup-modes.css?v=1">
+<link rel="stylesheet" href="fup-room.css?v=1">
 </head>
 <body>
 
@@ -1755,9 +1757,10 @@ html.pitchB.review-play #pitchWrap::after{
     </div>
     <button class="dc-hero-btn" type="button">Play ›</button>
   </div>
+  <button type="button" class="join-code" onclick="fupRoom.open(showLanding)"><b>Join a game</b><span>Type a friend's code, or start your own</span></button>
   <div class="cat-tiles">
     <div class="cat-tile" onclick="showCategory('v1')">
-      <div class="cat-ic">👥</div><div class="cat-t">1v1</div><div class="cat-s">Pass the phone · head to head</div><div class="cat-n" id="catN_v1">6 games ›</div>
+      <div class="cat-ic">👥</div><div class="cat-t">Multiplayer</div><div class="cat-s">Pass the phone · head to head</div><div class="cat-n" id="catN_v1">6 games ›</div>
     </div>
     <div class="cat-tile" onclick="showCategory('solo')">
       <div class="cat-ic">🙋</div><div class="cat-t">1 Player</div><div class="cat-s">Just you · beat your best</div><div class="cat-n" id="catN_solo">8 games ›</div>
@@ -1837,7 +1840,7 @@ html.pitchB.review-play #pitchWrap::after{
         <div class="game-pick-badge" style="background:rgba(232,185,35,0.12);border:1px solid #7a5f00;color:#e8b923;">Closest Wins</div>
         <div style="font-family:'Anton',sans-serif;font-size:2.2rem;color:#fff;line-height:1;letter-spacing:1px;">CLOSEST<br>WINS</div>
         <div>
-          <div class="game-pick-stat"><b>1v1</b>pass &amp; play · same device</div>
+          <div class="game-pick-stat"><b>2P</b>pass &amp; play · same device</div>
           <button class="game-pick-btn" style="background:#e8b923;color:#000;">Play Now ›</button>
         </div>
       </div>
@@ -1859,7 +1862,7 @@ html.pitchB.review-play #pitchWrap::after{
         <div class="game-pick-badge" style="background:rgba(74,222,128,0.12);border:1px solid #1a6b2d;color:#4ade80;">The Auction</div>
         <div style="font-family:'Anton',sans-serif;font-size:2.2rem;color:#fff;line-height:1;letter-spacing:1px;">THE<br>AUCTION</div>
         <div>
-          <div class="game-pick-stat"><b>1v1</b>20 coins · outbid to win</div>
+          <div class="game-pick-stat"><b>2P</b>20 coins · outbid to win</div>
           <button class="game-pick-btn" style="background:#4ade80;color:#000;">Play Now ›</button>
         </div>
       </div>
@@ -2468,6 +2471,7 @@ html.pitchB.review-play #pitchWrap::after{
   <div class="landing-eyebrow"><span class="dot"></span><span id="catEyebrow"></span></div>
   <div class="landing-title" id="catTitle"></div>
   <div class="landing-sub" id="catSub"></div>
+  <button type="button" class="join-code" id="catJoin" onclick="fupRoom.open(function(){ showCategory('v1'); })"><b>Join a game</b><span>Type a friend's code, or start your own</span></button>
   <div class="game-pick-grid" id="catGrid"></div>
 </div>
 
@@ -2682,11 +2686,16 @@ html.pitchB.review-play #pitchWrap::after{
 
 </div><!-- end higherOrLowerSection -->
 
+<!-- UNDER PRESSURE WITH A CODE -->
+<div id="fmRoom" style="display:none;"></div>
+
 <!-- EL GRANDE MENU -->
 <div id="elGrandeMenu">
   <div class="mp-eyebrow" style="font-family:'Anton',sans-serif;font-size:clamp(1.6rem,6vw,2.8rem);color:#aaa;letter-spacing:4px;text-align:center;margin-bottom:8px;">WELCOME TO</div>
   <img src="Football under pressure font.png" alt="Football Under Pressure" style="max-width:min(460px,88vw);height:auto;display:block;margin:0 auto 12px;filter:drop-shadow(0 0 6px rgba(255,255,255,0.55)) drop-shadow(0 0 2px rgba(255,255,255,0.8));">
   <div class="eg-sub" id="egMenuSub">Choose a category — then take turns naming players before the clock runs out</div>
+  <div id="fmModes" style="display:none;"></div>
+  <div id="fmModeBar" style="display:none;"></div>
   <div id="egGroupList"></div>
   <div id="egQuizList" style="display:none;"></div>
 </div>
@@ -2716,6 +2725,7 @@ html.pitchB.review-play #pitchWrap::after{
       <div class="eg-score-num" id="egScore2">0</div>
     </div>
   </div>
+  <div id="fmPanel" style="display:none;"></div>
   <div class="eg-input-wrap" id="egInputWrap">
     <input class="eg-input" id="egInput" type="text" placeholder="Type a player name..." autocomplete="off" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter')egSubmit()" oninput="egAutoSubmit()">
     <button class="eg-submit-btn" onclick="egSubmit()">Submit</button>
@@ -3331,12 +3341,14 @@ function closeAllOverlays(){
     const el=document.getElementById(id); if(el) el.style.display='none';
   });
   if(typeof aucClearAnnounce==='function') aucClearAnnounce();
+  egStop();                                   // leaving for another screen ends the Under Pressure clock
+  if(window.fupRoom) fupRoom.hide();          // and leaves a code game
 }
 // ── 1v1 / 1 Player: the same game cards, grouped by how you want to play. Football Under Pressure, Starting XI and Top 10 can be played either way, so they are in both
 //    lists and start straight in the right mode (the "how many players?" question is already answered).
 const gamePreset = { eg: null, sxi: null, top10: null };
 const CATEGORIES = {
-  v1:   { eyebrow: 'Pass the phone', title: '1v1', sub: 'Two players, one phone. Take turns and settle it.',
+  v1:   { eyebrow: 'With friends', title: 'Multiplayer', sub: 'Play your friends and settle it.',
           games: [['cw'], ['auc'], ['jm', '1v1'], ['eg', 2], ['sxi', 2], ['top10', '2p']] },
   solo: { eyebrow: 'Just you', title: '1 Player', sub: 'Play on your own and beat your best.',
           games: [['hol'], ['mb'], ['gtb'], ['cp'], ['sn'], ['jm'], ['eg', 1], ['sxi', 1], ['top10', '1p']] }
@@ -3356,13 +3368,14 @@ function showCategory(key){
   document.getElementById('catEyebrow').textContent = cat.eyebrow;
   document.getElementById('catTitle').innerHTML = cat.title.replace(/^(\S+)\s*(.*)$/, (m, a, b) => b ? a + ' <em>' + b + '</em>' : '<em>' + a + '</em>');
   document.getElementById('catSub').textContent = cat.sub;
+  document.getElementById('catJoin').style.display = key === 'v1' ? '' : 'none';
   const grid = document.getElementById('catGrid'); grid.innerHTML = '';
   cat.games.forEach(([id, mode]) => {
     const src = document.querySelector('#gameMaster .game-pick-card[data-game="' + id + '"]'); if(!src) return;
     const card = src.cloneNode(true);
     card.onclick = () => openGameFrom(id, mode);
     if(mode){                                                       // a small tag on the games that live in both lists
-      const tag = document.createElement('div'); tag.className = 'cat-modetag'; tag.textContent = (mode === 1 || mode === '1p') ? '🙋 solo' : '👥 1v1';
+      const tag = document.createElement('div'); tag.className = 'cat-modetag'; tag.textContent = (mode === 1 || mode === '1p') ? '🙋 solo' : '👥 multiplayer';
       card.appendChild(tag);
     }
     grid.appendChild(card);
@@ -3521,11 +3534,13 @@ function showElGrande(){
   document.getElementById('elGrandeMenu').style.display='block';
   document.getElementById('elGrandeGame').style.display='none';
   document.getElementById('gameScreen').style.display='none';
+  fupModes.open();
   egRenderGroups();
   setBackBtn('← Back Home', showLanding);
 }
 function showElGrandeMenu(){
   egStop();
+  if(window.fupRoom) fupRoom.hide();
   document.getElementById('egModeChoice').style.display='none';
   document.getElementById('slotMachineOverlay').style.display='none';
   document.getElementById('elGrandeMenu').style.display='block';
@@ -3709,6 +3724,7 @@ function egRenderGroups(){
       <div class="eg-cat-arrow">›</div>
     </div>`;
   document.getElementById('egGroupList').innerHTML = groups + randomise;
+  fupModes.menuSync();
 }
 
 function egPickGroup(id){
@@ -3878,6 +3894,7 @@ function startElGrande(key){
   document.getElementById('egMcIcon').textContent = _mcE;
   document.getElementById('egMcIcon').dataset.icon = _mcE;
   document.getElementById('egMcTitle').textContent = egDataset.title;
+  if(typeof fupModes!=='undefined' && fupModes.duel()){ egChooseMode(2); return; }
   if(gamePreset.eg){ egChooseMode(gamePreset.eg); return; }          // opened from 1v1 or 1 Player: the number of players is already chosen
   document.getElementById('egModeChoice').style.display='flex';
   setBackBtn('← Back', egModeBack);
@@ -3907,6 +3924,7 @@ function egModeBack(){
 }
 function egNameBack(){
   document.getElementById('egNameEntry').style.display='none';
+  if(typeof fupModes!=='undefined' && fupModes.duel()){ egModeBack(); return; }
   document.getElementById('egModeChoice').style.display='flex';
   setBackBtn('← Back', egModeBack);
 }
@@ -3940,18 +3958,19 @@ function egRunCountdown(){
 
 function egBegin(){
   setBackBtn('← Back', showElGrandeMenu);
+  fupModes.reset();
   egNamed=[]; egCurrentPlayer=1; egScores=[0,0]; egRunning=false; egSuddenDeath=false;
   const egGame=document.getElementById('elGrandeGame');
   egGame.style.display='flex';
   egGame.classList.remove('fup-ended');
+  if(fupModes.duel()){ setEgInputHint(); fupModes.startMatch(); return; }
   document.getElementById('egCatTitle').textContent=egDataset.title||'';
   document.getElementById('egNamedList1').innerHTML='';
   document.getElementById('egNamedList2').innerHTML='';
   document.getElementById('egGameover').style.display='none';
   document.getElementById('egInputWrap').style.display='flex';
   document.getElementById('egInput').value='';
-  const ml = (egDataset.missingLabel||'').toLowerCase();
-  document.getElementById('egInput').placeholder = egDataset.stadiumAnswers ? 'Type a stadium…' : (ml==='clubs'||ml==='club') ? 'Type a club name…' : (ml==='countries'||ml==='nations') ? 'Type a country…' : 'Type a player name…';
+  setEgInputHint();
   egResetGiveUp();
   document.getElementById('egGiveUpBtn').style.display='block';
   document.getElementById('egPlayerLabel1').textContent=egPlayerNames[0];
@@ -3964,6 +3983,11 @@ function egBegin(){
   }
   updateEgScoreUI();
   egStartTurn();
+}
+
+function setEgInputHint(){
+  const ml = (egDataset.missingLabel||'').toLowerCase();
+  document.getElementById('egInput').placeholder = egDataset.stadiumAnswers ? 'Type a stadium…' : (ml==='clubs'||ml==='club') ? 'Type a club name…' : (ml==='countries'||ml==='nations') ? 'Type a country…' : 'Type a player name…';
 }
 
 function egStartTurn(){
@@ -4064,6 +4088,7 @@ function egShowNote(msg){
 }
 
 function egAutoSubmit(){
+  if(typeof fupModes!=='undefined' && fupModes.duel()){ fupModes.autoSubmit(); return; }
   if(!egRunning) return;
   const input = document.getElementById('egInput').value.trim();
   if(!input) return;
@@ -4072,6 +4097,7 @@ function egAutoSubmit(){
   if(egFindTrap(input)) egSubmit();
 }
 function egSubmit(){
+  if(typeof fupModes!=='undefined' && fupModes.duel()){ fupModes.submit(); return; }
   if(!egRunning) return;
   const input = document.getElementById('egInput').value.trim();
   if(!input) return;
@@ -4201,6 +4227,7 @@ function egResetGiveUp(){
 
 // First tap arms the button (so a stray tap can't end the game), second tap within 3s gives up
 function egGiveUp(){
+  if(typeof fupModes!=='undefined' && fupModes.duel()){ fupModes.giveUp(); return; }
   if(!egRunning) return;
   const b = document.getElementById('egGiveUpBtn');
   if(!b.classList.contains('armed')){
@@ -4280,6 +4307,7 @@ function egTimeOut(){
 }
 
 function egStop(){
+  if(typeof fupModes!=='undefined') fupModes.stop();
   clearInterval(egTimer);
   egRunning=false;
 }
@@ -6692,6 +6720,12 @@ function updateFriendsNav(){
 </script>
 <script src="data/transfer-fees.js?v=5"></script>
 <script src="data/eg-datasets.js?v=30"></script>
+<script src="fup-engine.js?v=1"></script>
+<script src="fup-modes.js?v=1"></script>
+<script src="fup-room-config.js?v=1"></script>
+<script src="fup-room-engine.js?v=1"></script>
+<script src="fup-room-net.js?v=1"></script>
+<script src="fup-room.js?v=1"></script>
 <script src="data/players.js"></script>
 <script src="data/legends-extra.js?v=5"></script>
 <script src="data/legends-verified.js?v=5"></script>
