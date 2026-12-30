@@ -45,9 +45,15 @@ const KIT_DATA = {
 
 let _kitId = 0;
 
+// What a club's shirt always has, looked up by its shirt colour: Arsenal's white sleeves, PSG's white lettering
+const CLUB_SHIRT = { '#ef0107': { sleeves: '#ffffff' }, '#004170': { letterColor: '#ffffff' } };
+const kitLight = h => { const m = /^#([0-9a-f]{6})$/i.exec(h || ''); if (!m) return null; const v = [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16) / 255).map(c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+const kitContrast = (a, b) => { a = kitLight(a); b = kitLight(b); return a === null || b === null ? 9 : (Math.max(a, b) + .05) / (Math.min(a, b) + .05); };
+
 function generateKitSVG(playerName, kitOverride) {
-  const k = kitOverride || KIT_DATA[playerName];
+  let k = kitOverride || KIT_DATA[playerName];
   if (!k) return null;
+  k = { ...k, ...Object.fromEntries(Object.entries(CLUB_SHIRT[(k.body || '').toLowerCase()] || {}).filter(([key]) => !k[key])) };
 
   const uid = 'k' + (++_kitId);
   const W = 340, H = 380;
@@ -85,10 +91,24 @@ function generateKitSVG(playerName, kitOverride) {
     </g>`;
   }
 
+  // PSG 2026/27 from the back: red panel with white bars under the collar, the same at the hem, red piping, red shadow behind the number
+  const psg = k.style === "psg";
+  if (psg) {
+    stripesHTML = `<g clip-path="url(#${uid}c)">
+      <path d="M118 60H222V101Q170 113 118 101Z" fill="#fff"/><path d="M134 60H206V104.500Q170 111 134 104.500Z" fill="${k.accent}"/>
+      <rect x="120" y="309" width="100" height="20" fill="#fff"/><rect x="135" y="309" width="70" height="20" fill="${k.accent}"/>
+      <path d="M118 62Q98 98 81 150Q90 232 82 326M222 62Q242 98 259 150Q250 232 258 326" fill="none" stroke="${k.accent}" stroke-width="2.600"/>
+    </g>`;
+  }
+
   const bodyStroke = (k.body === "#f5f5f5" || k.body === "#ffffff") ? "#cccccc" : k.body;
   const isLight = (k.body === "#f5f5f5" || k.body === "#ffffff");
   const numColor = k.letterColor || (isLight ? (k.accent === "#d4a017" ? k.accent : "#111111") : k.accent);
   const nameColor = numColor;
+  // letters that would melt into the shirt or its stripes get an edge; long names shrink to stay on the back
+  const melts = Math.min(kitContrast(k.body, numColor), k.stripe ? kitContrast(k.stripe, numColor) : 9) < 2.1;
+  const edge = w => melts ? ` stroke="${kitLight(numColor) > .3 ? '#1a1a1a' : '#ffffff'}" stroke-width="${w}" stroke-linejoin="round" paint-order="stroke"` : '';
+  const nameSize = Math.min(24, Math.floor(24 * 178 / (String(k.label || '').length * 18.5 || 1)));
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" height="100%">
   <defs>
@@ -132,9 +152,10 @@ function generateKitSVG(playerName, kitOverride) {
       <path d="M28 153L72 136 M268 136L310 153 M81 311Q170 318 259 311" fill="none" stroke="#fff" stroke-opacity=".20" stroke-width="2"/>
     </g>
     <path d="${bodyPath}" fill="none" stroke="${bodyStroke}" stroke-width="1.5"/>
-    <path d="M 140 68 Q 170 84 200 68 L 197 58 Q 170 72 143 58 Z" fill="${k.accent}" stroke="${k.accent === "#ffffff" ? "#cccccc" : k.accent}" stroke-width="1"/>
+    <path d="M 140 68 Q 170 84 200 68 L 197 58 Q 170 72 143 58 Z" fill="${psg ? '#16367c' : k.accent}" stroke="${psg ? '#16367c' : k.accent === "#ffffff" ? "#cccccc" : k.accent}" stroke-width="1"/>
   </g>
-  <text x="170" y="148" font-family="Arial Black,Arial,sans-serif" font-size="24" font-weight="900" fill="${nameColor}" text-anchor="middle" letter-spacing="1.5">${k.label}</text>
-  ${k.num != null ? `<text x="170" y="278" font-family="Arial Black,Arial,sans-serif" font-size="125" font-weight="900" fill="${numColor}" text-anchor="middle">${k.num}</text>` : ''}
+  <text x="170" y="148" font-family="Arial Black,Arial,sans-serif" font-size="${nameSize}" font-weight="900" fill="${nameColor}"${edge(4)} text-anchor="middle" letter-spacing="1.5">${k.label}</text>
+  ${psg && k.num != null ? `<text x="176" y="282" font-family="Arial Black,Arial,sans-serif" font-size="125" font-weight="900" fill="${k.accent}" text-anchor="middle">${k.num}</text>` : ''}
+  ${k.num != null ? `<text x="170" y="278" font-family="Arial Black,Arial,sans-serif" font-size="125" font-weight="900" fill="${numColor}"${edge(9)} text-anchor="middle">${k.num}</text>` : ''}
 </svg>`;
 }

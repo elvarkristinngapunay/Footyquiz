@@ -1575,7 +1575,7 @@ body::before{display:none;}
 .jm-btn{background:linear-gradient(180deg,#a78bfa,#7c3aed);color:#000;border:none;padding:14px;border-radius:14px;font-family:'Anton',sans-serif;font-size:1rem;letter-spacing:1px;cursor:pointer;box-shadow:0 4px 0 #5b21b6,0 6px 16px rgba(0,0,0,0.4);transition:transform 0.1s,box-shadow 0.1s;width:100%;font-weight:700;}
 .jm-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #5b21b6,0 3px 8px rgba(0,0,0,0.3);}
 </style>
-<link rel="stylesheet" href="mowpop.css?v=43">
+<link rel="stylesheet" href="mowpop.css?v=46">
 <link rel="stylesheet" href="fup-modes.css?v=1">
 <link rel="stylesheet" href="fup-room.css?v=2">
 </head>
@@ -4873,6 +4873,31 @@ function guess(dir){
   setTimeout(()=>showResult(correct,leftVal,rightVal),600);
 }
 
+// ── RESULT CARD (shared by Higher or Lower, Who's Older, Who's Taller and Íslenska hornið) ──
+// drawn marks instead of emojis: a red card when you are out, a raised tick when you are right
+let resultMarkNo=0;
+function resultMark(over){
+  const g='rm'+(++resultMarkNo);
+  return over
+    ?`<svg class="rz-mark rz-red" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8f98"/><stop offset=".45" stop-color="#ee3f55"/><stop offset="1" stop-color="#c01c37"/></linearGradient></defs>
+      <g transform="rotate(12 48 48)"><rect x="25" y="19" width="46" height="66" rx="8" fill="#5d0d1f"/><rect x="25" y="15" width="46" height="66" rx="8" fill="#971a33"/><rect x="25" y="11" width="46" height="66" rx="8" fill="url(#${g})" stroke="#ffd9dd" stroke-width="1.6"/><path d="M33 12.5h20L27 50V19a6.500 6.500 0 0 1 6-6.500z" fill="#fff" opacity=".2"/></g></svg>`
+    :`<svg class="rz-mark rz-tick" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4ffee"/><stop offset="1" stop-color="#45c779"/></linearGradient></defs>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="18"><path d="M20 55l20 19 37-42" stroke="#123f26"/><path d="M20 51l20 19 37-42" stroke="#2f8a54"/></g>
+      <path d="M13.900 40.400a9 9 0 0 1 12.300-.300L39.400 52.600 70.200 17.600a9 9 0 0 1 13.500 11.900L46.800 71.500a9 9 0 0 1-13 .5L13.800 53a9 9 0 0 1 .1-12.600z" fill="url(#${g})" stroke="#f4fff8" stroke-width="1.400"/></svg>`;
+}
+function resultNums(pairs){
+  return `<div class="rz-nums">${pairs.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
+}
+function resultPanel(o){
+  return `<div class="result-panel ${o.over?'gameover':'correct'}">
+      ${resultMark(o.over)}
+      <div class="result-head">${o.over?'GAME OVER':'CORRECT!'}</div>
+      ${resultNums(o.over?[[o.score,o.label||'Final Score'],[o.best,'Best']]:[[o.score,'Current Streak']])}
+      ${o.extra||''}
+      <div class="result-btns">${o.buttons}</div>
+    </div>`;
+}
+
 // ── SHOW RESULT ───────────────────────────────────────────────────────────────
 function showResult(correct,leftVal,rightVal){
   awaitingNext=true;
@@ -4892,10 +4917,9 @@ function showResult(correct,leftVal,rightVal){
   if(gameOver){
     btnsDiv.innerHTML=`
       <div class="hol-go-wrap">
-        <div class="hol-go-icon">💀</div>
+        ${resultMark(true)}
         <div class="hol-go-title">GAME OVER</div>
-        <div class="hol-go-score">${score}</div>
-        <div class="hol-go-lbl">FINAL SCORE · BEST: ${best}</div>
+        ${resultNums([[score,'Final Score'],[best,'Best']])}
       </div>
       <button class="btn btn-higher" style="background:#2a1f00;color:var(--gold);border-color:#4a3800;" onclick="startGame('${category}')">Play Again</button>
       <button class="btn" style="background:transparent;color:#555;border:1px solid #222;font-size:0.8rem;" onclick="goMenu()">Back to Menu</button>`;
@@ -5012,9 +5036,9 @@ function woMakeCard(p, showAge, isLeft){
     <div class="stat-block">
       ${showAge
         ?`<div class="stat-num" id="${isLeft?'woLeftNum':'woRightNum'}">${age}</div>
-          <div style="font-size:0.6rem;color:#555;margin-top:2px;" id="${isLeft?'woLeftBday':'woRightBday'}">${bday}</div>`
+          <div class="pborn" id="${isLeft?'woLeftBday':'woRightBday'}">${bday}</div>`
         :`<div class="stat-num hidden-num" id="woRightNum">?</div>
-          <div style="font-size:0.6rem;color:#555;margin-top:2px;visibility:hidden;" id="woRightBday">${bday}</div>`
+          <div class="pborn" style="visibility:hidden;" id="woRightBday">${bday}</div>`
       }
       <div class="stat-lbl">Years Old</div>
     </div>
@@ -5070,25 +5094,9 @@ function woGuess(dir){
 }
 function woShowResult(correct,leftAge,rightAge){
   const gameOver=!correct;
-  const icon=gameOver?'💀':correct?'✅':'❌';
-  const head=gameOver?'GAME OVER':'CORRECT!';
-
-  const nextBtns=gameOver
+  document.getElementById('woResultEl').innerHTML=resultPanel({over:gameOver,score:woScore,best:woBest,buttons:gameOver
     ?`<button class="rbtn rbtn-restart" onclick="woStart()">Play Again</button>`
-    :`<button class="rbtn rbtn-next" onclick="woNextRound()">Next →</button>`;
-
-  document.getElementById('woResultEl').innerHTML=`
-    <div class="result-panel ${gameOver?'gameover':'correct'}">
-      <span class="result-icon">${icon}</span>
-      <div class="result-head">${head}</div>
-      ${gameOver?`
-        <div class="result-score">${woScore}</div>
-        <div class="result-score-lbl">Final Score</div>
-        <div class="result-score-lbl" style="color:var(--gold);">Best: ${woBest}</div>`
-      :`<div class="result-score">${woScore}</div>
-        <div class="result-score-lbl">Current Streak</div>`}
-      <div class="result-btns">${nextBtns}</div>
-    </div>`;
+    :`<button class="rbtn rbtn-next" onclick="woNextRound()">Next →</button>`});
   setTimeout(()=>document.getElementById('woResultEl').scrollIntoView({behavior:'smooth',block:'nearest'}),100);
 }
 function woNextRound(){
@@ -5220,25 +5228,9 @@ function wtGuess(dir){
 }
 function wtShowResult(correct,leftHt,rightHt){
   const gameOver=!correct;
-  const icon=gameOver?'💀':correct?'✅':'❌';
-  const head=gameOver?'GAME OVER':'CORRECT!';
-
-  const nextBtns=gameOver
+  document.getElementById('wtResultEl').innerHTML=resultPanel({over:gameOver,score:wtScore,best:wtBest,buttons:gameOver
     ?`<button class="rbtn rbtn-restart" onclick="wtStart()">Play Again</button>`
-    :`<button class="rbtn rbtn-next" onclick="wtNextRound()">Next →</button>`;
-
-  document.getElementById('wtResultEl').innerHTML=`
-    <div class="result-panel ${gameOver?'gameover':'correct'}">
-      <span class="result-icon">${icon}</span>
-      <div class="result-head">${head}</div>
-      ${gameOver?`
-        <div class="result-score">${wtScore}</div>
-        <div class="result-score-lbl">Final Score</div>
-        <div class="result-score-lbl" style="color:var(--gold);">Best: ${wtBest}</div>`
-      :`<div class="result-score">${wtScore}</div>
-        <div class="result-score-lbl">Current Streak</div>`}
-      <div class="result-btns">${nextBtns}</div>
-    </div>`;
+    :`<button class="rbtn rbtn-next" onclick="wtNextRound()">Next →</button>`});
   setTimeout(()=>document.getElementById('wtResultEl').scrollIntoView({behavior:'smooth',block:'nearest'}),100);
 }
 function wtNextRound(){
@@ -6733,14 +6725,14 @@ function updateFriendsNav(){
 <script src="data/players.js"></script>
 <script src="data/legends-extra.js?v=5"></script>
 <script src="data/legends-verified.js?v=5"></script>
-<script src="data/players-modern.js?v=17"></script>
-<script src="data/players-era.js?v=3"></script>
+<script src="data/players-modern.js?v=18"></script>
+<script src="data/players-era.js?v=4"></script>
 <script src="data/decks.js?v=3"></script>
 <script src="data/competitions.js?v=6"></script>
-<script src="data/daily.js?v=2"></script>
+<script src="data/daily.js?v=3"></script>
 <script src="data/suggest-names.js?v=1"></script>
-<script src="data/kits.js?v=4"></script>
-<script src="data/club-logos.js?v=6"></script>
+<script src="data/kits.js?v=5"></script>
+<script src="data/club-logos.js?v=7"></script>
 <script src="data/career-path.js?v=3"></script>
 <script src="data/sxi-teams.js"></script>
 <script src="data/sxi-pl-winners.js"></script>
@@ -8773,6 +8765,7 @@ function aucPlayAgain(){
 // Tall crests (Tottenham's cockerel is roughly 1:2) shrink to a sliver inside a round disc — give them a taller rounded tile instead
 document.addEventListener('load', function(e){
   const t = e.target;
+  if(t && t.tagName === 'IMG' && typeof DARK_CRESTS !== 'undefined') t.classList.toggle('crest-dark', DARK_CRESTS.has(t.getAttribute('src')));
   if(t && t.tagName === 'IMG' && t.naturalWidth && t.matches('#mbFromBadge,#mbToBadge,#cpClubs img,.t10-slot-badge,.eg-cat-badge'))
     t.classList.toggle('crest-tall', t.naturalHeight / t.naturalWidth > 1.35);
 }, true);
@@ -8829,7 +8822,7 @@ document.addEventListener('load', function(e){
   setInterval(sync, 500);   // the guess area gets hidden after a right answer — drop the bar with it
 })();
 </script>
-<script src="dailychallenge.js?v=12"></script>
+<script src="dailychallenge.js?v=14"></script>
 <script>
 // ====================== SQUAD NUMBERS ======================
 const SN_SQUADS = [
@@ -9536,7 +9529,7 @@ function jmNextPlayer(){
 }
 </script>
 <script src="data/iceland.js?v=3"></script>
-<script src="iceland.js?v=4"></script>
+<script src="iceland.js?v=6"></script>
 <script src="data/i18n-1.js?v=3"></script>
 <script src="data/i18n-2.js?v=3"></script>
 <script src="data/i18n-3.js?v=2"></script>

@@ -136,22 +136,14 @@
   }
   function showResult(correct, lv, rv) {
     const { cat, left, right, over } = S, b = best(S.deck, cat);
-    const cls = over ? 'gameover' : 'correct', icon = over ? '💀' : '✅';
-    const head = over ? 'GAME OVER' : 'CORRECT!';
     const years = p => (p.f === p.l ? p.f : p.f + '–' + p.l);
-    $('iceResult').innerHTML = `<div class="result-panel ${cls}">
-      <span class="result-icon">${icon}</span>
-      <div class="result-head">${head}</div>
-      <div class="result-score">${S.score}</div>
-      <div class="result-score-lbl">${over ? 'Final Streak' : 'Current Streak'}</div>
-      ${over ? `<div class="result-score-lbl" style="color:var(--gold);">Best: ${b}</div>` : ''}
-      <div class="breakdown">
+    $('iceResult').innerHTML = resultPanel({ over, score: S.score, best: b, label: 'Final Streak',
+      extra: `<div class="breakdown">
         <div class="breakdown-title">${CATS[cat].icon} ${CATS[cat].label} by club — ${esc(right.n)}</div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px;">${clubItems(right, cat) || '<div class="stat-lbl">no numbers</div>'}</div>
         <div class="stat-lbl" style="text-align:center;margin-top:8px;">${years(right)} · ${esc(left.n)}: ${left[cat]}</div>
-      </div>
-      <div class="result-btns">${over ? `<button class="rbtn rbtn-restart" id="iceAgain">Play Again</button><button class="rbtn rbtn-back" id="iceToMenu">← Menu</button>` : `<button class="rbtn rbtn-next" id="iceNext">Next →</button>`}</div>
-    </div>`;
+      </div>`,
+      buttons: over ? `<button class="rbtn rbtn-restart" id="iceAgain">Play Again</button><button class="rbtn rbtn-back" id="iceToMenu">← Menu</button>` : `<button class="rbtn rbtn-next" id="iceNext">Next →</button>` });
     if (over) { $('iceAgain').onclick = () => startGame(S.deck, S.cat); $('iceToMenu').onclick = showMenu; }
     else $('iceNext').onclick = nextRound;
     setTimeout(() => { const r = $('iceResult'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 100);

@@ -98,13 +98,17 @@ const CLUBS = [
   [/guadalajara|chivas/, { body: '#d4131b', accent: '#ffffff', stripe: '#ffffff', style: 'milan' }],
   [/spartak|cska|zenit|lokomotiv|dynamo/, { body: '#d4131b', accent: '#ffffff' }],
 ];
+// this season's shirt, for players who are at the club now (the Era deck keeps the older look above)
+const CLUBS_NOW = [
+  [/^(psg|paris saint.germain)/, { body: '#2355b4', accent: '#e4233d', letterColor: '#ffffff', style: 'psg' }],
+];
 const PALETTE = [['#1a3a6b', '#ffffff'], ['#6b1a1a', '#ffffff'], ['#1a5a3a', '#ffffff'], ['#5a4a1a', '#ffe9a0'], ['#3a1a6b', '#ffffff'], ['#1a5a5a', '#ffffff'], ['#5a1a4a', '#ffffff'], ['#3a3a3a', '#ffffff']];
 const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 const clean = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
-export function kitFor(clubName, fullName, number) {
+export function kitFor(clubName, fullName, number, now = false) {
   const name = clean(clubName);
-  const hit = CLUBS.find(([re]) => re.test(name));
+  const hit = (now && CLUBS_NOW.find(([re]) => re.test(name))) || CLUBS.find(([re]) => re.test(name));
   const base = hit ? { ...hit[1] } : (() => { const [body, accent] = PALETTE[hash(name || fullName) % PALETTE.length]; return { body, accent }; })();
   const parts = String(fullName || '').trim().split(/\s+/);
   // the name on the back: the surname (two words for "van Dijk", "de Jong", "Alexander-Arnold" stays one word)
@@ -114,5 +118,5 @@ export function kitFor(clubName, fullName, number) {
   // text on a striped shirt must be readable on both colours: with white stripes use dark text (gold on a dark body)
   const lum = hex => { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; };
   if (base.stripe && /^#f(f|5)f/i.test(base.stripe) && lum(base.accent) > 0.7) base.accent = lum(base.body) < 0.25 ? '#f5c518' : '#111111';
-  return { body: base.body, accent: base.accent, stripe: base.stripe || null, ...(base.style ? { style: base.style } : {}), num: number ?? null, label: surname.toUpperCase().slice(0, 13) };
+  return { body: base.body, accent: base.accent, ...(base.letterColor ? { letterColor: base.letterColor } : {}), stripe: base.stripe || null, ...(base.style ? { style: base.style } : {}), num: number ?? null, label: surname.toUpperCase() };
 }

@@ -136,7 +136,7 @@ for (const p of Object.values(stats.players)) {
     color, tc, initials: shownName.split(' ').filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase(),
     club_goals: clubGoalsFor(p),
     intl_breakdown: { flag: FLAGS[p.nationality] || '🌍', country: p.nationality || '', n: intl.goals },
-    kit: kitFor(currentClub(p), shownName, SQUAD_NUMBERS[p.id]),
+    kit: kitFor(currentClub(p), shownName, SQUAD_NUMBERS[p.id], true),
     trophies_list, apiId: p.id, quality: p.quality
 };
   if (isCurrent) {

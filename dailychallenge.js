@@ -429,7 +429,7 @@
     const won = score > 0;
     const headColor = won ? '#4ade80' : '#f87171';
     const subStyle = won ? 'font-size:1.1rem;color:#fff;font-weight:700;margin-top:6px;' : 'font-size:0.85rem;color:var(--bl-incard);font-weight:700;margin-top:2px;';
-    return `<div class="dc-result">${score >= 100 ? confetti() : ''}<div class="rt" style="color:${headColor};font-size:2.4rem;">${won ? '✅ ' : ''}${esc(title)}</div><div class="sm" style="${subStyle}">${sub}</div><div class="dc-score" style="margin-top:8px">+${score}<small> / 100</small></div><div class="dc-actions" style="margin-top:10px"><button class="dc-btn big" onclick="dcBackHome()">Continue ›</button></div></div>`;
+    return `<div class="dc-result">${score >= 100 ? confetti() : ''}<div class="rt" style="color:${headColor};font-size:2.4rem;">${won ? resultMark(false) : ''}${esc(title)}</div><div class="sm" style="${subStyle}">${sub}</div><div class="dc-score" style="margin-top:8px">+${score}<small> / 100</small></div><div class="dc-actions" style="margin-top:10px"><button class="dc-btn big" onclick="dcBackHome()">Continue ›</button></div></div>`;
   };
 
   // ── the screens ────────────────────────────────────────────────────────────────────────────────────────────────
