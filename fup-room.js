@@ -38,7 +38,7 @@
     const run = session;
     let joined;
     try { joined = await net.send(code, 'join', { name }); }
-    catch(e){ code = null; entry('No game with that code, or no connection.'); return; }
+    catch(e){ code = null; entry('No game with that code, or no connection.', roomCode); return; }
     if(run !== session) return;
     me = joined.player;
     store.set('fr_room', code);
@@ -97,10 +97,10 @@
     if($('fmRoom')) $('fmRoom').style.display = 'none';
   }
 
-  function entry(problem){
+  function entry(problem, typed){
     stopLoops(); code = null; sig = '';
     const invited = new URLSearchParams(location.search).get('room');
-    const linked = (invited || store.get('fr_room') || '').toUpperCase();
+    const linked = (typed || invited || store.get('fr_room') || '').toUpperCase();
     ['frHead','frNote','frActions','frChips','frTag'].forEach(id => { $(id).innerHTML = ''; });
     $('frClock').style.display = 'none';
     $('frForm').style.display = 'none';
@@ -377,7 +377,18 @@
   });
   document.addEventListener('change', ev => { if(ev.target.id === 'frCat') send('setup', { key:ev.target.value }); });
 
-  window.fupRoom = { available, open, hide };
+  // From the code box on the front page: someone who has played before goes straight in.
+  function quickJoin(value){
+    const typed = String(value || '').trim().toUpperCase();
+    open(showLanding);
+    const name = (store.get('fr_name') || '').trim();
+    if(typed.length !== 5){ entry(typed ? 'The code has five characters.' : '', typed); return; }
+    if(name){ enter(typed, name); return; }
+    entry('Type your name, then tap Join game.', typed);
+    $('frName').focus();
+  }
+
+  window.fupRoom = { available, open, hide, quickJoin };
   if(available()) document.querySelectorAll('.join-code').forEach(b => b.classList.add('on'));
 
   // An invite link opens straight on the join screen.

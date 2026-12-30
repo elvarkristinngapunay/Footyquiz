@@ -15,7 +15,7 @@
           }
         },
         "proof": {
-          "$key": { ".write": "!data.exists()", ".validate": "newData.isString() && newData.val().length <= 64" }
+          "$key": { ".write": "!data.exists() && root.child('rooms').child($code).child('made').exists()", ".validate": "newData.isString() && newData.val().length <= 64" }
         },
         "events": {
           ".read": true,

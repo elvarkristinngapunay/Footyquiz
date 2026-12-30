@@ -1577,7 +1577,7 @@ body::before{display:none;}
 </style>
 <link rel="stylesheet" href="mowpop.css?v=43">
 <link rel="stylesheet" href="fup-modes.css?v=1">
-<link rel="stylesheet" href="fup-room.css?v=1">
+<link rel="stylesheet" href="fup-room.css?v=2">
 </head>
 <body>
 
@@ -1739,6 +1739,11 @@ html.pitchB.review-play #pitchWrap::after{
   <div class="landing-eyebrow"><span class="dot"></span><span>Matchday · <span class="modeCount">Nine</span> games + a daily challenge</span></div>
   <div class="landing-title">Choose Your <em>Game</em></div>
   <div class="landing-sub">Take a friend or go solo with <em>Football Rally</em>. Multiple leagues and gameplay to prove you <em>actually</em> know football.</div>
+  <form class="join-code join-box" autocomplete="off" onsubmit="event.preventDefault(); fupRoom.quickJoin(this.elements.code.value)">
+    <b>Got a code?</b>
+    <div><input name="code" maxlength="5" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="CODE" aria-label="Game code"><button type="submit">Join</button></div>
+    <button type="button" class="join-own" onclick="fupRoom.open(showLanding)">or start your own game</button>
+  </form>
   <div class="dc-hero" id="dcHero" onclick="showDaily()">
     <div class="dc-hero-art" aria-hidden="true">🧩</div>
     <div class="dc-hero-body">
@@ -1757,7 +1762,6 @@ html.pitchB.review-play #pitchWrap::after{
     </div>
     <button class="dc-hero-btn" type="button">Play ›</button>
   </div>
-  <button type="button" class="join-code" onclick="fupRoom.open(showLanding)"><b>Join a game</b><span>Type a friend's code, or start your own</span></button>
   <div class="cat-tiles">
     <div class="cat-tile" onclick="showCategory('v1')">
       <div class="cat-ic">👥</div><div class="cat-t">Multiplayer</div><div class="cat-s">Pass the phone · head to head</div><div class="cat-n" id="catN_v1">6 games ›</div>
@@ -6722,10 +6726,10 @@ function updateFriendsNav(){
 <script src="data/eg-datasets.js?v=30"></script>
 <script src="fup-engine.js?v=1"></script>
 <script src="fup-modes.js?v=1"></script>
-<script src="fup-room-config.js?v=1"></script>
+<script src="fup-room-config.js?v=2"></script>
 <script src="fup-room-engine.js?v=1"></script>
-<script src="fup-room-net.js?v=1"></script>
-<script src="fup-room.js?v=1"></script>
+<script src="fup-room-net.js?v=2"></script>
+<script src="fup-room.js?v=2"></script>
 <script src="data/players.js"></script>
 <script src="data/legends-extra.js?v=5"></script>
 <script src="data/legends-verified.js?v=5"></script>

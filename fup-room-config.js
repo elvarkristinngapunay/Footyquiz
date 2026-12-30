@@ -1,4 +1,5 @@
-// The online room store: the address of a Firebase Realtime Database that has the rules in
-// tools/firebase/. Leave it empty and "Join a game" only shows on this computer's test server,
-// never on the live site.   db: https://<project>-default-rtdb.<region>.firebasedatabase.app
-window.FUP_ROOMS = { db:'' };
+// The online room store: a Firebase Realtime Database that has the rules in tools/firebase/
+// (project football-rally-game). Leave it empty to hide code games everywhere except on this
+// computer's test server. Deploy rule changes with:
+//   firebase deploy --only database --project football-rally-game --config tools/firebase/firebase.json
+window.FUP_ROOMS = { db:'https://football-rally-game-default-rtdb.firebaseio.com' };

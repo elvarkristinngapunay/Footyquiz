@@ -67,7 +67,7 @@
           [`events/${key}`]: { p:player, t:stamp, type, data:JSON.stringify(data || {}) },
           [`proof/${key}`]: secret
         });
-        const saved = r.body && r.body[`events/${key}`];
+        const saved = r.body && r.body.events && r.body.events[key];
         if(saved && typeof saved.t === 'number') offset = saved.t - r.middle;
         return { player };
       },
