@@ -2875,11 +2875,292 @@ html.pitchB .pcard .stat-lbl{font-size:11px !important;font-weight:800 !importan
 html.pitchB .sxi-pos-dot{font-size:8.5px !important;letter-spacing:0 !important;color:#fff !important;}
 @media (max-width:480px){html.pitchB .landing-eyebrow{letter-spacing:.4px !important;font-size:11.5px !important;font-weight:800 !important;white-space:nowrap;}}
 html.pitchB .sxi-form-badge{color:#fff !important;font-size:12px !important;}
-/* Higher or Lower on normal iPhones: both buttons on the screen without scrolling */
-@media (max-width:480px) and (max-height:760px){
-  html.pitchB :is(#gameScreen,#woScreen,#wtScreen)>.mp-eyebrow{display:none !important;}
-  html.pitchB :is(#gameScreen,#woScreen,#wtScreen) .mb-statbox{padding-top:7px !important;padding-bottom:7px !important;}
-  html.pitchB :is(#gameScreen,#woScreen,#wtScreen) .mb-statbox>div:last-child{font-size:1.6rem !important;line-height:1.1 !important;}
-  html.pitchB :is(#gameScreen,#woScreen,#wtScreen)>div:has(>.mb-statbox){margin-top:0 !important;margin-bottom:12px !important;}
-  html.pitchB :is(#gameScreen,#woScreen,#wtScreen)>.mp-hilo{margin-bottom:12px !important;}
+
+/* ── Phones: the game fits the screen while you play (fit.js puts "playing" on the body) ── */
+@media (max-width:600px){
+  body.playing{min-height:0 !important;min-height:100dvh !important;padding-bottom:0 !important;}
+  html.pitchB body.playing :is(.header,.footer,footer){display:none !important;}
+  html.pitchB body.playing #globalBackWrap{top:7px;opacity:1 !important;pointer-events:auto !important;}
+  html.pitchB body.playing.kb-open #globalBackWrap{display:block !important;}
+  body.playing :is(#gameScreen,#iceGameScreen,#woScreen,#wtScreen,#careerScreen,#gtbScreen,#mbScreen,#jmScreen,#shirtScreen,#sxiScreen,#elGrandeGame,#top10Screen,#closestWinsScreen,#auctionScreen){padding-top:7px !important;padding-bottom:0 !important;min-height:0 !important;}
+  /* games that have no title of their own start under the back button */
+  body.playing :is(#elGrandeGame,#top10Screen,#closestWinsScreen,#auctionScreen){padding-top:42px !important;}
+  body.playing :is(#gameScreen,#iceGameScreen,#woScreen,#wtScreen,#careerScreen,#gtbScreen,#mbScreen,#jmScreen,#shirtScreen) :is(.mp-eyebrow,.gtb-eyebrow,.mb-eyebrow,.mp-sub){display:none !important;}
+  html.pitchB body.playing :is(#gameScreen,#iceGameScreen,#woScreen,#wtScreen,#careerScreen,#gtbScreen,#mbScreen,#jmScreen,#shirtScreen) :is(.mp-title,.gtb-title,.mb-title,.jm-title,.sn-title,.mp-hilo){
+    font-size:22px !important;line-height:28px !important;min-height:28px;margin:0 0 9px !important;padding-left:58px !important;}
+  html.pitchB body.playing .mp-hilo span{font-size:inherit !important;line-height:24px !important;padding-top:0 !important;padding-bottom:0 !important;}
+  /* score boxes: one slim line */
+  body.playing :is(div:has(>.mb-statbox),.game-stat-row,#careerScreen>div:has(#cpProgress),#t10Bar1p,#t10Bar2p){gap:8px !important;margin-bottom:9px !important;}
+  html.pitchB body.playing :is(.mb-statbox,.game-stat-box,#careerScreen div:has(>#cpProgress),#careerScreen div:has(>#cpScore),#t10Bar1p>div,#t10Bar2p>div){
+    display:flex !important;align-items:center !important;justify-content:center !important;gap:8px !important;padding:3px 10px !important;min-height:34px !important;height:auto !important;}
+  html.pitchB body.playing :is(.mb-statbox,.game-stat-box,#careerScreen div:has(>#cpProgress),#careerScreen div:has(>#cpScore),#t10Bar1p>div,#t10Bar2p>div)>div{margin:0 !important;line-height:1.15 !important;}
+  html.pitchB body.playing :is(#scoreEl,#bestEl,#iceScore,#iceBest,#woScoreEl,#woBestEl,#wtScoreEl,#wtBestEl,#cpProgress,#cpScore,#gtbScore,#gtbRound,#mbStreak,#mbBest,#jmProgress,#jmScore,#snProgress,#snScore,#t10Found1p,#t10Left1p,#t10Score1,#t10Score2){font-size:1.4rem !important;}
+  body.playing #modeEl{margin-bottom:8px !important;}
+  /* Career Path */
+  body.playing #cpClubs{gap:6px !important;margin-bottom:10px !important;}
+  body.playing #cpInputArea>div{margin-top:8px !important;}
+  body.playing #cpInputArea .mp-loose-btn{margin-top:8px !important;}
+  /* Guess the Badge */
+  body.playing #gtbBadgeWrap{margin-bottom:10px !important;}
+  body.playing #gtbMisses{margin-bottom:6px !important;}
+  body.playing #gtbHint{min-height:0 !important;margin-bottom:8px !important;}
+  body.playing #gtbInputArea{margin-bottom:0 !important;}
+  body.playing :is(#gtbInputArea>div+div,#gtbCountryHint){margin-top:8px !important;}
+  body.playing #gtbFeedback:empty{display:none !important;}
+  /* Moneyball */
+  body.playing #mbCard{padding:14px 16px !important;margin-bottom:10px !important;}
+  body.playing #mbCard #mbWindow{margin-bottom:10px !important;}
+  body.playing #mbFeedback{min-height:0 !important;margin-bottom:8px !important;}
+  body.playing #mbInputArea{margin-bottom:0 !important;}
+  /* Journeyman and Squad Numbers: long lists side by side */
+  body.playing :is(#jmClubs,#snGrid,#frChips).two{display:grid !important;grid-template-columns:1fr 1fr !important;gap:6px !important;}
+  body.playing :is(#jmClubs,#snGrid,#frChips).two>*{min-width:0 !important;margin:0 !important;}
+  body.playing #jmHint{margin-bottom:8px !important;}
+  body.playing #jmClubs{margin-bottom:10px !important;}
+  body.playing :is(#jmFeedback,#snFeedback):empty{display:none !important;}
+  body.playing :is(#jmFeedback,#snFeedback){min-height:0 !important;margin-top:8px !important;}
+  body.playing .sn-shirt{margin:0 auto 10px !important;}
+  body.playing #snGrid{margin-bottom:10px !important;}
+  /* Starting XI */
+  body.playing #sxiGame>div:first-child{padding-top:3px !important;margin-bottom:6px !important;}
+  /* Top 10 */
+  body.playing #t10GameTitle{margin-bottom:8px !important;}
+  body.playing #t10Input{padding-top:9px !important;padding-bottom:9px !important;margin-bottom:8px !important;}
+  /* Football Under Pressure: the names scroll inside their own box, the box and the clock stay */
+  body.playing :is(.eg-named-col,#frChips.names){overflow-y:auto !important;-webkit-overflow-scrolling:touch;}
+  body.playing.fits.kb-open{padding-bottom:0 !important;}
+}
+@media (max-width:600px){
+  /* The Auction */
+  body.playing #auctionScreen .auc-category-banner{padding:6px 12px !important;margin-bottom:8px !important;min-height:0 !important;}
+  body.playing #auctionScreen .auc-category-banner .val{font-size:1.15rem !important;line-height:1.15 !important;}
+  body.playing #auctionScreen .auc-coin-row{margin-bottom:6px !important;}
+  body.playing #auctionScreen .auc-coin-side{padding-top:0 !important;padding-bottom:0 !important;}
+  body.playing #auctionScreen #aucPoolTag{margin-bottom:6px !important;font-size:11px !important;letter-spacing:.5px !important;}
+  body.playing #auctionScreen .cw-question-card{padding:8px 14px !important;margin-bottom:8px !important;min-height:0 !important;}
+  html.pitchB body.playing #auctionScreen #aucPlayerAvatar,html.pitchB body.playing #auctionScreen #aucPlayerAvatar svg{height:88px !important;width:88px !important;}
+  html.pitchB body.playing #auctionScreen .auc-highbid-box{min-height:0 !important;padding:0 !important;margin-bottom:8px !important;}
+  body.playing #auctionScreen #aucBidderBadge{padding:5px 14px !important;margin-bottom:8px !important;}
+  body.playing #auctionScreen #aucBidderBadge .who{font-size:1.3rem !important;}
+  body.playing #auctionScreen .cw-timer-wrap{margin-bottom:4px !important;}
+  body.playing #auctionScreen .eg-timer-ring{width:46px !important;height:46px !important;}
+  body.playing #auctionScreen .eg-timer-svg{width:100%;height:100%;}
+  body.playing #auctionScreen #aucBidInput{padding-block:7px !important;}
+  body.playing #auctionScreen #aucRaiseRow{margin-bottom:8px !important;}
+  /* Closest Wins */
+  body.playing :is(#cwRoundTag,#cwRevealRoundTag){letter-spacing:.4px !important;font-size:11px !important;margin-bottom:8px !important;}
+  body.playing #closestWinsScreen .cw-score-strip{margin-bottom:12px !important;}
+  /* Journeyman: the clubs you still miss were too pale to read */
+  html.pitchB body.playing #jmClubs .jm-club:not(.found) :is(.jm-club-idx,.jm-club-name.hidden){color:#fff !important;opacity:1 !important;}
+  html.pitchB body.playing #jmHint{color:#fff !important;font-weight:800 !important;opacity:1 !important;margin-top:4px !important;}
+}
+@media (max-width:600px){
+  /* Squad Numbers: team and season on one line, a smaller number card */
+  body.playing #snGameArea{text-align:center;}
+  html.pitchB body.playing :is(#snSquadName,#snSquadYear){display:inline-block !important;margin:0 4px 8px !important;font-size:1.05rem !important;line-height:1.2 !important;vertical-align:middle;}
+  html.pitchB body.playing #snSquadYear{font-size:.8rem !important;letter-spacing:.5px !important;}
+  body.playing #snGrid>*{min-height:0 !important;}
+}
+@media (max-width:600px) and (max-height:620px){
+  html.pitchB body.playing .sn-shirt{width:76px !important;height:76px !important;}
+  html.pitchB body.playing .sn-shirt-num{font-size:2.2rem !important;}
+  html.pitchB body.playing :is(#cpInput,#jmInput,#snInput){padding-top:10px !important;padding-bottom:10px !important;}
+}
+@media (max-width:600px){
+  body.playing #snGrid>*{text-align:left !important;}
+  /* Under Pressure: Give up and Categories side by side, more room for the names */
+  body.playing #elGrandeGame{flex-flow:row wrap !important;align-content:flex-start !important;justify-content:center !important;column-gap:10px !important;}
+  body.playing #elGrandeGame>*{flex:0 0 100%;min-width:0;}
+  body.playing #elGrandeGame>button{flex:0 1 44% !important;margin:8px 0 0 !important;padding-left:8px !important;padding-right:8px !important;}
+}
+@media (max-width:600px){
+  /* two columns: whole club names, smaller badge */
+  html.pitchB body.playing :is(#jmScreen #jmClubs,#fmRoom #frChips).two .jm-club{padding:4px 8px !important;gap:7px !important;height:48px !important;min-height:48px !important;}
+  html.pitchB body.playing :is(#jmScreen #jmClubs,#fmRoom #frChips).two .jm-club .jm-club-idx{width:16px !important;}
+  html.pitchB body.playing :is(#jmScreen #jmClubs,#fmRoom #frChips).two .jm-club .jm-crest{width:28px !important;height:28px !important;margin:0 !important;flex:none !important;}
+  html.pitchB body.playing :is(#jmScreen #jmClubs,#fmRoom #frChips).two .jm-club .jm-club-name{font-size:13.5px !important;line-height:1.1 !important;min-width:0 !important;white-space:normal !important;overflow-wrap:break-word;}
+  html.pitchB body.playing :is(#jmScreen #jmClubs,#fmRoom #frChips) .jm-club:not(.found){opacity:1 !important;background:#173a29 !important;border-color:#8db59d !important;}
+  html.pitchB body.playing :is(#jmScreen #jmClubs,#fmRoom #frChips) .jm-club:not(.found) :is(.jm-club-idx,.jm-club-name.hidden){color:#fff !important;opacity:1 !important;}
+}
+@media (max-width:600px){
+  /* keyboard open: only what you need to answer */
+  body.playing.kb-open :is(#careerScreen>div:has(#cpProgress),#gtbScreen>div:has(>.mb-statbox),.game-stat-row,#cpInputArea .mp-loose-btn,.sxi-input-wrap~button,.sxi-input-wrap~div:has(>button),#snFeedback:empty){display:none !important;}
+  body.playing.kb-open #shirtScreen :is(#snSquadName,#snSquadYear){margin-bottom:5px !important;}
+  html.pitchB body.playing.kb-open :is(#cpInput,#jmInput,#snInput,#gtbInput){padding-top:9px !important;padding-bottom:9px !important;margin-bottom:0 !important;}
+  body.playing.kb-open :is(#cpInputArea,#jmInputArea,#snInputArea) button{padding-top:9px !important;padding-bottom:9px !important;min-height:0 !important;}
+  body.playing.kb-open :is(#jmInputArea,#snInputArea)>div{margin-top:8px !important;}
+}
+@media (max-width:600px){
+  body.playing #cpClubs.two{display:grid !important;grid-template-columns:1fr 1fr !important;}
+  body.playing #cpClubs.two>*{min-width:0 !important;padding-left:8px !important;padding-right:6px !important;gap:8px !important;}
+  body.playing.kb-open #mbScreen{padding-top:42px !important;}
+  body.playing.kb-open :is(.jm-title,#jmHint,.sn-title){display:none !important;}
+  html.pitchB body.playing.kb-open #jmPlayerName{font-size:20px !important;line-height:28px !important;min-height:28px;margin:0 0 8px !important;padding-left:84px !important;}
+  body.playing.kb-open #shirtScreen #snGameArea>#snSquadName{margin-left:84px !important;}
+  html.pitchB body.playing.kb-open .sn-shirt{width:66px !important;height:56px !important;margin-bottom:7px !important;border-radius:12px !important;}
+  html.pitchB body.playing.kb-open .sn-shirt-num{font-size:1.9rem !important;}
+  body.playing.kb-open #snGrid.two{grid-template-columns:1fr 1fr 1fr !important;gap:5px !important;}
+  html.pitchB body.playing.kb-open #snGrid.two>*{padding:4px 6px !important;gap:6px !important;font-size:11.5px !important;}
+  html.pitchB body.playing.kb-open #snGrid.two>* *{font-size:11.5px !important;min-width:0 !important;}
+}
+@media (max-width:600px){
+  /* keyboard open in The Auction and Closest Wins: the clock sits beside the name of the one who answers */
+  body.playing.kb-open :is(#aucPoolTag,#auctionScreen .auc-coin-row,#auctionScreen .auc-highbid-label,#aucCatChip:empty,#auctionScreen .auc-category-banner .lbl,#cwRoundTag){display:none !important;}
+  body.playing.kb-open #auctionScreen .auc-category-banner{margin:0 0 8px 92px !important;width:calc(100% - 92px) !important;min-height:34px !important;padding:4px 10px !important;}
+  body.playing.kb-open #auctionScreen .auc-category-banner .val{font-size:1rem !important;}
+  html.pitchB body.playing.kb-open #auctionScreen :is(#aucPlayerAvatar,#aucPlayerAvatar svg){width:58px !important;height:58px !important;}
+  html.pitchB body.playing.kb-open #auctionScreen .cw-question-card{padding:4px 12px !important;margin-bottom:5px !important;}
+  html.pitchB body.playing.kb-open #auctionScreen .auc-highbid-box{margin-bottom:5px !important;}
+  html.pitchB body.playing.kb-open #aucHighBidVal{font-size:1.15rem !important;line-height:1.1 !important;margin:0 !important;}
+  body.playing.kb-open :is(#aucRoundView,#cwRoundView){position:relative !important;}
+  body.playing.kb-open :is(#aucRoundView,#cwRoundView) .cw-timer-wrap{position:absolute !important;right:10px;top:4px;margin:0 !important;z-index:3;}
+  body.playing.kb-open :is(#aucRoundView,#cwRoundView) .eg-timer-ring{width:38px !important;height:38px !important;}
+  body.playing.kb-open :is(#aucRoundView,#cwRoundView) .eg-timer-svg{width:100% !important;height:100% !important;}
+  body.playing.kb-open :is(#aucTimerNum,#cwTimerNum){font-size:1rem !important;}
+  html.pitchB body.playing.kb-open #aucBidderBadge{position:relative !important;top:auto !important;z-index:1 !important;padding:5px 56px 5px 12px !important;margin-bottom:6px !important;min-height:44px !important;box-sizing:border-box !important;}
+  body.playing.kb-open #aucBidHint{margin:0 0 5px !important;}
+  html.pitchB body.playing.kb-open :is(#aucBidInput,#cwGuessInput){padding-block:3px !important;font-size:1.7rem !important;height:50px !important;min-height:0 !important;box-sizing:border-box !important;}
+  body.playing.kb-open :is(#aucRaiseRow,#cwRoundView .cw-input-row){margin:0 0 8px !important;}
+  html.pitchB body.playing.kb-open :is(.auc-action-row button,#cwRoundView .cw-submit-btn){padding-block:10px !important;min-height:0 !important;}
+  body.playing.kb-open #cwRoundView .cw-score-strip{margin:0 0 10px 92px !important;zoom:.9;}
+  body.playing.kb-open #cwRoundView .cw-question-card{margin-bottom:8px !important;}
+  body.playing.kb-open #cwGuesserBadge{margin:4px 0 8px !important;}
+  body.playing.kb-open #cwRoundView .cw-timer-wrap{top:auto;bottom:62px;right:34px;}
+  body.playing.kb-open #cwRoundView .cw-timer-wrap .eg-timer-ring{width:46px !important;height:46px !important;}
+}
+@media (max-width:600px){
+  /* Top 10 with the keyboard open: 1-5 on the left, 6-10 on the right */
+  html.pitchB body.playing :is(#t10Slots,.t10-list).two{display:grid !important;grid-template:repeat(5,auto) / 1fr 1fr !important;grid-auto-flow:column !important;gap:5px 6px !important;}
+  html.pitchB body.playing :is(#t10Slots,.t10-list).two>*{min-width:0 !important;padding:4px 7px !important;min-height:34px !important;gap:5px !important;}
+  html.pitchB body.playing :is(#t10Slots,.t10-list).two .t10-slot-num{width:18px !important;font-size:13px !important;}
+  html.pitchB body.playing :is(#t10Slots,.t10-list).two .t10-slot-name{font-size:13px !important;}
+  html.pitchB body.playing :is(#t10Slots,.t10-list).two .t10-where{display:none !important;}
+  body.playing.kb-open #t10GiveUpBtn{display:none !important;}
+  body.playing.kb-open #top10Screen #t10GameTitle{margin:0 0 8px !important;}
+}
+@media (max-width:600px){
+  html.pitchB body.playing.kb-open #aucTimerNum{color:#0b2c1b !important;text-shadow:none !important;}
+  body.playing.kb-open #aucRoundView .eg-timer-track{stroke:#0b2c1b33 !important;}
+  body.playing.kb-open #aucTimerFill:not(.danger):not(.warning){stroke:#157a41 !important;}
+}
+@media (max-width:600px){
+  /* Lobby and one-phone games: Back, the title and the clock share the first line */
+  html body.playing #fmRoom{padding:7px 12px 0 !important;gap:8px !important;min-height:0 !important;margin-top:0 !important;}
+  body.playing #fmRoom :is(#frPanel,#frActions,#frHead){gap:8px !important;}
+  body.playing #fmRoom:not(.look-auc) #frClock{position:absolute !important;top:6px;right:12px;width:auto !important;height:auto !important;margin:0 !important;z-index:4;}
+  body.playing #fmRoom:not(.look-auc) :is(#frClock .eg-timer-ring,#frClock .eg-timer-svg){width:42px !important;height:42px !important;}
+  body.playing #fmRoom:not(.look-auc) #frClock .eg-timer-num{font-size:16px !important;}
+  body.playing #fmRoom .fr-top{min-height:0 !important;margin:0 !important;justify-content:center !important;font-size:13px !important;order:1;}
+  body.playing #fmRoom .fr-top:has(>#frTag:empty){display:none !important;}
+  body.playing #fmRoom .fr-top b{font-size:14px !important;letter-spacing:2px !important;}
+  html body.playing #fmRoom>*{order:3;}
+  html body.playing #fmRoom>#frHead{order:0;}
+  html.pitchB body.playing #fmRoom #frHead .eg-ne-title{font-size:21px !important;line-height:1.1 !important;min-height:42px;display:flex;align-items:center;justify-content:center;margin:0 !important;padding:0 50px 0 84px !important;width:100%;box-sizing:border-box;}
+  body.playing #fmRoom.look-auc #frHead{padding-top:38px !important;}
+  body.playing #fmRoom.look-auc #frHead:has(.eg-ne-title){padding-top:0 !important;}
+  html.pitchB body.playing #fmRoom #frHead .cw-round-tag{margin:0 !important;font-size:12px !important;letter-spacing:.5px !important;}
+  body.playing #fmRoom #frHead .cw-score-strip{margin:0 !important;}
+  body.playing #fmRoom .rm-worth{margin:0 !important;}
+  body.playing #fmRoom #frNote{min-height:16px !important;margin:-3px 0 !important;}
+  body.playing #fmRoom:not(.closest) #frForm{padding:5px 8px !important;}
+  body.playing #fmRoom .fr-scores{gap:5px !important;grid-template-columns:repeat(auto-fit,minmax(80px,1fr)) !important;}
+  body.playing #fmRoom .fr-score{padding:3px 5px !important;display:flex;align-items:center;justify-content:center;gap:7px;}
+  body.playing #fmRoom .fr-score span{font-size:13px !important;min-width:0;}
+  body.playing #fmRoom .fr-score b{font-size:21px !important;}
+  body.playing #fmRoom #frActions>:is(.fm-btn,button):only-child{min-height:44px !important;padding-block:8px !important;}
+  /* the order the games already had */
+  html body.playing #fmRoom.closest #frPanel{order:3;} html body.playing #fmRoom.closest #frForm{order:4;} html body.playing #fmRoom.closest :is(#frNote,#frActions,#frChips){order:5;}
+  html body.playing #fmRoom[data-playing="auc"] :is(#frClock,#frActions){order:4;} html body.playing #fmRoom[data-playing="auc"] #frForm{order:5;} html body.playing #fmRoom[data-playing="auc"] #frNote{order:6;} html body.playing #fmRoom[data-playing="auc"] #frChips{order:7;}
+  html body.playing #fmRoom[data-playing="sxi"] #frPanel{order:4;} html body.playing #fmRoom[data-playing="sxi"] #frActions{order:5;} html body.playing #fmRoom[data-playing="sxi"] #frChips{order:6;}
+  html body.playing #fmRoom[data-playing="t10"] #frChips{order:4;} html body.playing #fmRoom[data-playing="t10"] #frActions{order:5;}
+  html.pitchB body.playing #fmRoom.closest :is(#frInput,#frForm button){min-height:54px !important;}
+}
+@media (max-width:600px){
+  /* two buttons under a list sit side by side */
+  body.playing #fmRoom[data-playing="t10"] #frActions{flex-direction:row !important;align-items:stretch !important;}
+  body.playing #fmRoom[data-playing="t10"] #frActions>*{flex:1 1 0 !important;width:auto !important;min-width:0 !important;padding:8px !important;font-size:15px !important;line-height:1.15 !important;margin:0 !important;min-height:46px !important;}
+  /* keyboard open in the lobby and one-phone games */
+  body.playing.kb-open #fmRoom{gap:6px !important;}
+  body.playing.kb-open #fmRoom :is(#frHead .cw-round-tag,.fr-top,#frNote:empty,#frForm+#frNote:empty,.fr-kind){display:none !important;}
+  body.playing.kb-open #fmRoom .cw-score-strip{zoom:.8;}
+  html.pitchB body.playing.kb-open #fmRoom .fr-turn{font-size:20px !important;padding-block:3px !important;min-height:0 !important;}
+  html.pitchB body.playing.kb-open #fmRoom .rm-turn,html.pitchB body.playing.kb-open #fmRoom .cw-guesser-badge{padding-block:3px !important;min-height:0 !important;}
+  body.playing.kb-open #fmRoom #frActions>*{min-height:38px !important;padding-block:5px !important;}
+  html.pitchB body.playing.kb-open #fmRoom:not(.closest) #frForm button{min-height:38px !important;}
+  body.playing.kb-open #fmRoom:not(.closest) #frForm{padding:3px 6px !important;}
+  body.playing.kb-open #fmRoom[data-playing="cp"] .rm-worth{display:none !important;}
+}
+@media (max-width:600px){
+  /* keyboard open there: the score takes the place of the title, between Back and the clock */
+  html.pitchB body.playing.kb-open #fmRoom #frHead .eg-ne-title{display:none !important;}
+  body.playing.kb-open #fmRoom #frHead{min-height:40px !important;padding:0 54px 0 84px !important;box-sizing:border-box !important;justify-content:center !important;gap:3px !important;}
+  body.playing.kb-open #fmRoom .fr-scores{display:none !important;}
+  html.pitchB body.playing.kb-open #fmRoom .fr-turnbar{padding:4px 12px !important;min-height:0 !important;margin:0 !important;}
+  html.pitchB body.playing.kb-open #fmRoom .fr-turnbar .who{font-size:18px !important;}
+  body.playing.kb-open #fmRoom[data-playing="sxi"] .fr-turnbar{display:none !important;}
+  body.playing.kb-open #fmRoom .fr-lives{gap:2px 10px !important;font-size:12px !important;}
+  body.playing.kb-open #fmRoom.look-auc :is(.auc-coin-row,.auc-cb-icon,.lbl){display:none !important;}
+  html body.playing.kb-open #fmRoom.look-auc #frHead{padding:0 0 0 84px !important;}
+  html.pitchB body.playing.kb-open #fmRoom.look-auc .auc-category-banner{margin:0 !important;padding:4px 10px !important;min-height:34px !important;}
+  html.pitchB body.playing.kb-open #fmRoom.look-auc .auc-category-banner .val{font-size:1rem !important;line-height:1.15 !important;}
+  body.playing.kb-open #fmRoom.look-auc #frChips{display:none !important;}
+  body.playing.kb-open #fmRoom .cp-rows:has(>:nth-child(5)){display:grid !important;grid-template-columns:1fr 1fr !important;gap:6px !important;width:100%;}
+  body.playing.kb-open #fmRoom .cp-rows:has(>:nth-child(5))>*{min-width:0 !important;margin:0 !important;}
+}
+@media (max-width:600px){
+  html.pitchB body.playing :is(#t10Slots,.t10-list).two .t10-where{display:flex !important;margin:1px 0 0 !important;gap:4px !important;}
+  html.pitchB body.playing :is(#t10Slots,.t10-list).two .t10-where :is(span,b,i){display:contents !important;font-size:0 !important;}
+  html.pitchB body.playing :is(#t10Slots,.t10-list).two .t10-where img{width:14px !important;height:14px !important;}
+  body.playing #fmRoom .cp-rows:has(>:nth-child(7)){display:grid !important;grid-template-columns:1fr 1fr !important;gap:6px !important;width:100%;}
+  body.playing #fmRoom .cp-rows:has(>:nth-child(7))>*{min-width:0 !important;margin:0 !important;}
+  /* Journeyman's result in two columns: whole club names, the pale row already says "missed" */
+  html.pitchB body.playing :is(#jmClubs,#frChips).two .jm-club.jm-missed .jm-result-tag{display:none !important;}
+  html.pitchB body.playing :is(#jmClubs,#frChips).two .jm-club .jm-result-tag{font-size:10px !important;max-width:46px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  html.pitchB body.playing :is(#jmScreen #jmClubs,#fmRoom #frChips) .jm-club.jm-missed .jm-club-name{color:#fff !important;}
+}
+@media (max-width:600px) and (max-height:620px){
+  body.playing #fmRoom .cp-rows:has(>:nth-child(5)){display:grid !important;grid-template-columns:1fr 1fr !important;gap:6px !important;width:100%;}
+  body.playing #fmRoom .cp-rows:has(>:nth-child(5))>*{min-width:0 !important;margin:0 !important;}
+  body.playing #fmRoom[data-playing="cp"] #frHead .cw-round-tag{display:none !important;}
+  html.pitchB body.playing #fmRoom .fr-turnbar{padding-block:5px !important;min-height:0 !important;}
+  body.playing #fmRoom.look-auc .auc-coin-row{zoom:.74;}
+  body.playing #fmRoom.look-auc .auc-category-banner{padding-block:4px !important;}
+  body.playing #fmRoom.look-auc .auc-category-banner .lbl{display:none !important;}
+}
+@media (max-width:600px){
+  /* Career Path in two columns: whole club names */
+  html.pitchB body.playing #fmRoom .cp-rows:has(>:nth-child(5)) .cp-row{box-sizing:border-box;}
+  html.pitchB body.playing #fmRoom .cp-rows:has(>:nth-child(7)) .cp-row{padding:5px 8px !important;gap:7px !important;}
+  html.pitchB body.playing #fmRoom .cp-rows:has(>:nth-child(7)) .cp-row :is(img,.cp-dot){width:26px !important;height:26px !important;flex:none !important;}
+  html.pitchB body.playing #fmRoom .cp-rows:has(>:nth-child(7)) .cp-row i{width:14px !important;flex:none !important;}
+  html.pitchB body.playing #fmRoom .cp-rows:has(>:nth-child(7)) .cp-row>div{min-width:0 !important;}
+  html.pitchB body.playing #fmRoom .cp-rows:has(>:nth-child(7)) .cp-row b{font-size:14px !important;line-height:1.1 !important;overflow-wrap:break-word;}
+}
+@media (max-width:600px) and (max-height:620px){
+  html.pitchB body.playing #fmRoom .cp-rows:has(>:nth-child(5)) .cp-row{padding:5px 8px !important;gap:7px !important;}
+  html.pitchB body.playing #fmRoom .cp-rows:has(>:nth-child(5)) .cp-row :is(img,.cp-dot){width:26px !important;height:26px !important;flex:none !important;}
+  html.pitchB body.playing #fmRoom .cp-rows:has(>:nth-child(5)) .cp-row i{width:14px !important;flex:none !important;}
+  html.pitchB body.playing #fmRoom .cp-rows:has(>:nth-child(5)) .cp-row>div{min-width:0 !important;}
+  html.pitchB body.playing #fmRoom .cp-rows:has(>:nth-child(5)) .cp-row b{font-size:14px !important;line-height:1.1 !important;overflow-wrap:break-word;}
+}
+@media (max-width:600px){
+  html.pitchB body.playing.kb-open #fmRoom .cp-rows:has(>:nth-child(5)) .cp-row{padding:4px 8px !important;gap:7px !important;min-height:0 !important;}
+  html.pitchB body.playing.kb-open #fmRoom .cp-rows:has(>:nth-child(5)) .cp-row :is(img,.cp-dot){width:26px !important;height:26px !important;flex:none !important;}
+  html.pitchB body.playing.kb-open #fmRoom .cp-rows:has(>:nth-child(5)) .cp-row i{width:14px !important;flex:none !important;}
+  html.pitchB body.playing.kb-open #fmRoom .cp-rows:has(>:nth-child(5)) .cp-row b{font-size:14px !important;line-height:1.1 !important;overflow-wrap:break-word;}
+}
+@media (max-width:600px){html.pitchB body.playing #fmRoom[data-playing="fup"] #frHead .eg-ne-title{font-size:17px !important;letter-spacing:0 !important;white-space:nowrap;}}
+@media (max-width:600px){
+  body.playing #iceGameScreen .mode-badge{margin-bottom:8px !important;}
+}
+@media (max-width:600px){
+  /* Daily puzzles: Back, the title and Today share the first line */
+  html body.playing #dailyScreen{padding:7px 14px 0 !important;min-height:0 !important;}
+  html.pitchB body.playing #dailyScreen .dc-ph{margin:0 0 8px !important;padding-left:98px;min-height:36px;gap:6px !important;}
+  html.pitchB body.playing #dailyScreen .dc-ph h2{flex:1;font-size:18px !important;line-height:1.05 !important;text-align:center;}
+  html.pitchB body.playing #dailyScreen .dc-ph .dc-btn{min-height:34px !important;padding:5px 10px !important;font-size:13px !important;white-space:nowrap;}
+  html.pitchB body.playing #dailyScreen .dc-how{font-size:13px !important;line-height:1.35 !important;margin-bottom:8px !important;}
+  html.pitchB body.playing #dailyScreen :is(.dc-clues){margin-top:10px !important;}
+  html.pitchB body.playing #dailyScreen .dc-chain{margin:6px 0 10px !important;}
+  html.pitchB body.playing #dailyScreen .dc-vs{margin:8px 0 !important;}
 }

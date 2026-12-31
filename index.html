@@ -31,7 +31,7 @@ body::before{display:none;}
     url('backround image for for higher and lower.png') center top / cover;
   opacity:0;
 }
-#landingScreen,#higherOrLowerSection,#elGrandeMenu,#elGrandeGame,#gameScreen,#woScreen,#wtScreen,#sxiScreen,#mbScreen,#top10Screen,#iceGameScreen,#shirtScreen,#jmScreen,#closestWinsScreen,#auctionScreen,#dailyScreen,#careerScreen,#gtbScreen,#catScreen{position:relative;z-index:2;}
+#landingScreen,#higherOrLowerSection,#elGrandeMenu,#elGrandeGame,#gameScreen,#woScreen,#wtScreen,#sxiScreen,#mbScreen,#top10Screen,#iceScreen,#iceGameScreen,#shirtScreen,#jmScreen,#closestWinsScreen,#auctionScreen,#dailyScreen,#careerScreen,#gtbScreen,#catScreen{position:relative;z-index:2;}
 
 /* ── HEADER ── */
 .header{
@@ -1575,9 +1575,9 @@ body::before{display:none;}
 .jm-btn{background:linear-gradient(180deg,#a78bfa,#7c3aed);color:#000;border:none;padding:14px;border-radius:14px;font-family:'Anton',sans-serif;font-size:1rem;letter-spacing:1px;cursor:pointer;box-shadow:0 4px 0 #5b21b6,0 6px 16px rgba(0,0,0,0.4);transition:transform 0.1s,box-shadow 0.1s;width:100%;font-weight:700;}
 .jm-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #5b21b6,0 3px 8px rgba(0,0,0,0.3);}
 </style>
-<link rel="stylesheet" href="mowpop.css?v=52">
+<link rel="stylesheet" href="mowpop.css?v=53">
 <link rel="stylesheet" href="fup-modes.css?v=1">
-<link rel="stylesheet" href="fup-room.css?v=9">
+<link rel="stylesheet" href="fup-room.css?v=10">
 </head>
 <body>
 
@@ -6691,7 +6691,7 @@ function updateFriendsNav(){
 <script src="room-game-sxi.js?v=2"></script>
 <script src="room-game-t10.js?v=3"></script>
 <script src="fup-room-net.js?v=2"></script>
-<script src="fup-room.js?v=10"></script>
+<script src="fup-room.js?v=11"></script>
 <script src="data/players.js"></script>
 <script src="data/legends-extra.js?v=6"></script>
 <script src="data/legends-verified.js?v=5"></script>
@@ -8777,7 +8777,7 @@ addEventListener('scroll', () => document.body.classList.toggle('scrolled', wind
   const touch = (window.matchMedia && matchMedia('(pointer:coarse)').matches) || navigator.maxTouchPoints > 0;
   if(!touch) return;
   const BUTTONS = { mbInput:'#mbInputArea .mb-guess-btn', cwGuessInput:'#cwRoundView .cw-submit-btn', aucBidInput:'.auc-action-row button', snInput:'#snInputArea button', jmInput:'#jmInputArea button',
-    cpInput:'#cpInputArea button', gtbInput:'#gtbInputArea button', egInput:'#egInputWrap button' };
+    cpInput:'#cpInputArea button', gtbInput:'#gtbInputArea button', egInput:'#egInputWrap button', sxiInput:'.sxi-input-wrap button', t10Input:'.t10-no-button', frInput:'#frForm button' };
   const PINNED = ['mbInput','egInput','aucBidInput'];                 // these screens fit above the keyboard from the top of the page
   const vv = window.visualViewport, body = document.body;
   let width = 0, full = 0, since = 0, opensHere = !vv;             // opensHere: a keyboard really comes up on this device
@@ -8799,7 +8799,7 @@ addEventListener('scroll', () => document.body.classList.toggle('scrolled', wind
     if(open && (!vv || kb > 140 || PINNED.includes(a.id))) fit(a);      // move the page only when the keyboard is really there
   }
   function fit(a){
-    if(PINNED.includes(a.id)){ window.scrollTo(0, 0); return; }
+    if((window.fitGame && window.fitGame()) || PINNED.includes(a.id)){ window.scrollTo(0, 0); return; }   // the whole game is above the keyboard
     const b = [...document.querySelectorAll(BUTTONS[a.id])].filter(x => x.offsetParent !== null).pop() || a;
     const top = vv ? vv.offsetTop : 0, floor = top + (vv ? vv.height : innerHeight - 300);
     const low = b.getBoundingClientRect().bottom + 14 - floor, high = a.getBoundingClientRect().top - 14 - top;
@@ -9538,7 +9538,8 @@ function jmNextPlayer(){
 <script src="data/i18n-3.js?v=2"></script>
 <script src="data/i18n-4.js?v=5"></script>
 <script src="data/i18n-5.js?v=3"></script>
-<script src="data/i18n-6.js?v=5"></script>
+<script src="data/i18n-6.js?v=6"></script>
 <script src="i18n.js?v=8"></script>
+<script src="fit.js?v=1"></script>
 </body>
 </html>

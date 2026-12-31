@@ -198,6 +198,8 @@ Object.assign(window.I18N_DATA = window.I18N_DATA || {}, {
   "Which questions?": ["Hvaða spurningar?", "Hvilke spørgsmål?", "Vilka frågor?", "Hvilke spørsmål?", "Welche Fragen?", "Quelles questions ?", "¿Qué preguntas?", "Que perguntas?"],
   "Normal game": ["Venjulegur leikur", "Normalt spil", "Vanligt spel", "Vanlig spill", "Normales Spiel", "Partie normale", "Partida normal", "Jogo normal"],
   "Setup": ["Stilla", "Tilpas", "Anpassa", "Tilpass", "Anpassen", "Personnaliser", "Personalizar", "Personalizar"],
+  "Questions:": ["Spurningar:", "Spørgsmål:", "Frågor:", "Spørsmål:", "Fragen:", "Questions :", "Preguntas:", "Perguntas:"],
+  "Recent players": ["Nýlegir leikmenn", "Nyere spillere", "Nyare spelare", "Nyere spillere", "Aktuelle Spieler", "Joueurs récents", "Jugadores recientes", "Jogadores recentes"],
   "Pick one or two": ["Veldu eitt eða tvö", "Vælg en eller to", "Välj en eller två", "Velg én eller to", "Wähle eine oder zwei", "Choisis-en une ou deux", "Elige una o dos", "Escolhe uma ou duas"],
   "All three is a normal game": ["Öll þrjú er venjulegur leikur", "Alle tre er et normalt spil", "Alla tre är ett vanligt spel", "Alle tre er et vanlig spill", "Alle drei sind ein normales Spiel", "Les trois, c'est une partie normale", "Las tres son una partida normal", "As três são um jogo normal"],
   "Every question comes from here": ["Allar spurningar koma héðan", "Alle spørgsmål kommer herfra", "Alla frågor kommer härifrån", "Alle spørsmål kommer herfra", "Alle Fragen kommen von hier", "Toutes les questions viennent d'ici", "Todas las preguntas salen de aquí", "Todas as perguntas vêm daqui"],

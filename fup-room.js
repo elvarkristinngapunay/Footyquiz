@@ -147,7 +147,7 @@
       <div class="fr-modes fr-yesno"><button type="button" data-fr="limit" data-on="" class="on">No</button><button type="button" data-fr="limit" data-on="1">Yes</button></div>
       <div id="frCount" class="fr-count" hidden>${Array.from({ length:E.MAX_PLAYERS - 1 }, (_, i) => `<button type="button" data-fr="count" data-n="${i + 2}">${i + 2}</button>`).join('')}</div>
       <div class="fr-or">Which questions?</div>
-      <div class="fr-modes fr-yesno"><button type="button" data-fr="setera" data-on="" class="on">Normal game</button><button type="button" data-fr="setera" data-on="1">Setup</button></div>
+      <div class="fr-modes fr-yesno fr-which"><button type="button" data-fr="setera" data-on="" class="on">Normal game</button><button type="button" data-fr="setera" data-on="modern">Recent players</button><button type="button" data-fr="setera" data-on="1">Setup</button></div>
       <div id="frEras" class="fr-settings" hidden>
         <div class="fr-modes">${Object.entries(roomEra.ERAS).map(([k, [name, small]]) => `<button type="button" data-fr="era" data-era="${k}" aria-pressed="false">${name}<small>${small}</small></button>`).join('')}</div>
         <div id="frEraSay" class="fr-kind" role="status"></div>
@@ -382,7 +382,7 @@
   // Everyone sees the same screen; only the host's taps do anything.
   function lobby(){
     const s = state, there = s.players.filter(p => !p.gone), host = isHost();
-    const players = `<div class="fr-people">${there.map(p => `<span>${esc(p.name)}${p.id === E.hostOf(s).id ? '<u>host</u>' : ''}${p.id === me ? '<u>you</u>' : ''}</span>`).join('')}</div>${s.era ? `<div class="fr-kind">${roomEra.label(s.era)}</div>` : ''}`;
+    const players = `<div class="fr-people">${there.map(p => `<span>${esc(p.name)}${p.id === E.hostOf(s).id ? '<u>host</u>' : ''}${p.id === me ? '<u>you</u>' : ''}</span>`).join('')}</div>${s.era ? `<div class="fr-kind"><span>Questions:</span> <span>${s.era === 'modern' ? 'Recent players' : roomEra.label(s.era)}</span></div>` : ''}`;
     if(s.stage === 'gather') return `
       <div class="fr-bigcode"><small>Lobby code</small><b>${code}</b></div>
       <button type="button" class="fm-btn" data-fr="copy">Copy invite link</button>
@@ -443,6 +443,7 @@
     document.body.classList.toggle('nr-page', s.phase !== 'lobby' && s.game === 'nr');
     ['auc','jm','t10'].forEach(k => $('fmRoom').classList.toggle('look-' + k, s.phase !== 'lobby' && s.game === k));
     $('frChips').classList.toggle('t10-list', s.phase !== 'lobby' && s.game === 't10');
+    $('frChips').classList.toggle('names', s.phase !== 'lobby' && s.game === 'fup');                   // on phones a long list of names scrolls inside itself (fit.js)
     if(s.phase !== 'lobby' && s.game !== 'fup') return renderGame();
     const playing = mine().playing && s.phase !== 'lobby';
     const title = s.phase === 'lobby' ? '' : `<div class="eg-ne-title">Football Under Pressure</div><div class="fr-kind">${MODES[s.mode]}${s.mode === 'lms' ? '' : ` · round ${s.round} · first to ${E.TARGET}`}</div><div class="fr-title">${esc(EG_DATASETS[s.key].title)}</div>`;
@@ -580,8 +581,8 @@
     else if(act === 'count') setCap(Number(b.dataset.n));
     else if(act === 'setera'){
       b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-      $('frEras').hidden = !b.dataset.on;
-      setEras([]);
+      $('frEras').hidden = b.dataset.on !== '1';
+      setEras(b.dataset.on === 'modern' ? ['modern'] : []);          // one tap for today's football only
     }
     else if(act === 'era'){ const k = b.dataset.era; setEras(eras.includes(k) ? eras.filter(x => x !== k) : [...eras, k]); }
     else if(act === 'join'){

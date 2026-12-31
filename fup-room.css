@@ -114,6 +114,7 @@ html #fmRoom{padding-top:20px}                /* the code shares a line with the
 /* ── making a lobby ── */
 .fr-yesno{width:min(100%,300px)}
 .fr-yesno button{font-size:16px}
+.fr-which button{font-size:15px;line-height:1.15}
 .fr-count{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;width:min(100%,300px)}
 .fr-count button{min-height:48px;padding:0;border-radius:11px;border:1px solid #b2d6be;background:#122e22;color:#fff;font:900 19px Inter,system-ui;cursor:pointer}
 .fr-count button.on{background:#fff;color:#0f3322;border-color:#fff;box-shadow:0 3px #1e5135}
