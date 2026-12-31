@@ -306,9 +306,12 @@ const CLUB_LOGOS={
   'Envigado':           'https://en.wikipedia.org/wiki/Special:FilePath/Envigado_FC_logo_2018.png',
   'Penafiel':           'https://en.wikipedia.org/wiki/Special:FilePath/FC_Penafiel.svg',
   'Braga':              'badges/sc-braga.png',
+  'Paris FC':           'badges/gtb/parisfc.png',
   'Mumbai City':        'https://en.wikipedia.org/wiki/Special:FilePath/Mumbai_City_FC_logo.svg',
 };
 
 // Badges that nearly disappear on our dark green cards get a white sticker edge (mowpop.css, .crest-dark).
 const DARK_CRESTS = new Set(['Juventus','Swansea','Tottenham','Al-Hilal','Sheffield Wednesday','Ales','Everton','Levante','Bolton','Inter Milan','Peñarol','PSG','Salernitana','Phoenix Rising','Hertha BSC',
   'Botafogo','CF Montréal','Bologna','Flamengo','Atlético MG','Krasnodar','Bordeaux','Olimpia','West Ham','Sassuolo','Le Havre','Wolverhampton','Mönchengladbach','Boca Juniors','Chelsea','AIK','Genoa','Albacete','Spezia','Roeselare'].map(c => CLUB_LOGOS[c]).filter(Boolean));
+// Guess the Badge: these are too dark for the green card, so they sit on a white one.
+['juventus','derbycounty','swanseacity','sheffieldwednesday','peterboroughunited','boltonwanderers','casapia','burtonalbion','lecce','tottenhamhotspur','everton','plymouthargyle','salfordcity','charltonathletic'].forEach(b => DARK_CRESTS.add(`badges/gtb/${b}.png`));

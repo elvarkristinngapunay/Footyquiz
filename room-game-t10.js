@@ -100,7 +100,7 @@
       if(at >= 0){ ui.send('answer', { n:s.g.turnNo, c:at }); return; }
       if(list.players.some(p => matches(p, norm))){ ui.note('Already named'); return; }
       const trap = (list.traps || []).find(p => matches(p, norm));
-      if(trap){ $('frInput').value = ''; ui.note(String(trap.note).replace(/<[^>]*>/g, '')); return; }
+      if(trap){ $('frInput').value = ''; ui.note(String(trap.note).replace(/<[^>]*>|^🔴\s*/gu, '')); return; }
       ui.wrong();
       ui.send('answer', { n:s.g.turnNo, c:-1 });
     },
@@ -117,7 +117,7 @@
       const rows = listOf(g).players.map((p, i) => {
         const by = g.found[i];
         if(by === null && !over) return `<div class="t10-slot"><div class="t10-slot-num">${i + 1}</div><div class="t10-slot-bar"></div></div>`;
-        return `<div class="t10-slot ${by === null ? 'revealed' : 'found'}"${by === null ? '' : ` style="${ui.seat(by)}"`}><div class="t10-slot-num">${i + 1}</div>${t10BadgeHtml(p.club || p.name)}<div class="t10-slot-name">${ui.esc(p.name)}</div><div class="fr-by">${by === null ? 'Missed' : ui.who(by)}</div><div class="t10-slot-val">${ui.esc(String(value(g, p)))}</div></div>`;
+        return `<div class="t10-slot ${by === null ? 'revealed' : 'found'}"${by === null ? '' : ` style="${ui.seat(by)}"`}><div class="t10-slot-num">${i + 1}</div>${t10WhoHtml(p)}<div class="fr-by">${by === null ? 'Missed' : ui.who(by)}</div><div class="t10-slot-val">${ui.esc(String(value(g, p)))}</div></div>`;
       }).join('');
       if(over){
         const w = s.result.winner;

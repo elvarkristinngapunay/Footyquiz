@@ -309,7 +309,7 @@
   function chip(name, by){
     const ds = EG_DATASETS[state.key], pd = ds.players.find(p => p.name === name) || {};
     const info = meta(pd, ds);
-    return `<div class="fr-chip" data-name="${esc(name)}">${pd.flag ? pd.flag + ' ' : ''}${esc(name)}${info ? `<small>${esc(info)}</small>` : ''}${by ? `<em>${who(by)}</em>` : ''}</div>`;
+    return `<div class="fr-chip" data-name="${esc(name)}">${pd.flag ? pd.flag + ' ' : ''}${esc(name)}${pd.clubs ? `<small>${pd.value}</small>${t10WhereHtml(pd, true)}` : info ? `<small>${esc(info)}</small>` : ''}${by ? `<em>${who(by)}</em>` : ''}</div>`;
   }
 
   function scoreboard(){
@@ -483,9 +483,9 @@
     }
 
     if(playing && s.mode === 'rush'){
-      if(s.phase === 'rush' || s.phase === 'collect') chips = list.map(n => chip(n)).join('');
+      if(s.phase === 'rush' || s.phase === 'collect') chips = [...list].reverse().map(n => chip(n)).join('');
       else if(s.result) chips = lists();
-    } else if(s.phase !== 'lobby') chips = s.named.map(n => chip(n.name, n.by)).join('');
+    } else if(s.phase !== 'lobby') chips = [...s.named].reverse().map(n => chip(n.name, n.by)).join('');   // newest first, right under the box
 
     const had = document.activeElement && document.activeElement.id;
     $('frPanel').innerHTML = panel;

@@ -40,6 +40,19 @@ function logoKey(team) {
   return TEAM_ALIAS[n] || logoIndex.get(n) || [...logoIndex].find(([k]) => n.includes(k) || k.includes(n))?.[1];
 }
 
+// the club a row shows under the name: the badge we have for exactly that club, otherwise its name ("Paris FC" is not "Paris Saint-Germain")
+const CLUB_NAME = { 'FSV Mainz 05': 'Mainz 05', '1899 Hoffenheim': 'Hoffenheim', 'Stade Brestois 29': 'Brest', 'Estac Troyes': 'Troyes', '1. FC Köln': 'Köln', 'Deportivo La Coruna': 'Deportivo', 'Alaves': 'Alavés', 'Malaga': 'Málaga', 'Leeds': 'Leeds United', 'Celta Vigo': 'Celta', 'SC Freiburg': 'Freiburg', 'FC Augsburg': 'Augsburg', 'VfB Stuttgart': 'Stuttgart' };
+const clubName = raw => CLUB_NAME[raw] || TEAM_ALIAS[norm(raw)] || logoIndex.get(norm(raw)) || raw;
+const uniq = a => [...new Set(a.filter(Boolean))];
+// big-five clubs a player scored for (key 'goals') or set goals up for ('assists') in the given seasons
+const bigFiveClubs = (id, years, ...keys) => uniq(years.flatMap(y => (readJson(path.join(ROOT, `data/raw/players/${id}-${y}.json`), null)?.response || [])
+  .flatMap(r => r.statistics || []).filter(s => LEAGUES[s.league?.id] && keys.some(k => (k === 'goals' ? s.goals?.total : s.goals?.assists) > 0)).map(s => clubName(s.team.name))));
+// where the trophies were won, read from FotMob's trophy lists (December 2026); a player who is not here shows no club
+const TROPHY_CLUBS = {
+  'Lionel Messi': ['Barcelona', 'PSG', 'Inter Miami'], 'David Alaba': ['Bayern Munich', 'Real Madrid'], 'Karim Benzema': ['Lyon', 'Real Madrid', 'Al-Ittihad', 'Al-Hilal'],
+  'Cristiano Ronaldo': ['Sporting CP', 'Man United', 'Real Madrid', 'Juventus', 'Al Nassr'], 'Andrés Iniesta': ['Barcelona', 'Vissel Kobe'], 'Gerard Piqué': ['Man United', 'Barcelona'],
+  'Sergio Busquets': ['Barcelona', 'Inter Miami'], 'Thiago Alcântara': ['Barcelona', 'Bayern Munich', 'Liverpool'], 'Toni Kroos': ['Bayern Munich', 'Real Madrid'], 'Marquinhos': ['Corinthians', 'PSG'] };
+
 // ── names ──
 // letters that do not decompose under NFD (ø, æ, ß …) are transliterated the same way the game does it (t10Norm in index.html)
 const strip = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/ß/g, 'ss').replace(/ð/g, 'd').replace(/þ/g, 'th').replace(/ł/g, 'l').replace(/đ/g, 'd').replace(/[^a-z0-9' -]/g, '').replace(/\s+/g, ' ').trim();
@@ -73,7 +86,7 @@ for (const p of Object.values(stats.players)) if (p.since?.from >= 2024 && apiBy
 const out = { now: {}, last3: {}, records: {} };
 const missing = new Map();   // players the lists mention that we have no statistics for yet
 
-const entryFor = (name, value, club, aliasExtra) => ({ name, value, aliases: aliasesFor(name, aliasExtra), ...(club ? { club } : {}) });
+const entryFor = (name, value, club, aliasExtra, clubs) => ({ name, value, aliases: aliasesFor(name, aliasExtra), ...(club ? { club } : {}), ...(clubs?.length ? { clubs } : {}) });
 const trapFor = (e, what) => ({ name: e.name, aliases: e.aliases, note: `🔴 ${e.name} — <b>${typeof e.value === 'number' ? e.value.toLocaleString('en') : e.value}</b> ${what}, just outside the top 10.` });
 function board(label, unit, rows, what) {            // rows already sorted, best first
   const players = rows.slice(0, 10), traps = rows.slice(10, 18).map(r => trapFor(r, what));
@@ -92,7 +105,7 @@ function mergedList(prefix, valueOf) {
       if (!byApiId.has(r.player.id)) missing.set(r.player.id, r.player);
     }
   }
-  return [...rows.values()].sort((a, b) => b.v - a.v).map(r => entryFor(displayName(r.player), r.v, logoKey(r.club)));
+  return [...rows.values()].sort((a, b) => b.v - a.v).map(r => entryFor(displayName(r.player), r.v, undefined, undefined, [clubName(r.club)]));
 }
 const nowGoals = mergedList('topscorers', s => s?.goals?.total), nowAssists = mergedList('topassists', s => s?.goals?.assists), nowYellow = mergedList('topyellow', s => s?.cards?.yellow);
 if (nowGoals.length >= 10) out.now.goals = board(`Top Scorers ${seasonLabel(CURRENT)} — Big Five Leagues`, 'Goals', nowGoals, 'goals');
@@ -111,12 +124,12 @@ for (const y of L3) for (const id of Object.keys(LEAGUES)) for (const pre of ['t
 
 // ═══ LAST 3 SEASONS: big-five league games only ═══
 const complete = Object.values(stats.players).filter(p => p.last3?.big5 && Object.keys(p.seasons).some(y => L3.includes(Number(y))));
-function l3(valueOf) {
+function l3(valueOf, ...keys) {
   return complete.map(p => ({ p, v: valueOf(p.last3.big5) })).filter(r => r.v > 0).sort((a, b) => b.v - a.v)
-    .map(r => { const last = Object.keys(r.p.seasons).sort().pop(); return entryFor(r.p.name, r.v, logoKey(r.p.seasons[last]?.clubs?.[0])); });
+    .map((r, i) => entryFor(r.p.name, r.v, undefined, undefined, i < 10 ? bigFiveClubs(r.p.id, L3, ...keys) : []));
 }
 const win = `${seasonLabel(L3[0])} → now`;
-const g = l3(b => b.goals), a = l3(b => b.assists), ga = l3(b => b.goals + b.assists);
+const g = l3(b => b.goals, 'goals'), a = l3(b => b.assists, 'assists'), ga = l3(b => b.goals + b.assists, 'goals', 'assists');
 if (g.length >= 10) out.last3.goals = board(`Most League Goals, ${win} — Big Five`, 'Goals', g, 'goals');
 if (a.length >= 10) out.last3.assists = board(`Most League Assists, ${win} — Big Five`, 'Assists', a, 'assists');
 if (ga.length >= 10) out.last3.contrib = board(`Most Goals + Assists, ${win} — Big Five`, 'Goals + assists', ga, 'goal contributions');
@@ -128,10 +141,10 @@ for (let y = 2010; y < CURRENT; y++) for (const id of Object.keys(LEAGUES)) {
   const body = readJson(path.join(LISTS, `topscorers-${id}-${y}.json`), null); const list = body?.response || []; if (!list.length) continue;
   const top = list[0].statistics[0].goals.total;
   for (const r of list) if (r.statistics[0].goals.total === top) {
-    const cur = boots.get(r.player.id) || { n: 0, player: r.player, club: r.statistics[0].team?.name }; cur.n++; cur.club = r.statistics[0].team?.name; boots.set(r.player.id, cur);
+    const cur = boots.get(r.player.id) || { n: 0, player: r.player, clubs: [] }; cur.n++; cur.clubs.push(clubName(r.statistics[0].team?.name)); boots.set(r.player.id, cur);
   }
 }
-const bootRows = [...boots.values()].sort((a, b) => b.n - a.n).map(r => entryFor(displayName(r.player), r.n, logoKey(r.club)));
+const bootRows = [...boots.values()].sort((a, b) => b.n - a.n).map(r => entryFor(displayName(r.player), r.n, undefined, undefined, uniq(r.clubs)));
 if (bootRows.length >= 10) out.records.boots = board('Most League Golden Boots Since 2010 — Big Five', 'Golden Boots', bootRows, 'golden boots');
 
 // League titles per club (champion = rank 1 in a completed season)
@@ -166,9 +179,9 @@ for (const p of Object.values(stats.players)) {
   const t = readJson(path.join(LISTS, `trophies-${p.id}.json`), null)?.response || [];
   if (hasWomensTrophy(t)) continue;           // the roster query had no gender filter — three women's-football players slipped in
   const won = t.filter(isMajorTrophy);        // rules (youth, women's, exhibitions, season-less summary rows …) live in tools/lib/trophies.mjs
-  if (won.length) trophyRows.push({ name: p.name, value: won.length, club: logoKey(Object.values(p.seasons).slice(-1)[0]?.clubs?.[0]) });
+  if (won.length) trophyRows.push({ name: p.name, value: won.length });
 }
-const trophyEntries = trophyRows.sort((a, b) => b.value - a.value).map(r => entryFor(r.name, r.value, r.club));
+const trophyEntries = trophyRows.sort((a, b) => b.value - a.value).map(r => entryFor(r.name, r.value, undefined, undefined, TROPHY_CLUBS[r.name]));
 if (trophyEntries.length >= 10) out.records.trophies = board('Most Trophies Won — Players Born 1985 or Later', 'Trophies', trophyEntries, 'trophies');
 
 // ── write ──

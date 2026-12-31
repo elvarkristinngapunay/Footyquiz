@@ -3,7 +3,7 @@
 
 const KIT_DATA = {
   "Diego Maradona":       { body:"#087cc4", accent:"#ffffff", stripe:null,      num:10, label:"MARADONA" },
-  "Johan Cruyff":         { body:"#003da5", accent:"#f5a800", stripe:"#a50044", style:"barca", num:14, label:"CRUYFF" },
+  "Johan Cruyff":         { body:"#003da5", accent:"#f5a800", stripe:"#a50044", style:"barca", num:9,  label:"CRUYFF" },
   "Michel Platini":       { body:"#ffffff", accent:"#f5c518", stripe:"#111111", style:"juve",  num:10, label:"PLATINI" },
   "Franz Beckenbauer":    { body:"#dc052d", accent:"#ffffff", stripe:null,      num:5,  label:"BECKENBAUER" },
   "Gerd Müller":          { body:"#dc052d", accent:"#ffffff", stripe:null,      num:13, label:"G. MÜLLER" },
@@ -91,6 +91,24 @@ function generateKitSVG(playerName, kitOverride) {
     </g>`;
   }
 
+  // This season's club patterns, seen from the back. Each layer is [what, colour, …sizes]; the shirt is 72–268 wide and 68–326 tall.
+  if (k.pat) {
+    const layer = ([what, c, a = 0, b = 0, d = 0]) => {
+      if (what === 'v') return Array.from({ length: 41 }, (_, i) => 170 + d + (i - 20) * b).filter(x => x > 0 && x < 340).map(x => `<rect x="${x - a / 2}" y="50" width="${a}" height="290" fill="${c}"/>`).join('');       // upright stripes: width, distance, shift
+      if (what === 'h') return Array.from({ length: 30 }, (_, i) => 60 + d + i * b).filter(y => y < 330).map(y => `<rect x="10" y="${y}" width="320" height="${a}" fill="${c}"/>`).join('');                                  // hoops: height, distance, shift
+      if (what === 'band') return `<rect x="66" y="${a}" width="208" height="${b}" fill="${c}"/>`;                              // one band across: top, height
+      if (what === 'panel') return `<rect x="${170 + b - a / 2}" y="50" width="${a}" height="290" fill="${c}"/>`;               // one upright band: width, shift
+      if (what === 'half') return `<rect x="170" y="50" width="160" height="290" fill="${c}"/>`;                                // right half
+      if (what === 'sash') return `<path d="M${84 + b} 40L${84 + b + a} 40L${270 + b + a} 340L${270 + b} 340Z" fill="${c}"/>`;   // sash over the left shoulder: width, shift
+      if (what === 'sash2') return `<path d="M${256 - b} 40L${256 - b - a} 40L${70 - b - a} 340L${70 - b} 340Z" fill="${c}"/>`;  // sash over the right shoulder
+      if (what === 'diag') return `<path d="M268 40L72 330L330 340L330 40Z" fill="${c}"/>`;                                      // lower right half
+      if (what === 'sides') return `<path d="M72 150L${72 + a} 150L${76 + a} 330L70 330ZM268 150L${268 - a} 150L${264 - a} 330L270 330Z" fill="${c}"/>`;
+      if (what === 'hem') return `<rect x="70" y="${326 - a}" width="200" height="${a}" fill="${c}"/>`;
+      return '';
+    };
+    stripesHTML = `<g clip-path="url(#${uid}c)">${k.pat.map(layer).join('')}</g>`;
+  }
+
   // PSG 2026/27 from the back: red panel with white bars under the collar, the same at the hem, red piping, red shadow behind the number
   const psg = k.style === "psg";
   if (psg) {
@@ -101,12 +119,13 @@ function generateKitSVG(playerName, kitOverride) {
     </g>`;
   }
 
-  const bodyStroke = (k.body === "#f5f5f5" || k.body === "#ffffff") ? "#cccccc" : k.body;
+  const bodyStroke = kitLight(k.body) > .8 ? "#cccccc" : k.body;
   const isLight = (k.body === "#f5f5f5" || k.body === "#ffffff");
   const numColor = k.letterColor || (isLight ? (k.accent === "#d4a017" ? k.accent : "#111111") : k.accent);
   const nameColor = numColor;
   // letters that would melt into the shirt or its stripes get an edge; long names shrink to stay on the back
-  const melts = Math.min(kitContrast(k.body, numColor), k.stripe ? kitContrast(k.stripe, numColor) : 9) < 2.1;
+  const under = (k.pat || []).filter(([what, , a, b]) => what === 'half' || what === 'diag' || what === 'panel' || what.startsWith('sash') || (what === 'v' && a > 8) || (what === 'h' && a > 8));   // what the letters really lie on
+  const melts = Math.min(kitContrast(k.body, numColor), k.stripe ? kitContrast(k.stripe, numColor) : 9) < 2.1 || under.some(p => kitContrast(p[1], numColor) < 4.3) || (under.length && kitContrast(k.body, numColor) < 4.3);
   const edge = w => melts ? ` stroke="${kitLight(numColor) > .3 ? '#1a1a1a' : '#ffffff'}" stroke-width="${w}" stroke-linejoin="round" paint-order="stroke"` : '';
   const nameSize = Math.min(24, Math.floor(24 * 178 / (String(k.label || '').length * 18.5 || 1)));
 
@@ -139,7 +158,8 @@ function generateKitSVG(playerName, kitOverride) {
   <g filter="url(#${uid}ds)">
     <path d="${bodyPath}" fill="${k.body}" stroke="${bodyStroke}" stroke-width="1.5"/>
     ${stripesHTML}
-    ${k.sleeves ? `<g clip-path="url(#${uid}c)"><path d="M24 108 L65 92 L105 76 Q95 110 72 150 L28 168 Z" fill="${k.sleeves}"/><path d="M312 108 L275 92 L235 76 Q245 110 268 150 L308 168 Z" fill="${k.sleeves}"/></g>` : ''}
+    ${k.sleeves ? `<g clip-path="url(#${uid}c)"><path d="M24 108 L65 92 L105 76 Q95 110 72 150 L28 168 Z" fill="${[].concat(k.sleeves)[0]}"/><path d="M312 108 L275 92 L235 76 Q245 110 268 150 L308 168 Z" fill="${[].concat(k.sleeves).at(-1)}"/></g>` : ''}
+    ${k.cuffs ? `<g clip-path="url(#${uid}c)" fill="none" stroke="${k.cuffs}" stroke-width="17"><path d="M22 100L27 172M314 100L309 172"/></g>` : ''}
     <g clip-path="url(#${uid}c)">
       <rect x="10" y="50" width="320" height="285" fill="url(#${uid}side)"/>
       <rect x="10" y="50" width="320" height="285" fill="url(#${uid}ht)"/>
@@ -152,7 +172,7 @@ function generateKitSVG(playerName, kitOverride) {
       <path d="M28 153L72 136 M268 136L310 153 M81 311Q170 318 259 311" fill="none" stroke="#fff" stroke-opacity=".20" stroke-width="2"/>
     </g>
     <path d="${bodyPath}" fill="none" stroke="${bodyStroke}" stroke-width="1.5"/>
-    <path d="M 140 68 Q 170 84 200 68 L 197 58 Q 170 72 143 58 Z" fill="${psg ? '#16367c' : k.accent}" stroke="${psg ? '#16367c' : k.accent === "#ffffff" ? "#cccccc" : k.accent}" stroke-width="1"/>
+    <path d="M 140 68 Q 170 84 200 68 L 197 58 Q 170 72 143 58 Z" fill="${psg ? '#16367c' : k.collar || k.accent}" stroke="${psg ? '#16367c' : (k.collar || k.accent) === "#ffffff" ? "#cccccc" : k.collar || k.accent}" stroke-width="1"/>
   </g>
   <text x="170" y="148" font-family="Arial Black,Arial,sans-serif" font-size="${nameSize}" font-weight="900" fill="${nameColor}"${edge(4)} text-anchor="middle" letter-spacing="1.5">${k.label}</text>
   ${psg && k.num != null ? `<text x="176" y="282" font-family="Arial Black,Arial,sans-serif" font-size="125" font-weight="900" fill="${k.accent}" text-anchor="middle">${k.num}</text>` : ''}

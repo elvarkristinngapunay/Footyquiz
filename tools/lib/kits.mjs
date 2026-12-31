@@ -3,6 +3,7 @@
 // style: 'barca' (wide stripes), 'juve' (stripes), 'milan' (narrow stripes) — see generateKitSVG in data/kits.js. body '#f5f5f5' is the "white shirt" the generator knows.
 
 import { SHIRT_NUMBERS, SHOWN_AT } from './shirt-numbers.mjs';
+import { CLUB_SHIRTS } from './club-shirts.mjs';
 
 const W = '#f5f5f5';
 // [pattern matched against the club name, kit]
@@ -113,7 +114,8 @@ export function kitFor(clubName, fullName, number, now = false) {
   const name = clean(clubName), known = SHIRT_NUMBERS[fullName];
   if (number == null && known && name.replace(/ı/g, 'i').includes(known[0])) number = known[1];
   const hit = (now && CLUBS_NOW.find(([re]) => re.test(name))) || CLUBS.find(([re]) => re.test(name));
-  const base = hit ? { ...hit[1] } : (() => { const [body, accent] = PALETTE[hash(name || fullName) % PALETTE.length]; return { body, accent }; })();
+  const shirt = now && Object.hasOwn(CLUB_SHIRTS, clubName) ? CLUB_SHIRTS[clubName] : null;   // this season's real shirt, drawn in full
+  const base = shirt ? { accent: '#ffffff', ...shirt } : hit ? { ...hit[1] } : (() => { const [body, accent] = PALETTE[hash(name || fullName) % PALETTE.length]; return { body, accent }; })();
   const parts = String(fullName || '').trim().split(/\s+/);
   // the name on the back: the surname (two words for "van Dijk", "de Jong", "Alexander-Arnold" stays one word)
   const particles = new Set(['van', 'de', 'der', 'den', 'di', 'da', 'dos', 'del', 'le', 'la', 'von', 'ter', 'ten']);
@@ -122,5 +124,5 @@ export function kitFor(clubName, fullName, number, now = false) {
   // text on a striped shirt must be readable on both colours: with white stripes use dark text (gold on a dark body)
   const lum = hex => { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; };
   if (base.stripe && /^#f(f|5)f/i.test(base.stripe) && lum(base.accent) > 0.7) base.accent = lum(base.body) < 0.25 ? '#f5c518' : '#111111';
-  return { body: base.body, accent: base.accent, ...(base.letterColor ? { letterColor: base.letterColor } : {}), stripe: base.stripe || null, ...(base.style ? { style: base.style } : {}), num: number ?? null, label: surname.toUpperCase() };
+  return { body: base.body, accent: base.accent, ...(base.letterColor ? { letterColor: base.letterColor } : {}), ...Object.fromEntries(['pat', 'sleeves', 'cuffs', 'collar'].filter(k => base[k]).map(k => [k, base[k]])), stripe: base.stripe || null, ...(base.style ? { style: base.style } : {}), num: number ?? null, label: surname.toUpperCase() };
 }

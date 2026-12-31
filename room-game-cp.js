@@ -109,7 +109,7 @@
       const g = s.g, head = ui.title('Career Path', `${g.qi < 0 || s.phase === 'over' ? '' : `Player ${g.qi + 1} · `}first to ${TARGET} points`);
       if(s.phase === 'cp_intro') return { head, panel:ui.ready(g.turns ? 'Take turns. A wrong name or a pass opens the next club for the other player.' : 'The clubs open one at a time. Name the player first, early names score more.') };
       if(s.phase === 'over') return { head, panel:ui.won(), over:true };
-      if(s.phase === 'cp_reveal') return { head, panel:`<div class="rm-answer">${ui.esc(player(s).name)}</div>${ui.point(g.winner, g.points)}${rows(s, ui, true)}`, actions:ui.next() };
+      if(s.phase === 'cp_reveal') return { head, panel:`<div class="cp-answer${g.winner ? ' right' : ''}"><div class="cp-answer-kit">${generateKitSVG(player(s).name) || ''}</div><div class="cp-answer-txt"><span>${g.winner ? '✓ CORRECT!' : 'The answer was'}</span><b>${ui.esc(player(s).name)}</b></div></div>${ui.point(g.winner, g.points)}${rows(s, ui, true)}`, actions:ui.next() };
       const n = worth(s), out = g.tried[ui.me];
       return { head:`${head}${g.turns ? ui.turn(s.turn, 'who is it?') : ''}<div class="rm-worth">Worth <b>${n}</b> ${n === 1 ? 'point' : 'points'}</div>${out ? '<div class="rm-tries">Wait for the next club</div>' : ''}`,
         panel:rows(s, ui),

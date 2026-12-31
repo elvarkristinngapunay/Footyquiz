@@ -1575,9 +1575,9 @@ body::before{display:none;}
 .jm-btn{background:linear-gradient(180deg,#a78bfa,#7c3aed);color:#000;border:none;padding:14px;border-radius:14px;font-family:'Anton',sans-serif;font-size:1rem;letter-spacing:1px;cursor:pointer;box-shadow:0 4px 0 #5b21b6,0 6px 16px rgba(0,0,0,0.4);transition:transform 0.1s,box-shadow 0.1s;width:100%;font-weight:700;}
 .jm-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #5b21b6,0 3px 8px rgba(0,0,0,0.3);}
 </style>
-<link rel="stylesheet" href="mowpop.css?v=50">
+<link rel="stylesheet" href="mowpop.css?v=52">
 <link rel="stylesheet" href="fup-modes.css?v=1">
-<link rel="stylesheet" href="fup-room.css?v=8">
+<link rel="stylesheet" href="fup-room.css?v=9">
 </head>
 <body>
 
@@ -2469,6 +2469,9 @@ html.pitchB.review-play #pitchWrap::after{
     </div>
   </div>
 
+  <!-- The answer -->
+  <div id="cpFeedback" style="text-align:center;width:100%;"></div>
+
   <!-- Clubs reveal -->
   <div id="cpClubs" style="width:100%;display:flex;flex-direction:column;gap:10px;margin-bottom:18px;"></div>
 
@@ -2484,8 +2487,6 @@ html.pitchB.review-play #pitchWrap::after{
     <button class="mp-loose-btn" onclick="cpSkip()" style="width:100%;margin-top:10px;background:none;border:none;color:#555;font-size:0.78rem;cursor:pointer;font-family:inherit;">Give up &amp; reveal ›</button>
   </div>
 
-  <!-- Feedback -->
-  <div id="cpFeedback" style="text-align:center;min-height:50px;width:100%;margin-top:14px;"></div>
 </div>
 
 <!-- 1v1 / 1 PLAYER game lists -->
@@ -2516,7 +2517,6 @@ html.pitchB.review-play #pitchWrap::after{
 <!-- HIGHER OR LOWER SECTION -->
 <div id="higherOrLowerSection" style="display:none;">
 <div class="hero" style="position:relative;overflow:hidden;padding-bottom:32px;">
-  <img src="Higher or lower card image.png?v=3" alt="" style="position:absolute;right:-10px;top:50%;transform:translateY(-50%);height:130%;max-height:260px;opacity:0.18;pointer-events:none;z-index:0;border-radius:12px;">
   <div style="position:relative;z-index:1;">
     <div class="mp-eyebrow" style="font-family:'Anton',sans-serif;font-size:clamp(1.6rem,6vw,2.8rem);color:#aaa;letter-spacing:4px;margin-bottom:2px;">WELCOME TO</div>
     <div class="hero-title"><span class="green">HIGHER</span> <span style="color:#888;font-size:0.7em;">or</span> <span class="red">LOWER</span></div>
@@ -2724,6 +2724,7 @@ html.pitchB.review-play #pitchWrap::after{
   <div class="eg-game-header">
     <div>
       <div id="egTurnBadge" class="eg-turn-badge p1">PLAYER 1'S TURN</div>
+      <div class="eg-solo-count"><b id="egSoloCount">0</b> <span>FOUND</span></div>
     </div>
     <div class="eg-timer-ring">
       <svg class="eg-timer-svg" viewBox="0 0 90 90">
@@ -3352,6 +3353,7 @@ function openGameFrom(id, mode){
   if(id === 'jm') showJourneyman(mode);
   else window[GAME_OPEN[id]]();
   if(id === 'top10' && mode) t10SetMode(mode);
+  window.scrollTo(0, 0);                                            // a game opens at its top, however far down the list you were
 }
 function showCategory(key){
   const cat = CATEGORIES[key]; if(!cat) return;
@@ -3365,6 +3367,8 @@ function showCategory(key){
   cat.games.forEach(([id, mode]) => {
     const src = document.querySelector('#gameMaster .game-pick-card[data-game="' + id + '"]'); if(!src) return;
     const card = src.cloneNode(true);
+    // the drawn shirts need their own ids: a copy pointing at the hidden original shows only the numbers
+    card.querySelectorAll('.card-art.shirts').forEach(x => { x.removeAttribute('id'); x.innerHTML = x.innerHTML.replace(/(\bid="|url\(&quot;#|url\(#|href="#)/g, '$1cat-'); });
     card.onclick = () => openGameFrom(id, mode);
     if(mode){                                                       // a small tag on the games that live in both lists
       const tag = document.createElement('div'); tag.className = 'cat-modetag'; tag.textContent = (mode === 1 || mode === '1p') ? '🙋 solo' : '👥 multiplayer';
@@ -3642,10 +3646,7 @@ function cpSubmit(){
     if(typeof playCrowd==='function') playCrowd();
     cpRenderClubs();
     document.getElementById('cpInputArea').style.display='none';
-    document.getElementById('cpFeedback').innerHTML=
-      `<div style="font-family:'Anton',sans-serif;font-size:1.6rem;color:#4ade80;">${p.name}</div>`+
-      `<div style="color:#22d3ee;font-size:0.9rem;margin-top:4px;">+${pts} point${pts===1?'':'s'}</div>`+
-      cpNextBtn();
+    cpShowAnswer(p, pts);
   } else {
     if(typeof playWrong==='function') playWrong();
     inp.style.borderColor='#ef4444';
@@ -3662,12 +3663,15 @@ function cpSkip(){
   const p=cpQueue[cpIdx];
   cpRenderClubs();
   document.getElementById('cpInputArea').style.display='none';
-  document.getElementById('cpFeedback').innerHTML=
-    `<div style="font-family:'Anton',sans-serif;font-size:1.6rem;color:#fff;">${p.name}</div>`+
-    `<div style="color:#888;font-size:0.85rem;margin-top:4px;">+0 points</div>`+
-    cpNextBtn();
+  cpShowAnswer(p, 0);
 }
 
+function cpShowAnswer(p, pts){
+  const kit = typeof generateKitSVG==='function' ? generateKitSVG(p.name) : '', box = document.getElementById('cpFeedback');
+  box.innerHTML = `<div class="cp-answer${pts ? ' right' : ''}">${kit ? `<div class="cp-answer-kit">${kit}</div>` : ''}
+    <div class="cp-answer-txt"><span>${pts ? '✓ CORRECT!' : 'The answer was'}</span><b>${p.name}</b><em>+${pts} point${pts===1?'':'s'}</em></div></div>` + cpNextBtn();
+  box.scrollIntoView({ block:'center', behavior:'smooth' });
+}
 function cpNextBtn(){
   const last=cpIdx>=cpQueue.length-1;
   return `<button onclick="cpNext()" style="margin-top:16px;background:#22d3ee;color:#000;border:none;padding:12px 32px;border-radius:12px;font-family:'Anton',sans-serif;font-size:0.95rem;letter-spacing:2px;cursor:pointer;">${last?'SEE RESULTS':'NEXT PLAYER ›'}</button>`;
@@ -3897,6 +3901,7 @@ function egBegin(){
   const egGame=document.getElementById('elGrandeGame');
   egGame.style.display='flex';
   egGame.classList.remove('fup-ended');
+  egGame.classList.toggle('eg-solo', egPlayerCount===1);
   if(fupModes.duel()){ setEgInputHint(); fupModes.startMatch(); return; }
   document.getElementById('egCatTitle').textContent=egDataset.title||'';
   document.getElementById('egNamedList1').innerHTML='';
@@ -3963,6 +3968,7 @@ function updateEgTurnUI(){
 function updateEgScoreUI(){
   document.getElementById('egScore1').textContent = egScores[0];
   document.getElementById('egScore2').textContent = egScores[1];
+  document.getElementById('egSoloCount').textContent = egScores[0];
 }
 
 function egNormalize(str){
@@ -4115,20 +4121,21 @@ function addEgChip(name, player){
     }
     if(pd.flag){
       badgeHtml = `<span style="margin-right:6px;font-size:1.1em;vertical-align:middle;">${pd.flag}</span>`;
-    } else {
+    } else if(!pd.clubs) {
       const logoKey = pd.club || name;
       if(typeof CLUB_LOGOS !== 'undefined' && CLUB_LOGOS[logoKey]){
         badgeHtml = `<img src="${CLUB_LOGOS[logoKey]}" alt="" style="width:18px;height:18px;object-fit:contain;vertical-align:middle;margin-right:6px;" onerror="this.style.display='none'">`;
       }
     }
   }
-  if(metaHtml || badgeHtml){
+  if(pd && pd.clubs){
+    chip.innerHTML = `<b>${name}</b><div>${pd.value}</div>${t10WhereHtml(pd, true)}`;
+  } else if(metaHtml || badgeHtml){
     chip.innerHTML = `${badgeHtml}${name}${metaHtml ? `<div style="font-size:0.6rem;opacity:0.65;margin-top:2px;font-family:inherit;letter-spacing:0;">${metaHtml}</div>` : ''}`;
   } else {
     chip.textContent = name;
   }
-  list.appendChild(chip);
-  list.scrollTop = list.scrollHeight;
+  list.prepend(chip);                                   // newest first, right under the box you write in
 }
 
 function egBuzzDuplicate(player){
@@ -4213,7 +4220,7 @@ function egShowMissing(){
   if(btn) btn.style.display='none';
   const section = document.createElement('div');
   section.className = 'eg-missing-section';
-  section.innerHTML = `<div class="eg-missing-label">Not named — ${missing.length} missing</div><div class="eg-missing-chips">${missing.map(p=>`<div class="eg-named-chip eg-missed">${p.fee?`${p.name}<div style="font-size:0.6rem;opacity:0.65;margin-top:2px;font-family:inherit;letter-spacing:0;">${p.fee} · ${p.from} → ${p.to}</div>`:p.name}</div>`).join('')}</div>`;
+  section.innerHTML = `<div class="eg-missing-label">Not named — ${missing.length} missing</div><div class="eg-missing-chips">${missing.map(p=>`<div class="eg-named-chip eg-missed">${p.fee?`${p.name}<div style="font-size:0.6rem;opacity:0.65;margin-top:2px;font-family:inherit;letter-spacing:0;">${p.fee} · ${p.from} → ${p.to}</div>`:p.clubs?`<b>${p.name}</b><div>${p.value}</div>${t10WhereHtml(p, true)}`:p.name}</div>`).join('')}</div>`;
   document.getElementById('egGameover').appendChild(section);
 }
 
@@ -4794,15 +4801,6 @@ function guess(dir){
   verdictEl.className='hol-verdict '+(correct?'correct':'wrong');
   verdictEl.textContent=correct?'✓ Correct':'✗ Wrong';
   statBlock.appendChild(verdictEl);
-
-  const diff=Math.abs(rightVal-leftVal);
-  if(diff>0){
-    const diffDir=rightVal>leftVal?'more':'fewer';
-    const diffEl=document.createElement('div');
-    diffEl.className='hol-diff';
-    diffEl.textContent=diff.toLocaleString()+' '+diffDir+' '+holLabel(category).toLowerCase();
-    statBlock.appendChild(diffEl);
-  }
 
   if(isNewBest&&score>1){
     const pbEl=document.createElement('div');
@@ -6677,7 +6675,7 @@ function updateFriendsNav(){
 }
 </script>
 <script src="data/transfer-fees.js?v=5"></script>
-<script src="data/eg-datasets.js?v=33"></script>
+<script src="data/eg-datasets.js?v=34"></script>
 <script src="fup-engine.js?v=1"></script>
 <script src="fup-modes.js?v=4"></script>
 <script src="fup-room-config.js?v=3"></script>
@@ -6687,24 +6685,24 @@ function updateFriendsNav(){
 <script src="room-game-nr.js?v=1"></script>
 <script src="room-game-hol.js?v=2"></script>
 <script src="room-game-gtb.js?v=1"></script>
-<script src="room-game-cp.js?v=2"></script>
+<script src="room-game-cp.js?v=3"></script>
 <script src="room-game-auc.js?v=1"></script>
 <script src="room-game-jm.js?v=2"></script>
 <script src="room-game-sxi.js?v=2"></script>
-<script src="room-game-t10.js?v=2"></script>
+<script src="room-game-t10.js?v=3"></script>
 <script src="fup-room-net.js?v=2"></script>
-<script src="fup-room.js?v=9"></script>
+<script src="fup-room.js?v=10"></script>
 <script src="data/players.js"></script>
 <script src="data/legends-extra.js?v=6"></script>
 <script src="data/legends-verified.js?v=5"></script>
-<script src="data/players-modern.js?v=19"></script>
+<script src="data/players-modern.js?v=20"></script>
 <script src="data/players-era.js?v=5"></script>
 <script src="data/decks.js?v=3"></script>
 <script src="data/competitions.js?v=6"></script>
 <script src="data/daily.js?v=3"></script>
 <script src="data/suggest-names.js?v=1"></script>
-<script src="data/kits.js?v=6"></script>
-<script src="data/club-logos.js?v=7"></script>
+<script src="data/kits.js?v=7"></script>
+<script src="data/club-logos.js?v=8"></script>
 <script src="flags.js?v=1"></script>
 <script src="icons.js?v=1"></script>
 <script>document.getElementById('snCardArt').innerHTML=['Ronaldinho','Thierry Henry','Didier Drogba'].map(shirtIcon).join('');</script>
@@ -6714,8 +6712,8 @@ function updateFriendsNav(){
 <script src="data/sxi-kits.js?v=4"></script>
 <script src="data/trophies.js"></script>
 <script src="data/moneyball-transfers.js?v=9"></script>
-<script src="data/top10.js?v=12"></script>
-<script src="data/top10-api.js?v=6"></script>
+<script src="data/top10.js?v=13"></script>
+<script src="data/top10-api.js?v=7"></script>
 <script>
 // ══════════════════════════════════════════════════════════════════════════════
 //  MONEYBALL GAME
@@ -6977,7 +6975,7 @@ let _t10NoteToastTimer = null;
 function t10ShowNote(msg){
   const toast = document.getElementById('t10NoteToast');
   if(!toast) return;
-  toast.innerHTML = msg;
+  toast.innerHTML = msg.replace(/^🔴\s*/u, '');
   clearTimeout(_t10NoteToastTimer);
   toast.classList.add('show');
   _t10NoteToastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
@@ -7095,14 +7093,22 @@ function t10BadgeHtml(name){
   return url ? `<img class="t10-slot-badge" src="${url}" alt="" onerror="this.style.display='none'">` : '';
 }
 
+// the clubs (or the country) behind the number: badge and name for one or two, badges only for more
+function t10WhereHtml(p, badgesOnly){
+  if(p.country) return `<div class="t10-where"><span>${p.country}</span></div>`;
+  const list = p.clubs || [], badge = n => (typeof CLUB_LOGOS !== 'undefined' && CLUB_LOGOS[n]) || (GTB_CLUBS.find(c => c.name === n) || {}).badge;
+  return list.length ? `<div class="t10-where">${list.map(n => { const src = badge(n); return `<span title="${n}">${src ? `<img src="${src}" alt="${n}">` : ''}${!src || (list.length < 3 && !badgesOnly) ? n : ''}</span>`; }).join('')}</div>` : '';
+}
+function t10WhoHtml(p, sub){
+  const where = t10WhereHtml(p);
+  return `${where ? '' : t10BadgeHtml(p.club || p.name)}<div class="t10-slot-who"><div class="t10-slot-name">${p.name}</div>${where || sub || ''}</div>`;
+}
 function t10SlotRevealHtml(i, p){
   const isFee = t10Stat === 'signings';
   const val = isFee ? `€${p.value}M` : p.value;
-  const sub = isFee && p.club ? `<div class="t10-slot-sub" style="font-size:0.62rem;color:#666;letter-spacing:1px;margin-top:2px;">→ ${p.club} · ${p.year}</div>` : '';
+  const sub = isFee && p.club ? `<div class="t10-where"><span>${p.club} · ${p.year}</span></div>` : '';
   return `<div class="t10-slot-num">${i+1}</div>
-    ${t10BadgeHtml(p.club || p.name)}
-    <div class="t10-slot-name">${p.name}</div>
-    ${sub}
+    ${t10WhoHtml(p, sub)}
     <div class="t10-slot-val">${val}</div>`;
 }
 
@@ -7310,8 +7316,8 @@ const GTB_CLUBS = [
   { name: 'Watford', country: 'England', badge: 'badges/gtb/watford.png' },
   { name: 'West Brom', country: 'England', badge: 'badges/gtb/westbromwichalbion.png' },
   // === LEAGUE ONE & TWO ===
-  { name: 'Barnsley', country: 'England', badge: 'badges/gtb/barnsley.png' },
   { name: 'Birmingham City', country: 'England', badge: 'badges/gtb/birminghamcity.png' },
+  { name: 'Barnsley', country: 'England', badge: 'badges/gtb/barnsley.png' },
   { name: 'Blackpool', country: 'England', badge: 'badges/gtb/blackpool.png' },
   { name: 'Bolton Wanderers', country: 'England', badge: 'badges/gtb/boltonwanderers.png' },
   { name: 'Bradford City', country: 'England', badge: 'badges/gtb/bradfordcity.png' },
@@ -7806,7 +7812,7 @@ function gtbGuess(){
     gtbScore++;
     document.getElementById('gtbScore').textContent = gtbScore;
     inp.style.borderColor = '#4ade80';
-    document.getElementById('gtbFeedback').innerHTML = `<div style="color:#4ade80;font-family:'Anton',sans-serif;font-size:1.3rem;">${club.name}!</div>`;
+    document.getElementById('gtbFeedback').innerHTML = `<div class="cp-answer right"><div class="cp-answer-txt"><span>✓ CORRECT!</span><b>${club.name}</b></div></div>`;
     document.getElementById('gtbInputArea').style.display = 'none';
     gtbShowNext();
   } else {
@@ -7815,7 +7821,7 @@ function gtbGuess(){
     if(gtbMisses >= GTB_MAX_MISSES){
       gtbRoundOver = true;
       inp.style.borderColor = '#ef4444';
-      document.getElementById('gtbFeedback').innerHTML = `<div style="color:#ef4444;font-family:'Anton',sans-serif;font-size:1.1rem;">It was <span style="color:#fff;">${club.name}</span></div>`;
+      document.getElementById('gtbFeedback').innerHTML = `<div class="cp-answer"><div class="cp-answer-txt"><span>The answer was</span><b>${club.name}</b></div></div>`;
       document.getElementById('gtbInputArea').style.display = 'none';
       gtbShowNext();
     } else {
@@ -7839,9 +7845,9 @@ function gtbShowCountry(){
 
 function gtbShowNext(){
   if(gtbIdx + 1 >= GTB_PER_ROUND){
-    document.getElementById('gtbNextArea').innerHTML = `<button onclick="gtbFinish()" style="background:#4ade80;color:#000;border:none;padding:14px 40px;border-radius:14px;font-family:'Anton',sans-serif;font-size:1rem;letter-spacing:2px;cursor:pointer;">FINISH →</button>`;
+    document.getElementById('gtbNextArea').innerHTML = `<button class="gtb-next-btn" onclick="gtbFinish()" style="background:#4ade80;color:#000;border:none;padding:14px 40px;border-radius:14px;font-family:'Anton',sans-serif;font-size:1rem;letter-spacing:2px;cursor:pointer;">FINISH →</button>`;
   } else {
-    document.getElementById('gtbNextArea').innerHTML = `<button onclick="gtbNext()" style="background:#4ade80;color:#000;border:none;padding:14px 40px;border-radius:14px;font-family:'Anton',sans-serif;font-size:1rem;letter-spacing:2px;cursor:pointer;">NEXT →</button>`;
+    document.getElementById('gtbNextArea').innerHTML = `<button class="gtb-next-btn" onclick="gtbNext()" style="background:#4ade80;color:#000;border:none;padding:14px 40px;border-radius:14px;font-family:'Anton',sans-serif;font-size:1rem;letter-spacing:2px;cursor:pointer;">NEXT →</button>`;
   }
   document.getElementById('gtbNextArea').style.display = 'block';
 }
@@ -8231,7 +8237,7 @@ const RallyAuctionSpotlight=(()=>{
  function balances(state,bagCounts){[1,2].forEach(slot=>{let n=bagCounts[slot-1];if(n)n.textContent=available(state,slot)})}
  function render({state,bagCounts,pot,label,activeSlot}){
   cancel();balances(state,bagCounts);stack(pot,state.standingBid);
-  label.textContent=state.standingBid?state.standingBid+' COINS':'NO BID YET';
+  label.textContent=state.standingBid?state.standingBid+(state.standingBid===1?' COIN':' COINS'):'NO BID YET';
   document.querySelectorAll('#auctionScreen .rally-bag-spin').forEach(x=>x.remove());
   if(activeSlot&&state.phase==='bidding'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    let el=bagCounts[activeSlot-1];if(el)el.append(image('rally-bag-spin'))
@@ -8241,7 +8247,7 @@ const RallyAuctionSpotlight=(()=>{
   cancel(); const n=state.standingBid,slot=state.bidder,id=epoch;
   const final=()=>{if(epoch!==id)return;render({state,bagCounts,pot,label,activeSlot})};
   if(state.phase!=='bidding'||!Number.isSafeInteger(n)||n<1||![1,2].includes(slot)||!from||!pot||!counterOnly||matchMedia('(prefers-reduced-motion: reduce)').matches){final();return}
-  label.textContent=n+' COINS'; counterOnly.setAttribute('aria-hidden','true');
+  label.textContent=n+(n===1?' COIN':' COINS'); counterOnly.setAttribute('aria-hidden','true');
   const playerCount=bagCounts[slot-1];
   balances(state,bagCounts);playerCount.textContent=state.wallet['p'+slot];
   stack(pot,0);counterOnly.textContent='0 COINS';let landed=0;
@@ -8252,7 +8258,7 @@ const RallyAuctionSpotlight=(()=>{
    let off=(i-(n-1)/2)*Math.min(28,Math.max(5,(b.width-32)/Math.max(n-1,1))),dx=b.left+b.width/2+off-16-x,dy=b.top+b.height/2-16-y;
    let el=image('rally-flying-coin');el.style.left=x+'px';el.style.top=y+'px';document.body.append(el);nodes.add(el);
    let flight=el.animate([{transform:'translate(0,0) rotateY(0deg)'},{transform:'translate('+(dx*.48+26)+'px,'+(dy*.4-76)+'px) rotateY(405deg) scale(1.14)',offset:.5},{transform:'translate('+dx+'px,'+dy+'px) rotateY(810deg)'}],{duration:500,easing:'ease-in-out',fill:'forwards'});
-   flight.onfinish=()=>{nodes.delete(el);el.remove();if(epoch!==id)return;landed++;stack(pot,landed);counterOnly.textContent=landed+' COINS';playerCount.textContent=Math.max(0,state.wallet['p'+slot]-landed);if(landed===n){counterOnly.textContent='';final()}};
+   flight.onfinish=()=>{nodes.delete(el);el.remove();if(epoch!==id)return;landed++;stack(pot,landed);counterOnly.textContent=landed+(landed===1?' COIN':' COINS');playerCount.textContent=Math.max(0,state.wallet['p'+slot]-landed);if(landed===n){counterOnly.textContent='';final()}};
   },i*gap)
  }
  return {available,render,commit,cancel};
@@ -8265,6 +8271,7 @@ let aucCurrentPlayer = null;
 let aucCoins = {p1:AUC_START_COINS, p2:AUC_START_COINS};
 let aucSquads = {p1:[], p2:[]};
 let aucHighBid = 0, aucHighBidder = null; // null = no bids yet this player
+let aucSold = false; // the price is already paid: the bag must not take it off a second time
 let aucTurn = 1, aucOpener = 1; // whose turn to act; opener alternates each player
 let aucPassStreak = 0; // consecutive passes with no standing bid — 2 means both declined
 let aucTimer = null, aucSeconds = AUC_TIME;
@@ -8433,15 +8440,15 @@ function aucRenderHeader(){
 function aucRenderHighBid(){
   const el = document.getElementById('aucHighBidVal');
   el.textContent = '';
-  if(aucHighBidder === null){ el.textContent = 'No bids yet'; return; }
+  if(aucHighBidder === null){ el.textContent = 'No bids yet'; aucSyncSpotlight(); return; }
   const num = document.createElement('span'); num.className = 'auc-hb-num'; num.textContent = aucHighBid;
   const who = document.createElement('span'); who.className = 'auc-hb-who p' + aucHighBidder;
-  who.textContent = 'coins · ' + (aucHighBidder===1 ? aucP1Name : aucP2Name);
+  who.textContent = (aucHighBid===1?'coin · ':'coins · ') + (aucHighBidder===1 ? aucP1Name : aucP2Name);
   el.appendChild(num); el.appendChild(who);
   aucSyncSpotlight();
 }
 function aucSpotlightState(){
-  return {wallet:{p1:aucCoins.p1,p2:aucCoins.p2},standingBid:aucHighBid,bidder:aucHighBidder,phase:aucHighBidder!==null?'bidding':'idle'};
+  return {wallet:{p1:aucCoins.p1,p2:aucCoins.p2},standingBid:aucHighBid,bidder:aucHighBidder,phase:aucHighBidder!==null&&!aucSold?'bidding':'idle'};
 }
 function aucSyncSpotlight(){
   RallyAuctionSpotlight.render({
@@ -8465,6 +8472,9 @@ function aucStartRound(){
   const p = aucDrawPlayer();
   if(!p){ aucEndMatch(); return; } // pool exhausted — end with whatever squads exist
   aucCurrentPlayer = p;
+  aucHighBid = 0;
+  aucHighBidder = null;
+  aucSold = false;
 
   const p1Full = aucSquads.p1.length >= AUC_SQUAD_TARGET;
   const p2Full = aucSquads.p2.length >= AUC_SQUAD_TARGET;
@@ -8475,8 +8485,6 @@ function aucStartRound(){
     return;
   }
 
-  aucHighBid = 0;
-  aucHighBidder = null;
   aucPassStreak = 0;
   aucOpener = aucOpener===1 ? 2 : 1; // mix up who opens each player
   aucTurn = aucOpener;
@@ -8578,7 +8586,7 @@ function aucRaise(){
   el.textContent = '';
   const num = document.createElement('span'); num.className = 'auc-hb-num'; num.textContent = aucHighBid;
   const who = document.createElement('span'); who.className = 'auc-hb-who p' + aucHighBidder;
-  who.textContent = 'coins · ' + (aucHighBidder===1 ? aucP1Name : aucP2Name);
+  who.textContent = (aucHighBid===1?'coin · ':'coins · ') + (aucHighBidder===1 ? aucP1Name : aucP2Name);
   el.appendChild(num); el.appendChild(who);
   RallyAuctionSpotlight.commit({
     state:aucSpotlightState(),
@@ -8644,13 +8652,14 @@ function aucResolveAuction(){
   } else {
     const winner = aucHighBidder;
     const price = aucHighBid;
+    aucSold = true;
     document.getElementById('aucRevealBidP1').textContent = winner===1 ? price : '—';
     document.getElementById('aucRevealBidP2').textContent = winner===2 ? price : '—';
     if(winner===1){ aucCoins.p1 -= price; aucSquads.p1.push(p); cardP1.classList.add('winner'); }
     else { aucCoins.p2 -= price; aucSquads.p2.push(p); cardP2.classList.add('winner'); }
     const winnerName = winner===1?aucP1Name:aucP2Name;
     resultEl.className = 'cw-round-result perfect';
-    resultEl.textContent = '🔨 SOLD! ' + winnerName + ' wins ' + p.name + ' for ' + price;
+    resultEl.textContent = 'SOLD! ' + winnerName + ' wins ' + p.name + ' for ' + price;
   }
 
   aucShowRevealStat(p);
@@ -8679,7 +8688,7 @@ function aucResolveWalkover(winnerSlot, p, noBids){
 
   const resultEl = document.getElementById('aucRoundResult');
   resultEl.className = 'cw-round-result perfect';
-  resultEl.textContent = noBids ? '🎁 Nobody bid — ' + winnerName + ' was asked first and gets ' + p.name + ' for free' : '🎁 ' + (winnerSlot===1?aucP2Name:aucP1Name) + "'s squad is full — " + p.name + ' joins ' + winnerName + ' for free';
+  resultEl.textContent = noBids ? 'Nobody bid — ' + winnerName + ' was asked first and gets ' + p.name + ' for free' : (winnerSlot===1?aucP2Name:aucP1Name) + "'s squad is full — " + p.name + ' joins ' + winnerName + ' for free';
 
   aucShowRevealStat(p);
   aucRenderHeader();
@@ -8758,55 +8767,59 @@ document.addEventListener('load', function(e){
 }, true);
 </script>
 <script>
-// Keyboard action bar. Number keypads on iPhone have no Return/Go key, so after typing a guess you had to dismiss the keyboard
-// to reach the button. While one of these inputs is focused, mirror its action button(s) in a bar riding just above the keyboard.
+// phones: the back button hides while you are further down the page (mowpop.css)
+addEventListener('scroll', () => document.body.classList.toggle('scrolled', window.scrollY > 24), { passive:true });
+</script>
+<script>
+// Phones: one button only, right under the box you write in. Tapping it keeps the keyboard open,
+// and the page moves so the box and its button always stay above the keyboard.
 (function(){
   const touch = (window.matchMedia && matchMedia('(pointer:coarse)').matches) || navigator.maxTouchPoints > 0;
   if(!touch) return;
-  const txt = id => ((document.getElementById(id) || {}).textContent || '').trim();
-  const SETS = {
-    mbInput:      () => [{label:'GUESS',   run:() => mbSubmitGuess(), primary:true}],
-    cwGuessInput: () => [{label:'LOCK IN', run:() => cwSubmitGuess(), primary:true}],
-    aucBidInput:  () => [{label:(txt('aucRaiseBtn') || 'Raise').toUpperCase(), run:() => aucRaise(), primary:true},
-                         {label:'PASS ✕', run:() => aucPass()}],
-    snInput:      () => [{label:'GUESS', run:() => snSubmit(), primary:true},{label:'SKIP', run:() => snSkip()}],
-    jmInput:      () => [{label:'GUESS', run:() => jmSubmit(), primary:true},{label:jm1v1Mode?'PASS':'GIVE UP', run:() => jmGiveUp()}]
+  const BUTTONS = { mbInput:'#mbInputArea .mb-guess-btn', cwGuessInput:'#cwRoundView .cw-submit-btn', aucBidInput:'.auc-action-row button', snInput:'#snInputArea button', jmInput:'#jmInputArea button',
+    cpInput:'#cpInputArea button', gtbInput:'#gtbInputArea button', egInput:'#egInputWrap button' };
+  const PINNED = ['mbInput','egInput','aucBidInput'];                 // these screens fit above the keyboard from the top of the page
+  const vv = window.visualViewport, body = document.body;
+  let width = 0, full = 0, since = 0, opensHere = !vv;             // opensHere: a keyboard really comes up on this device
+  const box = () => { const a = document.activeElement; return a && BUTTONS[a.id] && a.offsetParent !== null ? a : null; };
+  const covered = () => {
+    if(!vv) return 300;
+    if(innerWidth !== width){ width = innerWidth; full = 0; }
+    full = Math.max(full, innerHeight);
+    return full - vv.height;
   };
-  const bar = document.createElement('div'); bar.id = 'kbBar'; document.body.appendChild(bar);
-  const vv = window.visualViewport;
-  let sig = '';
-  function place(){ bar.style.bottom = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) + 'px' : '0px'; }
+  covered();                                            // remember the full height before any keyboard is up
   function sync(){
-    const a = document.activeElement;
-    if(a && SETS[a.id] && a.offsetParent !== null){
-      const items = SETS[a.id]();
-      const s = items.map(i => i.label).join('|');
-      if(s !== sig){
-        sig = s; bar.textContent = '';
-        items.forEach(i => {
-          const b = document.createElement('button'); b.type = 'button'; b.textContent = i.label; if(i.primary) b.className = 'primary';
-          b.addEventListener('pointerdown', e => e.preventDefault());   // keep the input focused so the keyboard stays up
-          b.addEventListener('mousedown', e => e.preventDefault());
-          b.addEventListener('touchstart', e => e.preventDefault(), { passive: false });   // iPhone: a tapped button must not take the focus (and with it the keyboard) from the box
-          b.addEventListener('touchend', e => { e.preventDefault(); i.run(); setTimeout(sync, 60); }, { passive: false });   // so the action runs here; preventDefault also stops the click that would run it twice
-          b.addEventListener('click', () => { i.run(); setTimeout(sync, 60); });   // mouse and keyboard
-          bar.appendChild(b);
-        });
-      }
-      place(); bar.classList.add('on'); document.body.classList.add('kb-open');
-      document.body.classList.toggle('kb-tight', !!vv && vv.height < 420);   // small phones: even less room above the keyboard
-    } else { bar.classList.remove('on'); document.body.classList.remove('kb-open', 'kb-tight'); sig = ''; }
+    const a = box(), kb = covered();
+    if(a && kb > 140) opensHere = true;
+    const open = !!a && opensHere && (!vv || kb > 140 || Date.now() - since < 650);   // on its way up, or up; put away with the box still active = closed
+    body.classList.toggle('kb-open', open);
+    body.classList.toggle('kb-tight', open && !!vv && vv.height < 420);   // small phones: even less room above the keyboard
+    if(open) body.style.setProperty('--kb', Math.max(0, kb) + 'px');
+    if(open && (!vv || kb > 140 || PINNED.includes(a.id))) fit(a);      // move the page only when the keyboard is really there
   }
-  document.addEventListener('focusin', e => {
-    sync();
-    if(e.target.id === 'mbInput'){
-      // Moneyball: the whole card + hint + input fit above the keyboard, so pin the page to the top instead of centring the input
-      [60, 350, 700].forEach(ms => setTimeout(() => { if(document.activeElement === e.target) window.scrollTo(0, 0); }, ms));
-    } else if(SETS[e.target.id]) setTimeout(() => { try{ e.target.scrollIntoView({block:'center', behavior:'smooth'}); }catch(_){} }, 350);
-  });
+  function fit(a){
+    if(PINNED.includes(a.id)){ window.scrollTo(0, 0); return; }
+    const b = [...document.querySelectorAll(BUTTONS[a.id])].filter(x => x.offsetParent !== null).pop() || a;
+    const top = vv ? vv.offsetTop : 0, floor = top + (vv ? vv.height : innerHeight - 300);
+    const low = b.getBoundingClientRect().bottom + 14 - floor, high = a.getBoundingClientRect().top - 14 - top;
+    if(low > 0) window.scrollBy(0, low); else if(high < 0) window.scrollBy(0, high);
+  }
+  // a game that puts the cursor in its box by itself must not scroll past the clues
+  Object.keys(BUTTONS).forEach(id => { const el = document.getElementById(id); if(el) el.focus = o => HTMLElement.prototype.focus.call(el, o || { preventScroll:true }); });
+  document.addEventListener('focusin', e => { if(BUTTONS[e.target.id]){ since = Date.now(); sync(); [350, 700].forEach(ms => setTimeout(sync, ms)); } });
   document.addEventListener('focusout', () => setTimeout(sync, 80));
-  if(vv){ vv.addEventListener('resize', () => { place(); sync(); }); vv.addEventListener('scroll', place); }
-  setInterval(sync, 500);   // the guess area gets hidden after a right answer — drop the bar with it
+  if(vv) vv.addEventListener('resize', sync);
+  setInterval(() => { if(body.classList.contains('kb-open') && !box()) sync(); }, 500);   // the box is hidden after a right answer
+  // a tapped button must not take the keyboard away from the box
+  const mine = t => { const a = box(), b = a && t.closest && t.closest('button'); return b && b.matches(BUTTONS[a.id]) && !b.hasAttribute('ontouchend') ? b : null; };
+  ['pointerdown','mousedown','touchstart'].forEach(type => document.addEventListener(type, e => { if(mine(e.target)) e.preventDefault(); }, { passive:false }));
+  document.addEventListener('touchend', e => {
+    const b = mine(e.target); if(!b) return;
+    e.preventDefault();
+    const t = e.changedTouches[0], r = b.getBoundingClientRect();
+    if(t.clientX >= r.left && t.clientX <= r.right && t.clientY >= r.top && t.clientY <= r.bottom) b.click();
+  }, { passive:false });
 })();
 </script>
 <script src="dailychallenge.js?v=14"></script>
@@ -9524,8 +9537,8 @@ function jmNextPlayer(){
 <script src="data/i18n-2.js?v=3"></script>
 <script src="data/i18n-3.js?v=2"></script>
 <script src="data/i18n-4.js?v=5"></script>
-<script src="data/i18n-5.js?v=2"></script>
-<script src="data/i18n-6.js?v=4"></script>
+<script src="data/i18n-5.js?v=3"></script>
+<script src="data/i18n-6.js?v=5"></script>
 <script src="i18n.js?v=8"></script>
 </body>
 </html>

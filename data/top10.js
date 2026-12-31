@@ -347,3 +347,75 @@ const TOP10_DATA = {
     pl.slice(10,16).map(t=>outsideTop(t,'just outside the top 10.'))
       .concat(notPL.map(t=>outsideTop(t,'not a Premier League signing.')));
 })();
+
+// Where each player did it, in the order he played there. Only clubs that count towards that list: for goals the
+// numbers behind each name add up to the number in the list (Wikipedia's all-time lists, December 2026), for
+// assists only clubs with at least one assist in that competition.
+(() => {
+  const FROM = {
+    'champions-league/goals': {
+      'Cristiano Ronaldo': ['Man United', 'Real Madrid', 'Juventus'],                 // 21 + 105 + 14
+      'Lionel Messi': ['Barcelona', 'PSG'],                                                  // 120 + 9
+      'Robert Lewandowski': ['Borussia Dortmund', 'Bayern Munich', 'Barcelona'],             // 17 + 69 + 23
+      'Karim Benzema': ['Lyon', 'Real Madrid'],                                              // 12 + 78
+      'Raúl': ['Real Madrid', 'Schalke 04'],                                                 // 66 + 5
+      'Kylian Mbappé': ['Monaco', 'PSG', 'Real Madrid'],
+      'Erling Haaland': ['Red Bull Salzburg', 'Borussia Dortmund', 'Man City'],
+      'Thomas Müller': ['Bayern Munich'],
+      'Ruud van Nistelrooy': ['PSV', 'Man United', 'Real Madrid'],                    // 8 + 35 + 13
+      'Harry Kane': ['Tottenham', 'Bayern Munich'] },
+    'champions-league/assists': {
+      'Cristiano Ronaldo': ['Man United', 'Real Madrid', 'Juventus'], 'Ángel Di María': ['Benfica', 'Real Madrid', 'PSG', 'Juventus'],
+      'Lionel Messi': ['Barcelona', 'PSG'], 'Neymar': ['Barcelona', 'PSG'], 'Ryan Giggs': ['Man United'], 'Xavi': ['Barcelona'],
+      'Thomas Müller': ['Bayern Munich'], 'Karim Benzema': ['Lyon', 'Real Madrid'], 'Andrés Iniesta': ['Barcelona'], 'Kevin De Bruyne': ['Man City', 'Napoli'] },
+    'premier-league/goals': {
+      'Alan Shearer': ['Blackburn Rovers', 'Newcastle'],                                     // 112 + 148
+      'Harry Kane': ['Tottenham'],
+      'Wayne Rooney': ['Everton', 'Man United'],                                      // 25 + 183
+      'Mohamed Salah': ['Chelsea', 'Liverpool'],                                             // 2 + 191
+      'Andrew Cole': ['Newcastle', 'Man United', 'Blackburn Rovers', 'Fulham', 'Man City', 'Portsmouth'],   // 43 + 93 + 27 + 12 + 9 + 3
+      'Sergio Agüero': ['Man City'],
+      'Frank Lampard': ['West Ham', 'Chelsea', 'Man City'],                           // 24 + 147 + 6
+      'Thierry Henry': ['Arsenal'],
+      'Robbie Fowler': ['Liverpool', 'Leeds United', 'Man City'],                     // 128 + 14 + 21
+      'Jermain Defoe': ['West Ham', 'Tottenham', 'Portsmouth', 'Sunderland', 'Bournemouth'] },   // 18 + 91 + 15 + 34 + 4
+    'premier-league/assists': {
+      'Ryan Giggs': ['Man United'], 'Kevin De Bruyne': ['Chelsea', 'Man City'], 'Cesc Fàbregas': ['Arsenal', 'Chelsea'],
+      'Wayne Rooney': ['Everton', 'Man United'], 'Frank Lampard': ['West Ham', 'Chelsea', 'Man City'], 'Dennis Bergkamp': ['Arsenal'],
+      'Mohamed Salah': ['Chelsea', 'Liverpool'], 'David Silva': ['Man City'], 'Steven Gerrard': ['Liverpool'],
+      'James Milner': ['Newcastle', 'Aston Villa', 'Man City', 'Liverpool', 'Brighton'] },
+    'la-liga/goals': {
+      'Lionel Messi': ['Barcelona'], 'Cristiano Ronaldo': ['Real Madrid'], 'Telmo Zarra': ['Athletic Club'], 'Karim Benzema': ['Real Madrid'],
+      'Hugo Sánchez': ['Atlético Madrid', 'Real Madrid', 'Rayo Vallecano'],                  // 54 + 164 + 16
+      'Raúl': ['Real Madrid'],
+      'Alfredo Di Stéfano': ['Real Madrid', 'Espanyol'],                                     // 216 + 11
+      'César Rodríguez': ['Granada', 'Barcelona', 'Cultural Leonesa', 'Elche'],              // 23 + 190 + 3 + 5
+      'Quini': ['Sporting Gijón', 'Barcelona'],                                              // 165 + 54
+      'Pahiño': ['Celta', 'Real Madrid', 'Deportivo'] },
+    'la-liga/assists': {
+      'Lionel Messi': ['Barcelona'], 'Xavi': ['Barcelona'], 'Karim Benzema': ['Real Madrid'], 'Luis Figo': ['Barcelona', 'Real Madrid'],
+      'Cristiano Ronaldo': ['Real Madrid'], 'Antoine Griezmann': ['Real Sociedad', 'Atlético Madrid', 'Barcelona'], 'Dani Alves': ['Sevilla', 'Barcelona'],
+      'Andrés Iniesta': ['Barcelona'], 'Luis Suárez': ['Barcelona', 'Atlético Madrid'], 'Jesús Navas': ['Sevilla'] },
+    'serie-a/goals': {
+      'Silvio Piola': ['Pro Vercelli', 'Lazio', 'Juventus', 'Novara'],                       // 51 + 143 + 10 + 70
+      'Francesco Totti': ['Roma'],
+      'Gunnar Nordahl': ['AC Milan', 'Roma'],                                                // 210 + 15
+      'Giuseppe Meazza': ['Inter Milan', 'AC Milan', 'Juventus'],                            // 197 + 9 + 10
+      'José Altafini': ['AC Milan', 'Napoli', 'Juventus'],                                   // 120 + 71 + 25
+      'Antonio Di Natale': ['Empoli', 'Udinese'],                                            // 18 + 191
+      'Roberto Baggio': ['Fiorentina', 'Juventus', 'AC Milan', 'Bologna', 'Inter Milan', 'Brescia'],   // 39 + 78 + 12 + 22 + 9 + 45
+      'Ciro Immobile': ['Genoa', 'Torino', 'Lazio'],                                         // 5 + 27 + 169
+      'Kurt Hamrin': ['Juventus', 'Padova', 'Fiorentina', 'AC Milan', 'Napoli'],             // 8 + 20 + 150 + 9 + 3
+      'Giuseppe Signori': ['Foggia', 'Lazio', 'Sampdoria', 'Bologna'] }                      // 11 + 107 + 3 + 67
+  };
+  const COUNTRY = {   // the World Cup lists: the country instead
+    'Kylian Mbappé': '🇫🇷 France', 'Just Fontaine': '🇫🇷 France', 'Michael Olise': '🇫🇷 France', 'Pierre Littbarski': '🇩🇪 West Germany', 'Gerd Müller': '🇩🇪 West Germany',
+    'Miroslav Klose': '🇩🇪 Germany', 'Jürgen Klinsmann': '🇩🇪 Germany', 'Thomas Häßler': '🇩🇪 Germany', 'Bastian Schweinsteiger': '🇩🇪 Germany',
+    'Lionel Messi': '🇦🇷 Argentina', 'Diego Maradona': '🇦🇷 Argentina', 'Ronaldo': '🇧🇷 Brazil', 'Pelé': '🇧🇷 Brazil', 'Sándor Kocsis': '🇭🇺 Hungary',
+    'Cristiano Ronaldo': '🇵🇹 Portugal', 'Grzegorz Lato': '🇵🇱 Poland', 'David Beckham': '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England' };
+  for(const [list, players] of Object.entries(FROM)){
+    const [id, stat] = list.split('/');
+    TOP10_DATA[id][stat].players.forEach(p => { if(players[p.name]) p.clubs = players[p.name]; });
+  }
+  for(const stat of ['goals', 'assists']) TOP10_DATA['world-cup'][stat].players.forEach(p => { if(COUNTRY[p.name]) p.country = COUNTRY[p.name]; });
+})();

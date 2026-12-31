@@ -1,6 +1,10 @@
 // Translations, part 6: the Start game menus, the lobby and the games you can play with friends or pass on one phone.
 // Key = the English text as the page shows it; value = [is, da, sv, no, de, fr, es, pt]. {0} {1} stand for names and numbers. Read by i18n.js.
 Object.assign(window.I18N_DATA = window.I18N_DATA || {}, {
+  // ── the answer card and the clubs in Top 10 ──
+  "The answer was": ["Svarið var", "Svaret var", "Svaret var", "Svaret var", "Die Antwort war", "La réponse était", "La respuesta era", "A resposta era"],
+  "+{0} points": ["+{0} stig", "+{0} point", "+{0} poäng", "+{0} poeng", "+{0} Punkte", "+{0} points", "+{0} puntos", "+{0} pontos"],
+  "+{0} point": ["+{0} stig", "+{0} point", "+{0} poäng", "+{0} poeng", "+{0} Punkt", "+{0} point", "+{0} punto", "+{0} ponto"],
   // ── start menus ──
   "Start game": ["Byrja leik", "Start spil", "Starta spel", "Start spill", "Spiel starten", "Jouer", "Empezar", "Começar jogo"],
   "Random": ["Af handahófi", "Tilfældig", "Slumpa", "Tilfeldig", "Zufall", "Au hasard", "Al azar", "Aleatório"],
