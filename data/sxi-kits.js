@@ -1593,7 +1593,7 @@ const SXI_KIT_STYLES = {
   },
   "manchester-united-1999": {
     "body": "#DA291C",
-    "accent": "#FFE500",
+    "accent": "#ffffff",
     "gkBody": "#333333",
     "gkAccent": "#FFD700"
   },
@@ -1653,7 +1653,7 @@ const SXI_KIT_STYLES = {
   },
   "manchester-united-2008": {
     "body": "#DA291C",
-    "accent": "#FFE500",
+    "accent": "#ffffff",
     "gkBody": "#333333",
     "gkAccent": "#FFD700"
   },
@@ -1907,7 +1907,7 @@ const SXI_KIT_STYLES = {
   },
   "manutd-2013": {
     "body": "#DA291C",
-    "accent": "#FFE500",
+    "accent": "#ffffff",
     "gkBody": "#333333",
     "gkAccent": "#FFD700"
   },
@@ -1919,7 +1919,7 @@ const SXI_KIT_STYLES = {
   },
   "manutd-2011": {
     "body": "#DA291C",
-    "accent": "#FFE500",
+    "accent": "#ffffff",
     "gkBody": "#333333",
     "gkAccent": "#FFD700"
   },
@@ -1931,19 +1931,19 @@ const SXI_KIT_STYLES = {
   },
   "manutd-2009": {
     "body": "#DA291C",
-    "accent": "#FFE500",
+    "accent": "#ffffff",
     "gkBody": "#333333",
     "gkAccent": "#FFD700"
   },
   "manutd-2008": {
     "body": "#DA291C",
-    "accent": "#FFE500",
+    "accent": "#ffffff",
     "gkBody": "#333333",
     "gkAccent": "#FFD700"
   },
   "manutd-2007": {
     "body": "#DA291C",
-    "accent": "#FFE500",
+    "accent": "#ffffff",
     "gkBody": "#333333",
     "gkAccent": "#FFD700"
   }

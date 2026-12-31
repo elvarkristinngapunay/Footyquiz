@@ -1,17 +1,24 @@
 // Rules for Under Pressure rooms (play with a code). The server only keeps an ordered, time-stamped
-// list of moves; every phone replays it through this file and reaches the same state, so no phone
-// is the host. Times are the server's, in ms. `cat` supplies cap(key) and has(key, name).
+// list of moves; every phone replays it through this file and reaches the same state, so no one phone
+// keeps the score. Times are the server's, in ms. `cat` supplies cap(key) and has(key, name).
+// The lobby is shared: whoever made it is the host and is the only one who can choose and start a game. Under Pressure is built in; other games
+// register their own start/apply/expire/leave with register(key, rules).
 (function(root){
   const MS = { intro:4000, turn:30000, bid:30000, ready:20000, attempt:30000, rush:60000, collect:4000, raisePause:6000, rushPause:10000 };
-  const TARGET = 5, MAX_PLAYERS = 8, MODES = ['lms','raise','rush'];
+  const TARGET = 5, MAX_PLAYERS = 8, MODES = ['lms','raise','rush'], ERAS = ['legends','era','modern'];
 
-  const initial = () => ({ phase:'lobby', mode:'lms', chosen:null, players:[], keys:[], seed:0, key:null, round:0,
+  const games = {};
+  const register = (key, rules) => { games[key] = rules; };
+
+  const initial = () => ({ phase:'lobby', owner:null, cap:MAX_PLAYERS, era:'', stage:'gather', surprise:false, game:'fup', variant:null, g:null, total:0, mode:'lms', chosen:null, players:[], keys:[], seed:0, key:null, round:0,
     scores:{}, turn:null, bid:0, bidder:null, caller:null, named:[], lists:{}, golden:false, idle:0, deadline:null, result:null });
 
   const find = (s, id) => s.players.find(p => p.id === id);
   const active = s => s.players.filter(p => p.playing && !p.gone);
   const alive = s => active(s).filter(p => !p.out);
   const countFor = (s, id) => s.named.filter(n => n.by === id).length;
+  // the maker of the lobby; while they are away, whoever has been there longest
+  const hostOf = s => find(s, s.owner) && !find(s, s.owner).gone ? find(s, s.owner) : s.players.find(p => !p.gone) || null;
 
   function after(s, id){
     const order = s.players, from = order.findIndex(p => p.id === id);
@@ -41,7 +48,7 @@
   }
 
   function finish(s, winner, reason){
-    s.phase = 'over'; s.deadline = null; s.turn = null; s.result = { winner, reason };
+    s.phase = 'over'; s.deadline = null; s.turn = null; s.total = 0; s.result = { winner, reason };
   }
 
   function newRound(s, at){
@@ -85,6 +92,7 @@
   }
 
   function expire(s, at){
+    if(s.game !== 'fup') return games[s.game].expire(s, at);
     if(s.phase === 'intro'){
       if(s.mode === 'lms'){ s.phase = 'turn'; s.deadline = at + MS.turn; }
       else if(s.mode === 'raise'){ s.phase = 'bidding'; s.deadline = at + MS.bid; }
@@ -114,8 +122,14 @@
       const name = String(data.name || '').trim().slice(0, 16) || 'Player';
       if(me){ me.name = name; me.gone = false; return; }
       const open = s.phase === 'lobby';
-      if(s.players.filter(p => !p.gone).length >= MAX_PLAYERS) return;
+      if(s.players.filter(p => !p.gone).length >= s.cap) return;
       s.players.push({ id:e.player, name, playing:open, gone:false, out:false });
+      if(!s.owner){
+        s.owner = e.player;
+        if(Number.isInteger(data.cap) && data.cap >= 2 && data.cap <= MAX_PLAYERS) s.cap = data.cap;   // the maker's limit
+        const eras = ERAS.filter(k => String(data.era || '').split('+').includes(k));                        // and which football the draws use:
+        if(eras.length < ERAS.length) s.era = eras.join('+');                                                // one or two eras, all three is the normal game
+      }
       return;
     }
     if(!me) return;
@@ -125,15 +139,25 @@
       me.gone = true;
       if(s.phase === 'over') return;
       if(active(s).length < 2) return finish(s, active(s)[0] ? active(s)[0].id : null, 'left');
+      if(s.game !== 'fup') return games[s.game].leave(s, me, t);
       if(s.turn === me.id && (s.phase === 'turn' || s.phase === 'bidding')){ s.deadline = t; advance(s, t); }
       else if(s.phase === 'attempt' && s.bidder === me.id) award(s, s.caller, 'left', t, MS.raisePause);
       else if(s.phase === 'ready' && s.bidder === me.id) award(s, s.caller, 'left', t, MS.raisePause);
       return;
     }
+    if((e.type === 'setup' || e.type === 'start') && hostOf(s) !== me) return;
     if(e.type === 'setup'){
       if(s.phase !== 'lobby' && s.phase !== 'over') return;
+      if('ready' in data) s.stage = data.ready ? 'games' : 'gather';
+      if(data.stage === 'games') s.stage = 'games';
+      if(data.game === 'random'){ s.surprise = true; s.chosen = null; s.stage = 'setup'; }
+      else if(data.game === 'fup' || games[data.game]){
+        if(data.game !== s.game){ s.game = data.game; s.chosen = null; s.variant = null; s.g = null; }
+        s.surprise = false; s.stage = 'setup';
+      }
       if(MODES.includes(data.mode)) s.mode = data.mode;
       if('key' in data) s.chosen = data.key || null;
+      if('variant' in data) s.variant = data.variant || null;
       s.phase = 'lobby'; s.result = null;
       s.players = s.players.filter(p => !p.gone);
       s.players.forEach(p => { p.playing = true; });
@@ -141,6 +165,18 @@
     }
     if(e.type === 'start'){
       if(s.phase !== 'lobby' && s.phase !== 'over') return;
+      if(data.game === 'fup' || games[data.game]){          // a random game is drawn by the host's phone at the start
+        s.game = data.game; s.chosen = null;
+        if(MODES.includes(data.mode)) s.mode = data.mode;
+      }
+      if(s.game !== 'fup'){
+        const here = s.players.filter(p => !p.gone);
+        if(here.length < 2 || !games[s.game].valid(data, here.length)) return;
+        s.players = here;
+        s.players.forEach(p => { p.playing = true; p.out = false; });
+        Object.assign(s, { round:0, idle:0, result:null, turn:null, total:0, scores:Object.fromEntries(here.map(p => [p.id, 0])) });
+        return games[s.game].start(s, t, data);
+      }
       const keys = (Array.isArray(data.keys) ? data.keys : []).filter(k => cat.cap(k) > 0);
       const there = s.players.filter(p => !p.gone);
       if(!keys.length || there.length < 2) return;
@@ -151,6 +187,7 @@
       return newRound(s, t);
     }
     if(!me.playing || me.gone) return;
+    if(s.game !== 'fup') return games[s.game].apply(s, e, me);
 
     if(e.type === 'bid'){
       const n = data.n;
@@ -196,7 +233,7 @@
     return s;
   }
 
-  const api = { MS, TARGET, MAX_PLAYERS, replay, categoryFor, active, countFor };
+  const api = { MS, TARGET, MAX_PLAYERS, replay, categoryFor, active, countFor, hostOf, finish, register };
   if(typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.FUPRoomEngine = api;
 })(this);

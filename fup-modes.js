@@ -33,7 +33,7 @@
     bar.style.display = picking || gamePreset.eg === 1 ? 'none' : '';
     if(mode) bar.innerHTML = `<span>${MODES[mode].name}</span><button type="button" data-fm="modes">Change mode</button>`;
     const withCode = window.fupRoom && fupRoom.available()
-      ? '<button type="button" class="fm-mode-card fm-code-card" data-fr="open"><b>Play with a code</b><small>Everyone on their own phone, 2 to 8 players. No account needed.</small></button>' : '';
+      ? '<button type="button" class="fm-mode-card fm-code-card" data-fr="open"><b>Make a lobby</b><small>Everyone on their own phone, 2 to 8 players. No account needed.</small></button>' : '';
     $('fmModes').innerHTML = withCode + Object.keys(MODES).map(m => `<button type="button" class="fm-mode-card" data-fm="mode" data-mode="${m}"><b>${MODES[m].name}</b><small>${MODES[m].desc}</small></button>`).join('');
     const sub = $('egMenuSub');
     if(picking) sub.textContent = 'Pick how you want to play';
@@ -200,6 +200,7 @@
     clearInterval(clock);
     if(mode === 'rush' && match.phase === 'playing'){ clearLists(); render(); return; }   // second player's turn: hide the first list
     if(mode === 'rush'){ clearLists(); [0,1].forEach(p => match.lists[p].forEach(n => addEgChip(n, p + 1))); }
+    if(match.phase === 'matchOver' && window.Stats) Stats.finish();
     if(match.phase === 'roundOver'){
       nextKey = E.nextCategory(keys(), used);
       advance = setTimeout(nextRound, mode === 'raise' ? RAISE_PAUSE : RUSH_PAUSE);
@@ -229,7 +230,7 @@
     if(!live()) return;
     const box = $('egInput'), value = box.value.trim();
     if(!value) return;
-    if(egDataset._key === 'stadiums' && egStadiumNormalize(value) === 'olympiastadion'){ egShowNote('Which one: Olympiastadion Berlin or Munich?'); return; }
+    if(egDataset._key === 'wc_stadiums' && egStadiumNormalize(value) === 'olympiastadion'){ egShowNote('Which one: Olympiastadion Berlin or Munich?'); return; }
     const p = actor();
     egNamed = list(p).map(n => ({ canonical:n, player:p + 1 }));
     const found = egFindPlayer(value, true);
@@ -295,5 +296,5 @@
     else if(act === 'call'){ if(E.call(match)) render(); }
   });
 
-  window.fupModes = { open, menuSync, duel, startMatch, stop, reset, submit, autoSubmit, giveUp };
+  window.fupModes = { kind:() => mode, round:() => match ? match.round : 0, open, menuSync, duel, startMatch, stop, reset, submit, autoSubmit, giveUp };
 })();

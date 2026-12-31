@@ -860,28 +860,28 @@ body::before{display:none;}
 .auc-highbid-label{font-size:0.6rem;color:#555;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;}
 .auc-highbid-val{font-family:'Anton',sans-serif;font-size:1.4rem;color:#4ade80;letter-spacing:0.5px;}
 /* Auction: numbers first — the player card is a compact strip, coins and the high bid are the big things on screen */
-#auctionScreen .cw-question-card{display:flex;align-items:center;gap:12px;padding:10px 14px;margin-bottom:10px;text-align:left;}
-#auctionScreen .auc-player-avatar{width:48px;height:52px;margin:0;flex-shrink:0;}
-#auctionScreen .auc-player-avatar svg,#auctionScreen .auc-player-avatar div{max-width:100%;max-height:100%;}
-#auctionScreen .auc-player-avatar svg{width:100%;height:100%;}
-#auctionScreen .auc-player-text{flex:1;min-width:0;}
-#auctionScreen .cw-question-player{font-size:1.05rem;margin-bottom:1px;text-align:left;}
-#auctionScreen .auc-player-meta{text-align:left;margin-top:0;font-size:0.68rem;}
-#auctionScreen .auc-player-stat-line{display:none;} /* category is already in the banner + chip */
-#auctionScreen .auc-category-banner{padding:10px 14px;margin-bottom:10px;}
-#auctionScreen .auc-coin-row{margin-bottom:8px;}
-#auctionScreen .auc-coin-amt{font-size:2.8rem;}
-#auctionScreen .cw-round-tag{margin-bottom:8px;}
-#auctionScreen .auc-highbid-box{max-width:none;padding:8px 14px;margin-bottom:10px;border-color:#2f6b47;}
-#auctionScreen .auc-highbid-val{line-height:1.05;}
-#auctionScreen .auc-hb-num{font-size:2.6rem;}
-#auctionScreen .auc-hb-who{font-size:0.9rem;color:#9ae6b4;letter-spacing:0.5px;margin-left:6px;}
-#auctionScreen .cw-guesser-badge{margin-bottom:8px;}
-#auctionScreen .auc-cat-chip{margin-bottom:8px;}
-#auctionScreen .cw-timer-wrap{margin-bottom:8px;}
-#auctionScreen .auc-bid-hint{margin-bottom:6px;}
-#auctionScreen .cw-input-row{margin-bottom:10px;}
-#auctionScreen .cw-input{padding:8px 12px;}
+:is(#auctionScreen,.look-auc) .cw-question-card{display:flex;align-items:center;gap:12px;padding:10px 14px;margin-bottom:10px;text-align:left;}
+:is(#auctionScreen,.look-auc) .auc-player-avatar{width:48px;height:52px;margin:0;flex-shrink:0;}
+:is(#auctionScreen,.look-auc) .auc-player-avatar svg,#auctionScreen .auc-player-avatar div{max-width:100%;max-height:100%;}
+:is(#auctionScreen,.look-auc) .auc-player-avatar svg{width:100%;height:100%;}
+:is(#auctionScreen,.look-auc) .auc-player-text{flex:1;min-width:0;}
+:is(#auctionScreen,.look-auc) .cw-question-player{font-size:1.05rem;margin-bottom:1px;text-align:left;}
+:is(#auctionScreen,.look-auc) .auc-player-meta{text-align:left;margin-top:0;font-size:0.68rem;}
+:is(#auctionScreen,.look-auc) .auc-player-stat-line{display:none;} /* category is already in the banner + chip */
+:is(#auctionScreen,.look-auc) .auc-category-banner{padding:10px 14px;margin-bottom:10px;}
+:is(#auctionScreen,.look-auc) .auc-coin-row{margin-bottom:8px;}
+:is(#auctionScreen,.look-auc) .auc-coin-amt{font-size:2.8rem;}
+:is(#auctionScreen,.look-auc) .cw-round-tag{margin-bottom:8px;}
+:is(#auctionScreen,.look-auc) .auc-highbid-box{max-width:none;padding:8px 14px;margin-bottom:10px;border-color:#2f6b47;}
+:is(#auctionScreen,.look-auc) .auc-highbid-val{line-height:1.05;}
+:is(#auctionScreen,.look-auc) .auc-hb-num{font-size:2.6rem;}
+:is(#auctionScreen,.look-auc) .auc-hb-who{font-size:0.9rem;color:#9ae6b4;letter-spacing:0.5px;margin-left:6px;}
+:is(#auctionScreen,.look-auc) .cw-guesser-badge{margin-bottom:8px;}
+:is(#auctionScreen,.look-auc) .auc-cat-chip{margin-bottom:8px;}
+:is(#auctionScreen,.look-auc) .cw-timer-wrap{margin-bottom:8px;}
+:is(#auctionScreen,.look-auc) .auc-bid-hint{margin-bottom:6px;}
+:is(#auctionScreen,.look-auc) .cw-input-row{margin-bottom:10px;}
+:is(#auctionScreen,.look-auc) .cw-input{padding:8px 12px;}
 .auc-no-funds{color:#f87171;font-size:0.78rem;text-align:center;margin-bottom:16px;max-width:280px;}
 .auc-action-row{display:flex;gap:10px;width:100%;max-width:320px;}
 .auc-action-row .cw-submit-btn{flex:1;}
@@ -1575,9 +1575,9 @@ body::before{display:none;}
 .jm-btn{background:linear-gradient(180deg,#a78bfa,#7c3aed);color:#000;border:none;padding:14px;border-radius:14px;font-family:'Anton',sans-serif;font-size:1rem;letter-spacing:1px;cursor:pointer;box-shadow:0 4px 0 #5b21b6,0 6px 16px rgba(0,0,0,0.4);transition:transform 0.1s,box-shadow 0.1s;width:100%;font-weight:700;}
 .jm-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #5b21b6,0 3px 8px rgba(0,0,0,0.3);}
 </style>
-<link rel="stylesheet" href="mowpop.css?v=46">
+<link rel="stylesheet" href="mowpop.css?v=50">
 <link rel="stylesheet" href="fup-modes.css?v=1">
-<link rel="stylesheet" href="fup-room.css?v=2">
+<link rel="stylesheet" href="fup-room.css?v=8">
 </head>
 <body>
 
@@ -1740,9 +1740,9 @@ html.pitchB.review-play #pitchWrap::after{
   <div class="landing-title">Choose Your <em>Game</em></div>
   <div class="landing-sub">Take a friend or go solo with <em>Football Rally</em>. Multiple leagues and gameplay to prove you <em>actually</em> know football.</div>
   <form class="join-code join-box" autocomplete="off" onsubmit="event.preventDefault(); fupRoom.quickJoin(this.elements.code.value)">
+    <button type="button" class="join-own" onclick="fupRoom.make()">Make a lobby</button>
     <b>Got a code?</b>
-    <div><input name="code" maxlength="5" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="CODE" aria-label="Game code"><button type="submit">Join</button></div>
-    <button type="button" class="join-own" onclick="fupRoom.open(showLanding)">or start your own game</button>
+    <div><input name="code" maxlength="5" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="CODE" aria-label="Lobby code"><button type="submit">Join</button></div>
   </form>
   <div class="dc-hero" id="dcHero" onclick="showDaily()">
     <div class="dc-hero-art" aria-hidden="true">🧩</div>
@@ -1764,10 +1764,10 @@ html.pitchB.review-play #pitchWrap::after{
   </div>
   <div class="cat-tiles">
     <div class="cat-tile" onclick="showCategory('v1')">
-      <div class="cat-ic">👥</div><div class="cat-t">Multiplayer</div><div class="cat-s">Pass the phone · head to head</div><div class="cat-n" id="catN_v1">6 games ›</div>
+      <div class="cat-ic">👥</div><div class="cat-t">Multiplayer</div><div class="cat-s">Pass the phone · head to head</div><div class="cat-n" id="catN_v1">12 games ›</div>
     </div>
     <div class="cat-tile" onclick="showCategory('solo')">
-      <div class="cat-ic">🙋</div><div class="cat-t">1 Player</div><div class="cat-s">Just you · beat your best</div><div class="cat-n" id="catN_solo">8 games ›</div>
+      <div class="cat-ic">🙋</div><div class="cat-t">1 Player</div><div class="cat-s">Just you · beat your best</div><div class="cat-n" id="catN_solo">9 games ›</div>
     </div>
   </div>
   <!-- the master list of game cards: showCategory() copies the ones that belong to 1v1 / 1 Player into #catGrid -->
@@ -1839,6 +1839,7 @@ html.pitchB.review-play #pitchWrap::after{
       </div>
     </div>
     <div class="game-pick-card" data-game="cw" onclick="showClosestWins()" style="position:relative;background:linear-gradient(135deg,#1a1400 0%,#241d00 50%,#0d0a00 100%);">
+      <img class="game-pick-bg" src="cards/closest-wins.jpg" alt="">
       <div class="game-info-btn" onclick="event.stopPropagation();openGameInfo('cw')" title="How to play">i</div>
       <div class="game-pick-content">
         <div class="game-pick-badge" style="background:rgba(232,185,35,0.12);border:1px solid #7a5f00;color:#e8b923;">Closest Wins</div>
@@ -1851,6 +1852,7 @@ html.pitchB.review-play #pitchWrap::after{
     </div>
     <div class="game-pick-card" data-game="gtb" onclick="showGuessTheBadge()" style="position:relative;background:linear-gradient(135deg,#001a14 0%,#00241d 50%,#000d0a 100%);">
       <div class="game-info-btn" onclick="event.stopPropagation();openGameInfo('gtb')" title="How to play">i</div>
+      <div class="card-art"><img src="badges/gtb/borussiadortmund.png" alt=""><img src="badges/gtb/barcelona.png" alt=""><img src="badges/gtb/liverpool.png" alt=""><img src="badges/gtb/bayernmunich.png" alt=""><img src="badges/gtb/ajax.png" alt=""></div>
       <div class="game-pick-content">
         <div class="game-pick-badge" style="background:rgba(74,222,128,0.12);border:1px solid #166534;color:#4ade80;">Guess the Badge</div>
         <div style="font-family:'Anton',sans-serif;font-size:2.2rem;color:#fff;line-height:1;letter-spacing:1px;">GUESS THE<br>BADGE</div>
@@ -1861,6 +1863,7 @@ html.pitchB.review-play #pitchWrap::after{
       </div>
     </div>
     <div class="game-pick-card" data-game="auc" onclick="showAuction()" style="position:relative;background:linear-gradient(135deg,#001a14 0%,#00241d 50%,#000d0a 100%);">
+      <img class="game-pick-bg" src="cards/auction.svg" alt="">
       <div class="game-info-btn" onclick="event.stopPropagation();openGameInfo('auc')" title="How to play">i</div>
       <div class="game-pick-content">
         <div class="game-pick-badge" style="background:rgba(74,222,128,0.12);border:1px solid #1a6b2d;color:#4ade80;">The Auction</div>
@@ -1871,7 +1874,20 @@ html.pitchB.review-play #pitchWrap::after{
         </div>
       </div>
     </div>
+    <div class="game-pick-card" data-game="nr" onclick="openGameFrom('nr','pass')" style="position:relative;background:linear-gradient(135deg,#001a14 0%,#00241d 50%,#000d0a 100%);">
+      <img class="game-pick-bg" src="cards/number-rally.svg" alt="">
+      <div class="game-info-btn" onclick="event.stopPropagation();openGameInfo('nr')" title="How to play">i</div>
+      <div class="game-pick-content">
+        <div class="game-pick-badge" style="background:rgba(74,222,128,0.12);border:1px solid #1a6b2d;color:#4ade80;">Number Rally</div>
+        <div style="font-family:'Anton',sans-serif;font-size:2.2rem;color:#fff;line-height:1;letter-spacing:1px;">NUMBER<br>RALLY</div>
+        <div>
+          <div class="game-pick-stat"><b>2-4</b>players · the board game</div>
+          <button class="game-pick-btn" style="background:#4ade80;color:#000;">Play Now ›</button>
+        </div>
+      </div>
+    </div>
     <div class="game-pick-card" data-game="sn" onclick="showShirtNumber()" style="position:relative;background:linear-gradient(135deg,#1a0d00 0%,#241400 50%,#0d0800 100%);">
+      <div class="card-art shirts" id="snCardArt"></div>
       <div class="game-pick-content">
         <div class="game-pick-badge" style="background:rgba(249,115,22,0.12);border:1px solid #9a4500;color:#f97316;">Squad Numbers</div>
         <div style="font-family:'Anton',sans-serif;font-size:2.2rem;color:#fff;line-height:1;letter-spacing:1px;">SQUAD<br>NUMBERS</div>
@@ -1882,6 +1898,7 @@ html.pitchB.review-play #pitchWrap::after{
       </div>
     </div>
     <div class="game-pick-card" data-game="jm" onclick="showJourneyman()" style="position:relative;background:linear-gradient(135deg,#0d0a1a 0%,#1a1030 50%,#080516 100%);">
+      <img class="game-pick-bg" src="cards/journeyman.jpg" alt="">
       <div class="game-pick-content">
         <div class="game-pick-badge" style="background:rgba(167,139,250,0.12);border:1px solid #5b21b6;color:#a78bfa;">Journeyman</div>
         <div style="font-family:'Anton',sans-serif;font-size:2.2rem;color:#fff;line-height:1;letter-spacing:1px;">JOURNEY-<br>MAN</div>
@@ -2149,8 +2166,9 @@ html.pitchB.review-play #pitchWrap::after{
   <div id="t10Home" style="width:100%;">
     <div class="mp-eyebrow" style="font-family:'Anton',sans-serif;font-size:0.75rem;color:#555;letter-spacing:4px;margin-bottom:2px;text-align:center;">WELCOME TO</div>
     <div class="mp-title" style="font-family:'Anton',sans-serif;font-size:clamp(2.4rem,10vw,4rem);color:#e8b923;letter-spacing:2px;line-height:1;text-align:center;margin-bottom:8px;">TOP 10</div>
-    <div class="mp-sub" style="color:#555;font-size:0.8rem;text-align:center;margin-bottom:28px;">Choose a competition</div>
-    <div style="display:flex;flex-direction:column;gap:12px;width:100%;">
+    <div class="mp-sub" style="color:#555;font-size:0.8rem;text-align:center;margin-bottom:28px;">Name the ten</div>
+    <div class="go-menu"><button class="go-btn" onclick="t10Random()"><b>Start game</b><small>Random top 10</small></button><button class="go-choose" onclick="goChoose(this,'t10Leagues')">Choose</button></div>
+    <div id="t10Leagues" class="go-list" style="display:none;">
       <div class="t10-league-card" data-t10="now" style="display:none;" onclick="t10PickLeague('now')">
         <div class="t10-badge" style="background:rgba(255,225,77,0.14);border:1px solid #ffe14d;color:#ffe14d;">NOW</div>
         <div style="flex:1;">
@@ -2475,7 +2493,11 @@ html.pitchB.review-play #pitchWrap::after{
   <div class="landing-eyebrow"><span class="dot"></span><span id="catEyebrow"></span></div>
   <div class="landing-title" id="catTitle"></div>
   <div class="landing-sub" id="catSub"></div>
-  <button type="button" class="join-code" id="catJoin" onclick="fupRoom.open(function(){ showCategory('v1'); })"><b>Join a game</b><span>Type a friend's code, or start your own</span></button>
+  <form class="join-code join-box" id="catJoin" autocomplete="off" onsubmit="event.preventDefault(); fupRoom.quickJoin(this.elements.code.value)">
+    <button type="button" class="join-own" onclick="fupRoom.make(function(){ showCategory('v1'); })">Make a lobby</button>
+    <b>Got a code?</b>
+    <div><input name="code" maxlength="5" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="CODE" aria-label="Lobby code"><button type="submit">Join</button></div>
+  </form>
   <div class="game-pick-grid" id="catGrid"></div>
 </div>
 
@@ -2510,7 +2532,7 @@ html.pitchB.review-play #pitchWrap::after{
   <div id="menuStreak" style="display:none;"></div>
   <div style="display:none;" id="menuBestNum"></div>
   <div style="display:none;" id="menuRecordEl"></div>
-  <div class="section-label">Choose your category</div>
+  <div class="go-menu"><button class="go-btn" onclick="holRandom()"><b>Start game</b><small>Random category</small></button><div class="go-or">Or choose</div></div>
   <div class="grid">
     <div class="card card-full-photo" onmouseenter="playTick()" onclick="holChoose('career_goals')" style="border-color:#2a2a2a;background:#080808;">
       <img class="card-photo" src="career goals image.png" alt="" style="width:100%;opacity:1;object-position:center center;">
@@ -2644,14 +2666,6 @@ html.pitchB.review-play #pitchWrap::after{
     </div>
   </div>
 
-  <!-- Randomise button -->
-  <div class="hol-rand-wrap">
-    <button class="hol-rand-btn" onclick="openSlotMachine('hol')">
-      <span class="hol-rand-icon">🎰</span>
-      <span><span class="hol-rand-title">Randomise Category</span><span class="hol-rand-sub">Can't decide? Spin the slot machine!</span></span>
-    </button>
-  </div>
-
   <!-- Streak milestone bar -->
   <div class="streak-section">
     <div class="streak-current">
@@ -2697,7 +2711,7 @@ html.pitchB.review-play #pitchWrap::after{
 <div id="elGrandeMenu">
   <div class="mp-eyebrow" style="font-family:'Anton',sans-serif;font-size:clamp(1.6rem,6vw,2.8rem);color:#aaa;letter-spacing:4px;text-align:center;margin-bottom:8px;">WELCOME TO</div>
   <img src="Football under pressure font.png" alt="Football Under Pressure" style="max-width:min(460px,88vw);height:auto;display:block;margin:0 auto 12px;filter:drop-shadow(0 0 6px rgba(255,255,255,0.55)) drop-shadow(0 0 2px rgba(255,255,255,0.8));">
-  <div class="eg-sub" id="egMenuSub">Choose a category — then take turns naming players before the clock runs out</div>
+  <div class="eg-sub" id="egMenuSub">Name as many as you can before the clock runs out</div>
   <div id="fmModes" style="display:none;"></div>
   <div id="fmModeBar" style="display:none;"></div>
   <div id="egGroupList"></div>
@@ -2754,44 +2768,20 @@ html.pitchB.review-play #pitchWrap::after{
     <div class="sxi-title">Starting <span style="color:var(--gold)">XI</span></div>
     <div class="sxi-sub">Name the starting 11 from iconic winning teams</div>
 
-    <!-- Category Picker -->
+    <!-- Start: random first, choosing second -->
     <div id="sxiCatPicker">
-      <div class="section-label">Choose a competition</div>
-      <div class="sxi-cat-grid" id="sxiCatGrid">
-        <div class="sxi-cat-card" onclick="sxiPickCategory('World Cup Final')">
-          <img class="sxi-cat-trophy" src="" id="sxiTrophyWC" alt="">
-          <div class="sxi-cat-name">World Cup</div>
-          <div class="sxi-cat-count">16 teams</div>
-        </div>
-        <div class="sxi-cat-card" onclick="sxiPickCategory('Champions League Final')">
-          <img class="sxi-cat-trophy" src="" id="sxiTrophyCL" alt="">
-          <div class="sxi-cat-name">Champions League</div>
-          <div class="sxi-cat-count">33 teams</div>
-        </div>
-        <div class="sxi-cat-card" onclick="sxiPickCategory('European Championship Final')">
-          <img class="sxi-cat-trophy" src="" id="sxiTrophyEuros" alt="">
-          <div class="sxi-cat-name">European Championship</div>
-          <div class="sxi-cat-count">9 teams</div>
-        </div>
-        <div class="sxi-cat-card" onclick="sxiPickCategory('Copa América Final')">
-          <img class="sxi-cat-trophy" src="" id="sxiTrophyCopa" alt="">
-          <div class="sxi-cat-name">Copa América</div>
-          <div class="sxi-cat-count">14 teams</div>
-        </div>
-        <div class="sxi-cat-card" onclick="sxiPickCategory('Premier League Winners')">
-          <img class="sxi-cat-trophy" src="" id="sxiTrophyPLW" alt="">
-          <div class="sxi-cat-name">Premier League Winners</div>
-          <div class="sxi-cat-count">20 teams</div>
-        </div>
+      <div class="sxi-hero" id="sxiHero"></div>
+      <div class="go-menu"><button class="go-btn" onclick="sxiRandom()"><b>Start game</b><small>Random team</small></button><button class="go-choose" onclick="goChoose(this,'sxiChoices')">Choose</button></div>
+      <div id="sxiChoices" class="go-list" style="display:none;">
+        <div class="go-tabs" id="sxiTabs"></div>
+        <div class="sxi-cat-grid" id="sxiCatGrid"></div>
       </div>
     </div>
 
-    <!-- Team Grid (shown after category pick) -->
+    <!-- Team Grid (shown after a choice) -->
     <div id="sxiTeamPicker" style="display:none">
-      <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px;">
-        <button class="mp-loose-btn" onclick="sxiBackToCategories()" style="background:none;border:none;color:#555;font-size:0.8rem;cursor:pointer;font-family:inherit;letter-spacing:1px;padding:0;">← Back</button>
-        <div class="section-label" style="margin:0;" id="sxiTeamPickerLabel"></div>
-      </div>
+      <div class="section-label" id="sxiTeamPickerLabel"></div>
+      <div class="go-menu"><button class="go-btn" onclick="sxiRandom(sxiActiveCategory)"><b>Start game</b><small>Random team from this list</small></button><div class="go-or">Or choose</div></div>
       <div class="sxi-team-grid" id="sxiTeamGrid"></div>
     </div>
   </div>
@@ -3026,18 +3016,13 @@ html.pitchB.review-play #pitchWrap::after{
 
 <!-- SLOT MACHINE OVERLAY -->
 <div id="slotMachineOverlay">
-  <div class="slot-header">SPIN TO DECIDE</div>
   <div class="slot-reels">
-    <div class="slot-reel" id="slotReel1"></div>
-    <div class="slot-reel" id="slotReel2"></div>
-    <div class="slot-reel" id="slotReel3"></div>
+    <div class="slot-reel"></div>
+    <div class="slot-reel"></div>
+    <div class="slot-reel"></div>
   </div>
   <div class="slot-chosen-name" id="slotChosenName"></div>
-  <div class="slot-result-btns" id="slotResultBtns" style="display:none;">
-    <button class="slot-play-btn" onclick="slotPlayCategory()">▶ Play this category</button>
-    <button class="slot-spin-btn" onclick="slotSpinAgain()">Spin again</button>
-  </div>
-  <button class="slot-back-btn" onclick="closeSlotMachine()">← Back</button>
+  <button class="slot-back-btn" onclick="spinStop()">← Back</button>
 </div>
 
 <!-- CATEGORY PICKER (The Auction, Closest Wins) -->
@@ -3049,20 +3034,21 @@ html.pitchB.review-play #pitchWrap::after{
 
 <!-- HIGHER OR LOWER: LEGENDS, 2000s ERA OR CURRENT PLAYERS -->
 <div id="holChoose">
-  <div class="eg-mc-icon">⚽</div>
+  <div class="hol-ch-photo" id="holChPhoto"></div>
   <div class="eg-mc-title" id="holChTitle"></div>
   <div class="eg-mc-how">WHO DO YOU WANT TO PLAY WITH?</div>
+  <div class="go-menu"><button class="go-btn" onclick="holRandom(_holChooseCat)"><b>Start game</b><small>Random players</small></button><div class="go-or">Or choose</div></div>
   <div class="hol-opts">
     <button class="hol-opt" id="holChLegends" onclick="holChoosePick('legends')">
-      <span class="hol-opt-ic">🏆</span>
+      <span class="hol-opt-ic"></span>
       <span class="hol-opt-tx"><b>Legends</b><small>All-time greats, retired</small><em id="holChLegendsSub"></em></span>
     </button>
     <button class="hol-opt" id="holChEra" onclick="holChoosePick('era')">
-      <span class="hol-opt-ic">📺</span>
+      <span class="hol-opt-ic"></span>
       <span class="hol-opt-tx"><b>2000s era</b><small>Retired stars from 2000 and up</small><em id="holChEraSub"></em></span>
     </button>
     <button class="hol-opt" id="holChModern" onclick="holChoosePick('modern')">
-      <span class="hol-opt-ic">⚡</span>
+      <span class="hol-opt-ic"></span>
       <span class="hol-opt-tx"><b>Current players</b><small>Still playing today, updated weekly</small><em id="holChModernSub"></em></span>
     </button>
   </div>
@@ -3344,6 +3330,7 @@ function closeAllOverlays(){
   ['gameWelcomeOverlay','mbIntro','slotMachineOverlay','holChoose','gcPick','egModeChoice','egNameEntry','egCountdownOverlay','sxiModeChoice','sxiTypeChoice'].forEach(id=>{
     const el=document.getElementById(id); if(el) el.style.display='none';
   });
+  spinStop();
   if(typeof aucClearAnnounce==='function') aucClearAnnounce();
   egStop();                                   // leaving for another screen ends the Under Pressure clock
   if(window.fupRoom) fupRoom.hide();          // and leaves a code game
@@ -3353,7 +3340,7 @@ function closeAllOverlays(){
 const gamePreset = { eg: null, sxi: null, top10: null };
 const CATEGORIES = {
   v1:   { eyebrow: 'With friends', title: 'Multiplayer', sub: 'Play your friends and settle it.',
-          games: [['cw'], ['auc'], ['jm', '1v1'], ['eg', 2], ['sxi', 2], ['top10', '2p']] },
+          games: [['nr', 'pass'], ['hol', 'pass'], ['eg', 2], ['sxi', 2], ['auc'], ['cw'], ['mb', 'pass'], ['gtb', 'pass'], ['cp', 'pass'], ['jm', '1v1'], ['top10', '2p'], ['sn', 'pass']] },
   solo: { eyebrow: 'Just you', title: '1 Player', sub: 'Play on your own and beat your best.',
           games: [['hol'], ['mb'], ['gtb'], ['cp'], ['sn'], ['jm'], ['eg', 1], ['sxi', 1], ['top10', '1p']] }
 };
@@ -3361,6 +3348,7 @@ const GAME_OPEN = { hol: 'showHigherOrLower', eg: 'showElGrande', sxi: 'showSxi'
 function openGameFrom(id, mode){
   gamePreset.eg = id === 'eg' ? mode : null; gamePreset.sxi = id === 'sxi' ? mode : null; gamePreset.top10 = id === 'top10' ? mode : null;
   document.getElementById('catScreen').style.display = 'none';
+  if(mode === 'pass'){ fupRoom.pass(id, () => showCategory('v1')); return; }        // the lobby's games on one phone
   if(id === 'jm') showJourneyman(mode);
   else window[GAME_OPEN[id]]();
   if(id === 'top10' && mode) t10SetMode(mode);
@@ -3404,7 +3392,7 @@ const GAME_INFO = {
   },
   gtb: {
     title: 'Guess the Badge',
-    body: `A football club badge appears — but it's blurred. Can you name the club? You get 3 guesses per badge; each wrong answer unblurs the image a little. Need help? Use the country hint. Five badges per round, one point for each you get right.`
+    body: `A club badge appears. Can you name the club? You get 3 guesses per badge. Need help? Use the country hint. Ten badges per round, one point for each you get right. With friends in a lobby everyone sees the same badge and the first to name it scores.`
   },
   top10: {
     title: 'Top 10',
@@ -3424,7 +3412,7 @@ const GAME_INFO = {
   },
   auc: {
     title: 'The Auction',
-    body: `Pass-and-play head to head. One stat category decides the match — say, Career Goals. Both of you start with 20 coins and build a 4-player squad. Players come up one at a time and you take turns bidding — Player A goes 5, Player B goes 6, back and forth until one of you passes. The other wins the player for their last bid. Don't know who's coming next, so spend early at your own risk. Once your squad is full you're done bidding — anything left goes to your opponent for free until theirs is full too. Then it's squad totals head to head — highest wins.`
+    body: `Pass-and-play head to head. One stat category decides the match — say, Career Goals. Both of you start with 20 coins and build a 4-player squad. Players come up one at a time and you take turns bidding — Player A goes 5, Player B goes 6, back and forth until one of you passes. The other wins the player for their last bid. Don't know who's coming next, so spend early at your own risk. Once your squad is full you're done bidding — anything left goes to your opponent for free until theirs is full too. Then it's squad totals head to head — highest wins. If nobody bids, whoever was asked first gets the player for free.`
   },
   wo: {
     title: "Who's Older?",
@@ -3436,7 +3424,11 @@ const GAME_INFO = {
   },
   sn: {
     title: 'Squad Numbers',
-    body: `A player's name and club appear — guess their squad number. You get 3 guesses with higher/lower hints. Get it right to keep your streak going. Five players per round.`
+    body: `Pick a famous squad. A shirt number appears, name the player who wore it. With friends it turns around: the player appears, everyone guesses the number, closest wins the point.`
+  },
+  nr: {
+    title: 'Number Rally',
+    body: `The board game, for 2 to 4 players. A footballer appears in an old shirt. Name the shirt number and you roll the die: 1, 2 or 3 spaces. ×2 doubles your roll, +1 gives you an extra space. Land on a rival and they go back to START, but green spaces are safe. First to get every piece round the board wins.`
   },
   jm: {
     title: 'Journeyman',
@@ -3501,7 +3493,7 @@ function showTop10(){
   document.getElementById('careerScreen').style.display='none';
   // Always start from league picker
   t10Active = false;
-  document.getElementById('t10Home').style.display='block';
+  document.getElementById('t10Home').style.display='block'; goClose('t10Leagues');
   document.getElementById('t10Picker').style.display='none';
   document.getElementById('t10Game').style.display='none';
   setBackBtn('← Back Home', showLanding);
@@ -3708,29 +3700,24 @@ function egRenderGroups(){
   document.getElementById('egGroupList').style.display='';
   document.getElementById('egQuizList').style.display='none';
   const sub=document.getElementById('egMenuSub');
-  if(sub) sub.textContent='Choose a category — then take turns naming players before the clock runs out';
+  if(sub) sub.textContent='Name as many as you can before the clock runs out';
   const groups = EG_GROUPS.map(g=>`
     <div class="eg-category-card" onmouseenter="playTick()" onclick="egPickGroup('${g.id}')">
-      <div class="eg-cat-icon" data-icon="${g.icon}">${g.icon}</div>
+      <div class="eg-cat-icon" data-icon="${g.icon}">${catIcon(g)}</div>
       <div>
         <div class="eg-cat-label">${g.name}</div>
         <div class="eg-cat-desc">${g.desc}</div>
       </div>
       <div class="eg-cat-arrow">›</div>
     </div>`).join('');
-  const randomise = `
-    <div class="eg-category-card" style="border-color:rgba(255,215,0,0.2);background:rgba(255,215,0,0.03);" onclick="openSlotMachine('eg')">
-      <div class="eg-cat-icon">🎰</div>
-      <div>
-        <div class="eg-cat-label" style="color:#FFD700;">Randomise Quiz</div>
-        <div class="eg-cat-desc">Spin the slot machine — let fate decide!</div>
-      </div>
-      <div class="eg-cat-arrow">›</div>
-    </div>`;
-  document.getElementById('egGroupList').innerHTML = groups + randomise;
+  document.getElementById('egGroupList').innerHTML = `<div class="go-menu"><button class="go-btn" onclick="egRandom()"><b>Start game</b><small>Random category</small></button><button class="go-choose" onclick="goChoose(this,'egGroups')">Choose</button></div><div id="egGroups" style="display:none;">${groups}</div>`;
   fupModes.menuSync();
 }
 
+function egRandom(){
+  const all=EG_GROUPS.flatMap(g=>g.quizzes.filter(q=>q.key&&!q.soon).map(q=>({ key:q.key, label:EG_DATASETS[q.key].title, html:`<div class="slot-ic">${q.shirt?catIcon(q):gameIcon(q.icon||g.icon||'⚽')}</div>` })));
+  spinStart(all, c=>startElGrande(c.key));
+}
 function egPickGroup(id){
   const g = EG_GROUPS.find(x=>x.id===id);
   if(!g) return;
@@ -3738,12 +3725,12 @@ function egPickGroup(id){
   const ql = document.getElementById('egQuizList');
   ql.style.display='';
   const sub=document.getElementById('egMenuSub');
-  if(sub) sub.textContent=g.icon+' '+g.name;
+  if(sub) sub.textContent=g.name;
   const cards = g.quizzes.map(q=>{
     const title = q.title || (q.key && EG_DATASETS[q.key] ? EG_DATASETS[q.key].title : 'Quiz');
     if(q.soon){
       return `<div class="eg-category-card" style="opacity:0.5;cursor:default;">
-        <div class="eg-cat-icon" data-icon="${q.icon||'⚽'}">${q.icon||'⚽'}</div>
+        <div class="eg-cat-icon" data-icon="${q.shirt?'':q.icon||'⚽'}">${q.shirt?catIcon(q):q.icon||'⚽'}</div>
         <div>
           <div class="eg-cat-label">${title}</div>
           <div class="eg-cat-desc">${q.desc||''}</div>
@@ -3754,7 +3741,7 @@ function egPickGroup(id){
     const badge = q.club && typeof CLUB_LOGOS!=='undefined' && CLUB_LOGOS[q.club];
     const iconHtml = badge
       ? `<img class="eg-cat-badge" src="${badge}" alt="" onerror="this.outerHTML='<div class=\\'eg-cat-icon\\'>${q.icon||'⚽'}</div>'">`
-      : `<div class="eg-cat-icon" data-icon="${q.icon||'⚽'}">${q.icon||'⚽'}</div>`;
+      : `<div class="eg-cat-icon" data-icon="${q.shirt?'':q.icon||'⚽'}">${q.shirt?catIcon(q):q.icon||'⚽'}</div>`;
     const labelHtml = q.manager
       ? `<div class="eg-cat-label eg-cat-manager">${q.manager}</div>`
       : `<div class="eg-cat-label">${title}</div>`;
@@ -3767,11 +3754,11 @@ function egPickGroup(id){
       <div class="eg-cat-arrow">›</div>
     </div>`;
   }).join('');
-  const back = `<button onclick="egBackToGroups()" style="margin-top:14px;background:none;border:1px solid #333;color:#888;padding:10px 24px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:0.8rem;">← Categories</button>`;
+  const back = `<button class="slot-back-btn" onclick="egBackToGroups()">← Categories</button>`;
   ql.innerHTML = cards + back;
 }
 
-function egBackToGroups(){ egRenderGroups(); }
+function egBackToGroups(){ egRenderGroups(); goChoose(document.querySelector('#egGroupList .go-choose'),'egGroups'); }
 
 function showWelcome(titleHTML, callback){
   const ov=document.getElementById('gameWelcomeOverlay');
@@ -3798,96 +3785,39 @@ const HOL_SLOT_CATS = [
   {key:'career_goals', label:'Career Goals',        img:'career goals image.png'},
   {key:'assists',      label:'Assists',              img:'assists category image.png'},
   {key:'trophies',     label:'Major Trophies',       img:'Major trophies category image.png'},
-  {key:'appearances',  label:'Appearances',          img:'Appearences category image.png'},
+  {key:'career_appearances', label:'Appearances',          img:'Appearences category image.png'},
   {key:'intl_goals',   label:'International Goals',  img:'International goals image.png'},
   {key:'intl_caps',    label:'International Caps',   img:'International caps image.png'},
 ];
-const EG_SLOT_CATS = [
-  {key:'cl_scorers',       label:'Champions League Final Goalscorers', icon:'🏆'},
-  {key:'wc_countries',     label:'Countries at the World Cup',         icon:'🌍'},
-  {key:'wc_semifinalists', label:'World Cup Semi-Finalists',           icon:'🏅'},
-  {key:'wc_final_scorers', label:'World Cup Final Goalscorers',        icon:'🥇'},
-  {key:'hundred_million',  label:'€100M Club',                        icon:'💰'},
-  {key:'wc_golden_boot',   label:'World Cup Golden Boot Winners',      icon:'👟'},
-];
-
-// ── SLOT MACHINE ──────────────────────────────────────────────────────────────
-let _slotType='eg', _slotChosen=null, _slotRunning=false;
-
-function openSlotMachine(type){
-  _slotType=type; _slotChosen=null;
-  const ov=document.getElementById('slotMachineOverlay');
-  ov.style.display='flex';
-  document.getElementById('slotChosenName').textContent='';
-  document.getElementById('slotResultBtns').style.display='none';
-  ['slotReel1','slotReel2','slotReel3'].forEach(id=>{ const el=document.getElementById(id); el.innerHTML=''; el.classList.remove('stopped','spinning'); });
-  setTimeout(()=>runSlotMachine(), 350);
-}
-
-function runSlotMachine(){
-  if(_slotRunning) return;
-  _slotRunning=true;
-  document.getElementById('slotChosenName').textContent='';
-  document.getElementById('slotResultBtns').style.display='none';
-  const cats=_slotType==='hol'?HOL_SLOT_CATS.filter(c=>!(holIsModern()&&c.key==='assists')):EG_SLOT_CATS;
-  const targetIdx=Math.floor(Math.random()*cats.length);
-  _slotChosen=cats[targetIdx];
-  ['slotReel1','slotReel2','slotReel3'].forEach(id=>document.getElementById(id).classList.remove('stopped'));
-  let done=0;
-  [1400,1950,2500].forEach((dur,i)=>{
-    spinReel(document.getElementById(`slotReel${i+1}`), cats, targetIdx, dur, ()=>{
-      done++;
-      if(done===3){
-        _slotRunning=false;
-        document.getElementById('slotChosenName').textContent=_slotChosen.label;
-        document.getElementById('slotResultBtns').style.display='flex';
-      }
-    });
+// ── START GAME ────────────────────────────────────────────────────────────────
+// Every menu opens the same way: Start game draws something at random, Choose opens the list under it.
+let _spinRun=0;
+function spinStart(cats, play){                 // cats: [{label, html, ...}]
+  if(!cats.length) return;
+  const target=cats[Math.floor(Math.random()*cats.length)];
+  if(cats.length<2 || matchMedia('(prefers-reduced-motion:reduce)').matches){ play(target); return; }
+  const run=++_spinRun, ov=document.getElementById('slotMachineOverlay'), name=document.getElementById('slotChosenName');
+  const reels=[...ov.querySelectorAll('.slot-reel')];
+  name.textContent=''; ov.style.display='flex';
+  let left=reels.length;
+  reels.forEach((el,i)=>{
+    const end=Date.now()+550+i*350;
+    el.classList.remove('stopped'); el.classList.add('spinning');
+    (function draw(){
+      if(run!==_spinRun) return;
+      const stop=Date.now()>=end;
+      el.innerHTML=(stop?target:cats[Math.floor(Math.random()*cats.length)]).html;
+      if(!stop){ setTimeout(draw,90); return; }
+      el.classList.remove('spinning'); el.classList.add('stopped'); playTick();
+      if(--left) return;
+      name.textContent=target.label;
+      setTimeout(()=>{ if(run===_spinRun){ spinStop(); play(target); } },900);
+    })();
   });
 }
-
-function spinReel(el, cats, targetIdx, dur, onDone){
-  let idx=Math.floor(Math.random()*cats.length), speed=75, elapsed=0;
-  el.classList.add('spinning');
-  function draw(i){
-    const c=cats[i%cats.length];
-    if(_slotType==='hol'){
-      el.innerHTML=`<img src="${c.img}" style="width:92px;height:78px;object-fit:cover;border-radius:8px;"><div style="font-size:0.58rem;color:#ccc;margin-top:4px;text-align:center;padding:0 4px;line-height:1.2;">${c.label}</div>`;
-    } else {
-      el.innerHTML=`<div style="font-size:2.6rem;line-height:1;">${c.icon}</div><div style="font-size:0.55rem;color:#ccc;text-align:center;padding:0 6px;margin-top:4px;line-height:1.3;">${c.label}</div>`;
-    }
-  }
-  draw(idx);
-  function tick(){
-    idx=(idx+1)%cats.length; draw(idx); elapsed+=speed;
-    if(elapsed<400) speed=75;
-    else if(elapsed<dur) speed=110;
-    else if(elapsed<dur+500){ speed=230; }
-    else {
-      draw(targetIdx);
-      el.classList.remove('spinning'); el.classList.add('stopped');
-      onDone(); return;
-    }
-    setTimeout(tick, speed);
-  }
-  setTimeout(tick, speed);
-}
-
-function slotPlayCategory(){
-  if(!_slotChosen) return;
-  document.getElementById('slotMachineOverlay').style.display='none';
-  if(_slotType==='hol'){ holChoose(_slotChosen.key); }
-  else { startElGrande(_slotChosen.key); }
-}
-function slotSpinAgain(){
-  if(_slotRunning) return;
-  ['slotReel1','slotReel2','slotReel3'].forEach(id=>document.getElementById(id).classList.remove('stopped'));
-  runSlotMachine();
-}
-function closeSlotMachine(){
-  document.getElementById('slotMachineOverlay').style.display='none';
-  _slotRunning=false;
-}
+function spinStop(){ _spinRun++; document.getElementById('slotMachineOverlay').style.display='none'; }
+function goChoose(btn, id){ const on=btn.classList.toggle('on'); document.getElementById(id).style.display=on?'':'none'; }
+function goClose(id){ document.getElementById(id).style.display='none'; document.querySelectorAll('.go-choose').forEach(b=>{ if((b.getAttribute('onclick')||'').includes("'"+id+"'")) b.classList.remove('on'); }); }
 
 // ── MODE CHOICE ───────────────────────────────────────────────────────────────
 function startElGrande(key){
@@ -4105,7 +4035,7 @@ function egSubmit(){
   if(!egRunning) return;
   const input = document.getElementById('egInput').value.trim();
   if(!input) return;
-  if(egDataset.stadiumAnswers && egStadiumNormalize(input)==='olympiastadion' && egDataset._key==='stadiums'){
+  if(egDataset.stadiumAnswers && egStadiumNormalize(input)==='olympiastadion' && egDataset._key==='wc_stadiums'){
     egShowNote('Which one: Olympiastadion Berlin or Munich?'); return;
   }
   const player = egFindPlayer(input,true);
@@ -4568,12 +4498,23 @@ const holModeName = () => holIsModern() ? 'CURRENT PLAYERS' : holIsEra() ? '2000
 function holSetMode(m){ holMode = m; }
 function holUpdated(){ try{ return new Date(PLAYERS_MODERN_INFO.generatedAt).toLocaleDateString('en-GB',{day:'numeric',month:'short'}); }catch(e){ return 'weekly'; } }
 let _holChooseCat = null;
+const holCount = (mode, cat) => holDeck(mode).filter(p => holEligible(p, cat)).length;
+const holOpen = (mode, cat) => holCount(mode, cat) >= 10 && (mode !== 'modern' || holModernReady());
+function holRandom(cat){                                          // a random group of players; without a category, that is random too
+  const start = c => { const modes = ['legends','era','modern'].filter(m => holOpen(m, c)); holChooseClose(); holSetMode(modes[Math.floor(Math.random()*modes.length)]); startGame(c); };
+  if(cat){ start(cat); return; }
+  spinStart(HOL_SLOT_CATS.map(c => ({ key:c.key, label:c.label, html:`<img class="slot-photo" src="${c.img}" alt="">` })), c => start(c.key));
+}
 function holChoose(cat){
   _holChooseCat = cat;
   document.getElementById('holChTitle').textContent = catLabels[cat] || cat;
+  // the photo of the category you came from, and three real shirts from each group of players
+  const photo = (HOL_SLOT_CATS.find(c => c.key === cat) || HOL_SLOT_CATS[0]).img;
+  document.getElementById('holChPhoto').style.backgroundImage = 'url("' + photo + '")';
+  Object.entries({ holChLegends: ['Michel Platini', 'Diego Maradona', 'Marco van Basten'], holChEra: ['Thierry Henry', 'Ronaldinho', 'Didier Drogba'], holChModern: ['Kylian Mbappé', 'Erling Haaland', 'Lamine Yamal'] })
+    .forEach(([id, names]) => { document.querySelector('#' + id + ' .hol-opt-ic').innerHTML = names.map(shirtIcon).join(''); });
   const setOpt = (btnId, subId, mode, bestKey, soon) => {
-    const n = holDeck(mode).filter(p => holEligible(p, cat)).length;
-    const ok = n >= 10 && (mode !== 'modern' || holModernReady());
+    const n = holCount(mode, cat), ok = holOpen(mode, cat);
     const b = document.getElementById(btnId);
     b.disabled = !ok; b.style.opacity = ok ? '' : '0.45'; b.style.cursor = ok ? '' : 'not-allowed';
     document.getElementById(subId).textContent = !ok ? soon : n + ' players' + (mode === 'modern' ? ' · updated ' + holUpdated() : '') + (catBests[bestKey] ? ' · best ' + catBests[bestKey] : '');
@@ -5350,7 +5291,16 @@ function sxiSetMode(m){
   document.getElementById('sxiBtn2p').classList.toggle('active', m===2);
 }
 
-let sxiActiveCategory=null;
+let sxiActiveCategory=null, sxiTab='Competitions';
+// what can be chosen: a tournament is matched by name, an era by its first year
+const SXI_CHOICES={
+  Competitions:[['World Cup Final','World Cup','World Cup'],['Champions League Final','Champions League','Champions League'],['European Championship Final','European Championship','Euros'],['Copa América Final','Copa América','Copa América']],
+  Leagues:[['Premier League Winners','Premier League Winners','Premier League']],
+  Eras:[[1990,'1990s','90'],[2000,'2000s','00'],[2010,'2010s','10'],[2020,'2020s','now']]
+};
+const sxiTeamsIn=key=>SXI_TEAMS.filter(t=>!key || (typeof key==='number' ? t.year>=key && t.year<key+10 : t.tournament===key));
+const sxiIsBest=t=>t.opponent==='Team of the Tournament';
+const sxiTeamTitle=t=>sxiIsBest(t) ? `World Cup ${t.year} best eleven` : `${t.name} ${t.season||t.year}`;
 
 function sxiShowTeamSelect(){
   document.getElementById('sxiTeamSelect').style.display='block';
@@ -5358,37 +5308,50 @@ function sxiShowTeamSelect(){
   document.getElementById('sxiModeChoice').style.display='none';
   document.getElementById('sxiGame').style.display='none';
   document.getElementById('sxiEnd').style.display='none';
-  document.getElementById('sxiTrophyWC').src=TROPHY_IMGS['World Cup']||'';
-  document.getElementById('sxiTrophyCL').src=TROPHY_IMGS['Champions League']||'';
-  document.getElementById('sxiTrophyEuros').src=TROPHY_IMGS['Euros']||'';
-  document.getElementById('sxiTrophyCopa').src=TROPHY_IMGS['Copa América']||'';
-  document.getElementById('sxiTrophyPLW').src=TROPHY_IMGS['Premier League']||'';
+  document.getElementById('sxiHero').innerHTML=['Euros','Champions League','World Cup','Premier League','Copa América'].map(k=>`<img src="${TROPHY_IMGS[k]||''}" alt="">`).join('');
   sxiBackToCategories();
+  goClose('sxiChoices');
 }
 
 function sxiBackToCategories(){
   sxiActiveCategory=null;
   document.getElementById('sxiCatPicker').style.display='block';
   document.getElementById('sxiTeamPicker').style.display='none';
+  sxiShowTab(sxiTab);
   setBackBtn('← Back Home', showLanding);
+}
+
+function sxiShowTab(tab){
+  sxiTab=tab;
+  document.getElementById('sxiTabs').innerHTML=Object.keys(SXI_CHOICES).map(t=>`<button class="${t===tab?'on':''}" onclick="sxiShowTab('${t}')">${t}</button>`).join('');
+  document.getElementById('sxiCatGrid').innerHTML=SXI_CHOICES[tab].map(([key,label,pic])=>`
+    <div class="sxi-cat-card" onclick="sxiPickCategory(${typeof key==='number'?key:`'${key}'`})">
+      ${tab==='Eras'?`<span class="sxi-cat-shirt">${eraIcon(pic)}</span>`:`<img class="sxi-cat-trophy" src="${TROPHY_IMGS[pic]||''}" alt="">`}
+      <div class="sxi-cat-name">${label}</div>
+      <div class="sxi-cat-count">${sxiTeamsIn(key).length} teams</div>
+    </div>`).join('');
 }
 
 function sxiPickCategory(key){
   sxiActiveCategory=key;
-  const labels={'World Cup Final':'🏆 World Cup','Champions League Final':'🏆 Champions League','European Championship Final':'⭐ Euros','Copa América Final':'🏆 Copa América','Premier League Winners':'🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League Winners'};
-  document.getElementById('sxiTeamPickerLabel').textContent=labels[key]||key;
+  document.getElementById('sxiTeamPickerLabel').textContent=Object.values(SXI_CHOICES).flat().find(c=>c[0]===key)[1];
   document.getElementById('sxiCatPicker').style.display='none';
   document.getElementById('sxiTeamPicker').style.display='block';
   sxiRenderTeamGrid();
-  setBackBtn('← Back', ()=>{ sxiBackToCategories(); setBackBtn('← Back Home', showLanding); });
+  setBackBtn('← Back', sxiBackToCategories);
+  window.scrollTo(0,0);
+}
+
+function sxiRandom(key){
+  const pic=t=>sxiIsBest(t)&&t.logo ? `<img class="slot-badge" src="${t.logo}" alt=""${t.logoBg?` style="background:${t.logoBg}"`:''}>`
+    : CLUB_LOGOS[t.name] ? `<img class="slot-badge" src="${CLUB_LOGOS[t.name]}" alt="">` : `<div class="slot-ic">${t.flag}</div>`;
+  spinStart(sxiTeamsIn(key).map(t=>({ id:t.id, label:sxiTeamTitle(t), html:pic(t) })), c=>sxiPickTeam(c.id));
 }
 
 function sxiRenderTeamGrid(){
   const g=document.getElementById('sxiTeamGrid');
-  const _plw=sxiActiveCategory==='Premier League Winners';
-  const all=SXI_TEAMS.filter(t=>t.tournament===sxiActiveCategory).sort((a,b)=>_plw?b.year-a.year:a.year-b.year);
-  const finals=all.filter(t=>t.opponent!=='Team of the Tournament');
-  const tott=all.filter(t=>t.opponent==='Team of the Tournament');
+  const era=typeof sxiActiveCategory==='number', _plw=sxiActiveCategory==='Premier League Winners';
+  const all=sxiTeamsIn(sxiActiveCategory).sort((a,b)=>_plw?b.year-a.year:a.year-b.year);
 
   function makeTeamCard(t){
     const isTOTT=t.opponent==='Team of the Tournament';
@@ -5419,13 +5382,12 @@ function sxiRenderTeamGrid(){
   }
 
   const sectionHdr=txt=>`<div class="mp-label" style="font-size:0.6rem;color:#555;letter-spacing:3px;text-transform:uppercase;margin:18px 0 8px;width:100%;">${txt}</div>`;
-  let html='';
-  if(tott.length){
-    if(finals.length) html+=sectionHdr('World Cup Finals')+`<div class="sxi-section-grid">${finals.map(makeTeamCard).join('')}</div>`;
-    html+=sectionHdr('Team of the Tournament')+`<div class="sxi-section-grid">${tott.map(makeTeamCard).join('')}</div>`;
-  }
-  if(!html)         html=`<div class="sxi-section-grid">${all.map(makeTeamCard).join('')}</div>`;
-  g.innerHTML=html;
+  const names=Object.fromEntries([...SXI_CHOICES.Competitions,...SXI_CHOICES.Leagues].map(c=>[c[0],c[1]]));
+  const groups=(era?Object.keys(names):[sxiActiveCategory]).flatMap(k=>{
+    const mine=all.filter(t=>t.tournament===k);
+    return [[names[k],mine.filter(t=>!sxiIsBest(t))],[names[k]+' · Team of the Tournament',mine.filter(sxiIsBest)]];
+  }).filter(x=>x[1].length);
+  g.innerHTML=groups.map(([name,list])=>(groups.length>1?sectionHdr(name):'')+`<div class="sxi-section-grid">${list.map(makeTeamCard).join('')}</div>`).join('');
 }
 
 function sxiPickTeam(id){
@@ -6715,28 +6677,41 @@ function updateFriendsNav(){
 }
 </script>
 <script src="data/transfer-fees.js?v=5"></script>
-<script src="data/eg-datasets.js?v=30"></script>
+<script src="data/eg-datasets.js?v=33"></script>
 <script src="fup-engine.js?v=1"></script>
-<script src="fup-modes.js?v=1"></script>
-<script src="fup-room-config.js?v=2"></script>
-<script src="fup-room-engine.js?v=1"></script>
+<script src="fup-modes.js?v=4"></script>
+<script src="fup-room-config.js?v=3"></script>
+<script src="fup-room-engine.js?v=3"></script>
+<script src="room-era.js?v=1"></script>
+<script src="room-game-cw.js?v=3"></script>
+<script src="room-game-nr.js?v=1"></script>
+<script src="room-game-hol.js?v=2"></script>
+<script src="room-game-gtb.js?v=1"></script>
+<script src="room-game-cp.js?v=2"></script>
+<script src="room-game-auc.js?v=1"></script>
+<script src="room-game-jm.js?v=2"></script>
+<script src="room-game-sxi.js?v=2"></script>
+<script src="room-game-t10.js?v=2"></script>
 <script src="fup-room-net.js?v=2"></script>
-<script src="fup-room.js?v=2"></script>
+<script src="fup-room.js?v=9"></script>
 <script src="data/players.js"></script>
-<script src="data/legends-extra.js?v=5"></script>
+<script src="data/legends-extra.js?v=6"></script>
 <script src="data/legends-verified.js?v=5"></script>
-<script src="data/players-modern.js?v=18"></script>
-<script src="data/players-era.js?v=4"></script>
+<script src="data/players-modern.js?v=19"></script>
+<script src="data/players-era.js?v=5"></script>
 <script src="data/decks.js?v=3"></script>
 <script src="data/competitions.js?v=6"></script>
 <script src="data/daily.js?v=3"></script>
 <script src="data/suggest-names.js?v=1"></script>
-<script src="data/kits.js?v=5"></script>
+<script src="data/kits.js?v=6"></script>
 <script src="data/club-logos.js?v=7"></script>
+<script src="flags.js?v=1"></script>
+<script src="icons.js?v=1"></script>
+<script>document.getElementById('snCardArt').innerHTML=['Ronaldinho','Thierry Henry','Didier Drogba'].map(shirtIcon).join('');</script>
 <script src="data/career-path.js?v=3"></script>
 <script src="data/sxi-teams.js"></script>
 <script src="data/sxi-pl-winners.js"></script>
-<script src="data/sxi-kits.js?v=3"></script>
+<script src="data/sxi-kits.js?v=4"></script>
 <script src="data/trophies.js"></script>
 <script src="data/moneyball-transfers.js?v=9"></script>
 <script src="data/top10.js?v=12"></script>
@@ -7036,6 +7011,14 @@ const T10_STAT_META = {
 // the API-built categories (data/top10-api.js) only show up when their data is present
 (function(){ ['now','last3','records'].forEach(id => { const el = document.querySelector('[data-t10="'+id+'"]'); if(el && typeof TOP10_DATA !== 'undefined' && TOP10_DATA[id]) el.style.display = 'flex'; }); })();
 
+const t10Stats = id => Object.keys(T10_STAT_META).filter(s => TOP10_DATA[id][s] && Array.isArray(TOP10_DATA[id][s].players));
+function t10Random(){
+  const all = [...document.querySelectorAll('#t10Leagues .t10-league-card')].filter(c => c.style.display !== 'none').flatMap(c => {
+    const id = c.getAttribute('onclick').match(/'(.+)'/)[1];
+    return t10Stats(id).map(stat => ({ id, stat, label:TOP10_DATA[id].name + ' · ' + T10_STAT_META[stat].label, html:c.querySelector('.t10-badge').outerHTML }));
+  });
+  spinStart(all, c => { t10PickLeague(c.id); t10PickStat(c.stat); });
+}
 function t10PickLeague(id){
   t10League = id;
   document.getElementById('t10Home').style.display = 'none';
@@ -7044,7 +7027,7 @@ function t10PickLeague(id){
   document.getElementById('t10ModeRow').style.display = gamePreset.top10 ? 'none' : 'block';
   const cat = TOP10_DATA[id];
   const row = document.getElementById('t10StatRow');
-  const stats = Object.keys(T10_STAT_META).filter(s => cat[s] && Array.isArray(cat[s].players));
+  const stats = t10Stats(id);
   row.innerHTML = stats.map(s => {
     const m = T10_STAT_META[s];
     return `<button class="t10-stat-btn" onclick="t10PickStat('${s}')">
@@ -7894,43 +7877,48 @@ const gcPos = p => /forward|striker|attacker|wing/i.test(p.pos||'') ? 'F' : /goa
 const gcComp = (p, k, f) => (typeof COMP_STATS !== 'undefined' && COMP_STATS[p.name] && COMP_STATS[p.name][k]) ? COMP_STATS[p.name][k][f] : undefined;
 const gcCurrent = () => deckCurrent();
 const GAME_CATS = [
-  {id:'pl_f', group:'League goals', icon:'🏴󠁧󠁢󠁥󠁮󠁧󠁿', title:'Premier League forwards', stat:'Premier League goals', desc:'Goals in the Premier League, forwards only',  pool:()=>gcAllPlayers().filter(p=>gcPos(p)==='F'), value:p=>gcComp(p,'pl','g'), min:20},
-  {id:'pl_m', group:'League goals', icon:'🏴󠁧󠁢󠁥󠁮󠁧󠁿', title:'Premier League midfielders', stat:'Premier League goals', desc:'Goals in the Premier League, midfielders only', pool:()=>gcAllPlayers().filter(p=>gcPos(p)==='M'), value:p=>gcComp(p,'pl','g'), min:10},
-  {id:'pl_d', group:'League goals', icon:'🏴󠁧󠁢󠁥󠁮󠁧󠁿', title:'Premier League defenders', stat:'Premier League goals', desc:'Goals in the Premier League, defenders only', pool:()=>gcAllPlayers().filter(p=>gcPos(p)==='D'), value:p=>gcComp(p,'pl','g'), min:4},
-  {id:'ucl',  group:'League goals', icon:'⭐', title:'Champions League goalscorers', label:'Champions League goals', stat:'Champions League goals', desc:'Champions League goals since 2002/03, every position', pool:()=>gcAllPlayers(), value:p=>gcComp(p,'ucl','g'), min:10},
-  {id:'ll_f', group:'League goals', icon:'🇪🇸', title:'La Liga forwards', stat:'La Liga goals', desc:'Goals in La Liga, forwards only', pool:()=>gcAllPlayers().filter(p=>gcPos(p)==='F'), value:p=>gcComp(p,'ll','g'), min:20},
-  {id:'sa_f', group:'League goals', icon:'🇮🇹', title:'Serie A forwards', stat:'Serie A goals', desc:'Goals in Serie A, forwards only', pool:()=>gcAllPlayers().filter(p=>gcPos(p)==='F'), value:p=>gcComp(p,'sa','g'), min:20},
-  {id:'bl_f', group:'League goals', icon:'🇩🇪', title:'Bundesliga forwards', stat:'Bundesliga goals', desc:'Goals in the Bundesliga, forwards only', pool:()=>gcAllPlayers().filter(p=>gcPos(p)==='F'), value:p=>gcComp(p,'bl','g'), min:20},
-  {id:'cg_leg', group:'Whole career', icon:'🏆', title:'Legends', stat:'career goals', desc:'Goals over the whole career — club and country', pool:()=>deckLegends(), value:p=>p.career_goals, min:1},
-  {id:'cg_era', group:'Whole career', icon:'📺', title:'2000s era', stat:'career goals', desc:'Goals over the whole career — club and country', pool:()=>deckEra(), value:p=>p.career_goals, min:1},
-  {id:'cg_cur', group:'Whole career', icon:'⚡', title:'Current players', stat:'career goals', desc:'Goals over the whole career — club and country', pool:()=>gcCurrent(), value:p=>p.career_goals, min:1},
-  {id:'tr_leg', group:'Whole career', icon:'🏆', title:'Legends', stat:'major trophies', desc:'Major trophies won', pool:()=>deckLegends(), value:p=>p.trophies, min:1},
-  {id:'tr_era', group:'Whole career', icon:'📺', title:'2000s era', stat:'major trophies', desc:'Major trophies won', pool:()=>deckEra(), value:p=>p.trophies, min:1},
-  {id:'tr_cur', group:'Whole career', icon:'⚡', title:'Current players', stat:'major trophies', desc:'Major trophies won', pool:()=>gcCurrent(), value:p=>p.trophies, min:1},
+  {id:'pl_f', group:'League goals', league:'pl', pos:'F', title:'Premier League forwards', short:'Forwards', stat:'Premier League goals', desc:'Goals in the Premier League, forwards only',  pool:()=>gcAllPlayers().filter(p=>gcPos(p)==='F'), value:p=>gcComp(p,'pl','g'), min:20},
+  {id:'pl_m', group:'League goals', league:'pl', pos:'M', title:'Premier League midfielders', short:'Midfielders', stat:'Premier League goals', desc:'Goals in the Premier League, midfielders only', pool:()=>gcAllPlayers().filter(p=>gcPos(p)==='M'), value:p=>gcComp(p,'pl','g'), min:10},
+  {id:'pl_d', group:'League goals', league:'pl', pos:'D', title:'Premier League defenders', short:'Defenders', stat:'Premier League goals', desc:'Goals in the Premier League, defenders only', pool:()=>gcAllPlayers().filter(p=>gcPos(p)==='D'), value:p=>gcComp(p,'pl','g'), min:4},
+  {id:'ucl',  group:'League goals', league:'ucl', title:'Champions League goalscorers', short:'Goalscorers', label:'Champions League goals', stat:'Champions League goals', desc:'Champions League goals since 2002/03, every position', pool:()=>gcAllPlayers(), value:p=>gcComp(p,'ucl','g'), min:10},
+  {id:'ll_f', group:'League goals', league:'ll', pos:'F', title:'La Liga forwards', short:'Forwards', stat:'La Liga goals', desc:'Goals in La Liga, forwards only', pool:()=>gcAllPlayers().filter(p=>gcPos(p)==='F'), value:p=>gcComp(p,'ll','g'), min:20},
+  {id:'sa_f', group:'League goals', league:'sa', pos:'F', title:'Serie A forwards', short:'Forwards', stat:'Serie A goals', desc:'Goals in Serie A, forwards only', pool:()=>gcAllPlayers().filter(p=>gcPos(p)==='F'), value:p=>gcComp(p,'sa','g'), min:20},
+  {id:'bl_f', group:'League goals', league:'bl', pos:'F', title:'Bundesliga forwards', short:'Forwards', stat:'Bundesliga goals', desc:'Goals in the Bundesliga, forwards only', pool:()=>gcAllPlayers().filter(p=>gcPos(p)==='F'), value:p=>gcComp(p,'bl','g'), min:20},
+  {id:'cg_leg', group:'Whole career', era:'legends', sign:'boot', title:'Legends', stat:'career goals', desc:'Goals over the whole career — club and country', pool:()=>deckLegends(), value:p=>p.career_goals, min:1},
+  {id:'cg_era', group:'Whole career', era:'00', sign:'boot', title:'2000s era', stat:'career goals', desc:'Goals over the whole career — club and country', pool:()=>deckEra(), value:p=>p.career_goals, min:1, bidMin:100},
+  {id:'cg_cur', group:'Whole career', era:'now', sign:'boot', title:'Current players', stat:'career goals', desc:'Goals over the whole career — club and country', pool:()=>gcCurrent(), value:p=>p.career_goals, min:1},
+  {id:'tr_leg', group:'Whole career', era:'legends', sign:'trophy', title:'Legends', stat:'major trophies', desc:'Major trophies won', pool:()=>deckLegends(), value:p=>p.trophies, min:1},
+  {id:'tr_era', group:'Whole career', era:'00', sign:'trophy', title:'2000s era', stat:'major trophies', desc:'Major trophies won', pool:()=>deckEra(), value:p=>p.trophies, min:1},
+  {id:'tr_cur', group:'Whole career', era:'now', sign:'trophy', title:'Current players', stat:'major trophies', desc:'Major trophies won', pool:()=>gcCurrent(), value:p=>p.trophies, min:1},
   {id:'ic_all', group:'Whole career', icon:'🌍', title:'Everyone', stat:'international caps', desc:'Appearances for their country', pool:()=>gcAllPlayers(), value:p=>p.intl_caps, min:1},
   {id:'ig_all', group:'Whole career', icon:'🥅', title:'Everyone', stat:'international goals', desc:'Goals for their country', pool:()=>gcAllPlayers(), value:p=>p.intl_goals, min:1}
 ];
 // players that can appear in a category (has the number, and enough of it to be worth bidding on)
 function gcPoolOf(def){ return def.pool().filter(p => { const v = def.value(p); return typeof v === 'number' && !isNaN(v) && v >= def.min; }); }
-const gcLabel = def => (def.label || (def.group === 'Whole career' ? def.title + ' · ' + def.stat : def.title + ' · goals')).toUpperCase();
-let _gcOnPick = null;
-function gcOpen(onPick, heading){
-  _gcOnPick = onPick;
+// The Auction only: bidMin keeps out players nobody would bid on (centre-backs in a goals category)
+const aucPoolOf = def => gcPoolOf(def).filter(p => def.value(p) >= (def.bidMin || 0));
+// next to a league's logo the league is not written out: 'Forwards', 'goals'
+const gcBeside = def => def.short ? [def.short, 'goals'] : [def.title, def.stat];
+const gcLabel = (def, logo) => (logo && def.short ? gcBeside(def).join(' · ') : def.label || (def.group === 'Whole career' ? def.title + ' · ' + def.stat : def.title + ' · goals')).toUpperCase();
+let _gcOnPick = null, _gcPool = null;
+function gcOpen(onPick, heading, poolOf = gcPoolOf){
+  _gcOnPick = onPick; _gcPool = poolOf;
   document.getElementById('gcHeading').textContent = heading || 'What are we playing for?';
   let html = '', lastGroup = '';
   GAME_CATS.forEach(def => {
-    const n = gcPoolOf(def).length; if(n < 12) return;          // too few players for a fair game
+    const n = poolOf(def).length; if(n < 12) return;          // too few players for a fair game
     if(def.group !== lastGroup){ html += '<div class="gc-group">' + def.group + '</div>'; lastGroup = def.group; }
-    html += '<button class="gc-btn" onclick="gcPick(\'' + def.id + '\')"><span class="gc-ic">' + def.icon + '</span><span class="gc-tx"><b>' + def.title + '</b><small>' + def.stat + ' · ' + n + ' players</small></span></button>';
+    html += '<button class="gc-btn" onclick="gcPick(\'' + def.id + '\')"><span class="gc-ic">' + catIcon(def) + '</span><span class="gc-tx"><b>' + gcBeside(def)[0] + '</b><small>' + gcBeside(def)[1] + ' · ' + n + ' players</small></span></button>';
   });
-  document.getElementById('gcList').innerHTML = html + '<button class="gc-btn gc-rand" onclick="gcPick(\'random\')"><span class="gc-ic">🎲</span><span class="gc-tx"><b>Surprise me</b><small>a random category</small></span></button>';
+  document.getElementById('gcList').innerHTML = `<div class="go-menu"><button class="go-btn" onclick="gcRandom()"><b>Start game</b><small>Random category</small></button><button class="go-choose" onclick="goChoose(this,'gcCats')">Choose</button></div><div id="gcCats" class="gc-list" style="display:none;">${html}</div>`;
   document.getElementById('gcPick').style.display = 'flex';
 }
+function gcRandom(){
+  spinStart(GAME_CATS.filter(d => _gcPool(d).length >= 12).map(d => ({ id:d.id, label:gcBeside(d).join(' · '), html:'<div class="slot-ic">' + catIcon(d) + '</div>' })), d => gcPick(d.id));
+}
 function gcPick(id){
-  let def = GAME_CATS.find(d => d.id === id);
-  if(!def){ const ok = GAME_CATS.filter(d => gcPoolOf(d).length >= 12); def = ok[Math.floor(Math.random()*ok.length)]; }
   document.getElementById('gcPick').style.display = 'none';
-  if(_gcOnPick) _gcOnPick(def);
+  if(_gcOnPick) _gcOnPick(GAME_CATS.find(d => d.id === id));
 }
 function gcClose(){ document.getElementById('gcPick').style.display = 'none'; }
 
@@ -8230,11 +8218,11 @@ const AUC_CATEGORY_INFO = {
 };
 let aucDef = null;                                   // the category everybody sees before the first player: { title, stat, value(p), pool() … } from GAME_CATS
 const aucVal = p => aucDef.value(p);
-function aucCatInfo(){ return {icon:aucDef.icon, desc:aucDef.desc, name:gcLabel(aucDef)}; }
+function aucCatInfo(){ return {icon:catIcon(aucDef), desc:aucDef.desc, name:gcLabel(aucDef, true)}; }
 
 const RallyAuctionSpotlight=(()=>{
  let epoch=0;const timers=new Set(),nodes=new Set();
- const asset='data/Realistic-Auction-Coin.png';
+ const asset='data/auction-coin.svg';
  const image=(cls='')=>{let e=document.createElement('img');e.src=asset;e.className=cls;e.alt='';e.setAttribute('aria-hidden','true');return e};
  const available=({wallet,standingBid,bidder,phase},slot)=> Math.max(0,wallet['p'+slot]-(phase==='bidding'&&bidder===slot?standingBid:0));
  function cancel(){epoch++;timers.forEach(clearTimeout);timers.clear();nodes.forEach(n=>n.remove());nodes.clear()}
@@ -8318,7 +8306,7 @@ function aucAvatarHTML(p){
 function aucConfirmNames(){
   aucP1Name = (document.getElementById('aucNameInput1').value||'').trim() || 'Player 1';
   aucP2Name = (document.getElementById('aucNameInput2').value||'').trim() || 'Player 2';
-  gcOpen(def => aucStartMatch(def), 'What are we bidding on?');
+  gcOpen(def => aucStartMatch(def), 'What are we bidding on?', aucPoolOf);
 }
 
 function aucStartMatch(def){
@@ -8350,7 +8338,7 @@ function aucClearAnnounce(){
 function aucRunAnnouncement(){
   aucClearAnnounce();
   const ci = aucCatInfo();
-  document.getElementById('aucRevealIcon').textContent = ci.icon;
+  document.getElementById('aucRevealIcon').innerHTML = ci.icon;
   document.getElementById('aucRevealCategoryText').textContent = ci.name;
   document.getElementById('aucRevealDesc').textContent = ci.desc;
   document.getElementById('aucRevealRule').innerHTML =
@@ -8383,7 +8371,7 @@ function aucAnnounceCountdown(){
   const ci = aucCatInfo();
   document.getElementById('aucAnnStageA').style.display = 'none';
   document.getElementById('aucAnnStageB').style.display = 'flex';
-  document.getElementById('aucAnnPill').textContent = ci.icon + ' ' + ci.name;
+  document.getElementById('aucAnnPill').textContent = ci.name;
 
   const text = document.getElementById('aucAnnCountText');
   const steps = ['3','2','1','BID!'];
@@ -8410,7 +8398,7 @@ function aucFinishAnnouncement(){
 
 // Draws a random not-yet-used player with a valid value for aucCategory
 function aucDrawPlayer(){
-  const candidates = gcPoolOf(aucDef).filter(p => !aucUsedNames.has(p.name));
+  const candidates = aucPoolOf(aucDef).filter(p => !aucUsedNames.has(p.name));
   if(!candidates.length) return null;
   const p = candidates[Math.floor(Math.random()*candidates.length)];
   aucUsedNames.add(p.name);
@@ -8419,11 +8407,11 @@ function aucDrawPlayer(){
 
 function aucRenderHeader(){
   const ci = aucCatInfo();
-  document.getElementById('aucCatIcon').textContent = ci.icon;
+  document.getElementById('aucCatIcon').innerHTML = ci.icon;
   document.getElementById('aucCategoryLabel').textContent = ci.name;
   document.getElementById('aucCategoryDesc').textContent = ci.desc + ' · highest squad total wins';
-  document.getElementById('aucPlayerStatLine').textContent = ci.icon + ' Judged on: ' + ci.name;
-  document.getElementById('aucCatChip').textContent = ci.icon + ' Bidding for ' + ci.name;
+  document.getElementById('aucPlayerStatLine').textContent = 'Judged on: ' + ci.name;
+  document.getElementById('aucCatChip').textContent = 'Bidding for ' + ci.name;
   document.getElementById('aucCoinP1Name').textContent = aucP1Name;
   document.getElementById('aucCoinP2Name').textContent = aucP2Name;
   document.getElementById('aucCoinP1Amt').textContent = aucCoins.p1;
@@ -8635,7 +8623,7 @@ function aucTurnContinue(){
 
 function aucShowRevealStat(p){
   const ci = aucCatInfo();
-  document.getElementById('aucRevealStat').textContent = ci.icon + ' ' + p.name + ': ' + aucVal(p) + ' ' + aucDef.stat;
+  document.getElementById('aucRevealStat').textContent = p.name + ': ' + aucVal(p) + ' ' + aucDef.stat;
 }
 
 function aucResolveAuction(){
@@ -8651,10 +8639,8 @@ function aucResolveAuction(){
   const resultEl = document.getElementById('aucRoundResult');
 
   if(aucHighBidder === null){
-    document.getElementById('aucRevealBidP1').textContent = '—';
-    document.getElementById('aucRevealBidP2').textContent = '—';
-    resultEl.className = 'cw-round-result tie';
-    resultEl.textContent = '🤷 Nobody wanted ' + p.name + ' — moving on';
+    aucResolveWalkover(aucOpener, p, true);      // nobody bid: whoever was asked first gets the player
+    return;
   } else {
     const winner = aucHighBidder;
     const price = aucHighBid;
@@ -8677,7 +8663,8 @@ function aucResolveAuction(){
   document.getElementById('aucNextBtn').textContent = bothFull ? 'See Final Squads →' : 'Next Player →';
 }
 
-function aucResolveWalkover(winnerSlot, p){
+// a player for free: nobody bid, or the other squad is full
+function aucResolveWalkover(winnerSlot, p, noBids){
   const winnerName = winnerSlot===1 ? aucP1Name : aucP2Name;
   if(winnerSlot===1) aucSquads.p1.push(p); else aucSquads.p2.push(p);
 
@@ -8692,7 +8679,7 @@ function aucResolveWalkover(winnerSlot, p){
 
   const resultEl = document.getElementById('aucRoundResult');
   resultEl.className = 'cw-round-result perfect';
-  resultEl.textContent = '🎁 ' + (winnerSlot===1?aucP2Name:aucP1Name) + "'s squad is full — " + p.name + ' joins ' + winnerName + ' for free';
+  resultEl.textContent = noBids ? '🎁 Nobody bid — ' + winnerName + ' was asked first and gets ' + p.name + ' for free' : '🎁 ' + (winnerSlot===1?aucP2Name:aucP1Name) + "'s squad is full — " + p.name + ' joins ' + winnerName + ' for free';
 
   aucShowRevealStat(p);
   aucRenderHeader();
@@ -8750,7 +8737,7 @@ function aucEndMatch(){
 }
 
 function aucPlayAgain(){
-  gcOpen(def => aucStartMatch(def), 'What are we bidding on?');
+  gcOpen(def => aucStartMatch(def), 'What are we bidding on?', aucPoolOf);
 }
 </script>
 <script>
@@ -8906,11 +8893,14 @@ function snPickSquad(){
   document.getElementById('snEndArea').style.display='none';
   document.getElementById('snPickList').style.display='block';
   const list=document.getElementById('snPickList');
-  list.innerHTML=SN_SQUADS.map((sq,i)=>`
+  list.innerHTML=`<div class="go-menu"><button class="go-btn" onclick="snRandom()"><b>Start game</b><small>Random squad</small></button><button class="go-choose" onclick="goChoose(this,'snSquads')">Choose</button></div><div id="snSquads" class="go-list" style="display:none;">`+SN_SQUADS.map((sq,i)=>`
     <div class="sn-pick-card" onclick="snStartSquad(${i})">
       <div class="sn-pick-name" style="font-family:'Anton',sans-serif;font-size:1.2rem;color:#f97316;letter-spacing:0.5px;">${sq.name}</div>
       <div class="sn-pick-desc" style="font-size:0.75rem;color:#888;">${sq.year} · ${sq.players.length} players</div>
-    </div>`).join('');
+    </div>`).join('')+'</div>';
+}
+function snRandom(){
+  spinStart(SN_SQUADS.map((sq,i)=>({ i, label:sq.name+' '+sq.year, html:CLUB_LOGOS[sq.name]?`<img class="slot-badge" src="${CLUB_LOGOS[sq.name]}" alt="">`:`<b class="slot-word">${sq.name}</b>` })), c=>snStartSquad(c.i));
 }
 
 function snStartSquad(idx){
@@ -9533,8 +9523,9 @@ function jmNextPlayer(){
 <script src="data/i18n-1.js?v=3"></script>
 <script src="data/i18n-2.js?v=3"></script>
 <script src="data/i18n-3.js?v=2"></script>
-<script src="data/i18n-4.js?v=4"></script>
-<script src="data/i18n-5.js?v=1"></script>
+<script src="data/i18n-4.js?v=5"></script>
+<script src="data/i18n-5.js?v=2"></script>
+<script src="data/i18n-6.js?v=4"></script>
 <script src="i18n.js?v=8"></script>
 </body>
 </html>

@@ -2,6 +2,8 @@
 // Colours are the clubs' main home colours; clubs that are not listed get a stable colour from their name, so a card never looks "unfinished".
 // style: 'barca' (wide stripes), 'juve' (stripes), 'milan' (narrow stripes) — see generateKitSVG in data/kits.js. body '#f5f5f5' is the "white shirt" the generator knows.
 
+import { SHIRT_NUMBERS, SHOWN_AT } from './shirt-numbers.mjs';
+
 const W = '#f5f5f5';
 // [pattern matched against the club name, kit]
 const CLUBS = [
@@ -26,7 +28,7 @@ const CLUBS = [
   [/schalke/, { body: '#004d9d', accent: '#ffffff' }],
   [/freiburg|mainz|union berlin|hoffenheim|werder|augsburg|bochum|heidenheim|koln|k[oö]ln/, { body: '#d4131b', accent: '#ffffff' }],
   [/liverpool/, { body: '#c8102e', accent: '#ffffff' }],
-  [/manchester united|man united/, { body: '#da291c', accent: '#ffe500' }],
+  [/manchester united|man united/, { body: '#da291c', accent: '#ffffff' }],
   [/manchester city|man city/, { body: '#6cabdd', accent: '#ffffff' }],
   [/arsenal/, { body: '#ef0107', accent: '#ffffff' }],
   [/chelsea/, { body: '#034694', accent: '#ffffff' }],
@@ -107,7 +109,9 @@ const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 const clean = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 export function kitFor(clubName, fullName, number, now = false) {
-  const name = clean(clubName);
+  if (number == null && SHOWN_AT[fullName]) clubName = SHOWN_AT[fullName];
+  const name = clean(clubName), known = SHIRT_NUMBERS[fullName];
+  if (number == null && known && name.replace(/ı/g, 'i').includes(known[0])) number = known[1];
   const hit = (now && CLUBS_NOW.find(([re]) => re.test(name))) || CLUBS.find(([re]) => re.test(name));
   const base = hit ? { ...hit[1] } : (() => { const [body, accent] = PALETTE[hash(name || fullName) % PALETTE.length]; return { body, accent }; })();
   const parts = String(fullName || '').trim().split(/\s+/);

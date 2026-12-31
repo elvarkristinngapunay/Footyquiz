@@ -1,6 +1,7 @@
 /* Under Pressure with a code. Buttons, cards and banners come from fup-modes.css. */
 #fmRoom{position:relative;z-index:2;flex-direction:column;align-items:center;gap:12px;max-width:520px;margin:0 auto;padding:14px 14px 40px;text-align:center;font-family:Inter,system-ui}
-html #fmRoom{padding-top:56px}                /* clears the fixed Back button */
+html #fmRoom{padding-top:20px}                /* the code shares a line with the fixed Back button */
+.fr-top{margin-bottom:6px}
 #fmRoom>div,#frForm{width:100%}
 #frPanel,#frActions,#frHead{display:flex;flex-direction:column;align-items:center;gap:12px}
 .fr-top{display:flex;justify-content:flex-end;min-height:24px;font:900 15px Inter,system-ui;color:#fff;text-shadow:0 1px 3px #000a}
@@ -30,12 +31,6 @@ html #fmRoom{padding-top:56px}                /* clears the fixed Back button */
 .fr-score span{display:block;font:850 14px/1.2 Inter,system-ui;color:#e8fff0;overflow-wrap:anywhere}
 .fr-score u{text-decoration:none;font-size:11px;color:#9ce1b6}
 .fr-score b{display:block;font:900 30px/1.15 Inter,system-ui;color:#fff}
-#frClock{flex-direction:column;align-items:center;gap:5px}
-#frClock b{font:900 36px/1 Inter,system-ui;color:#fff}
-#frClock span{width:100%;height:9px;border-radius:6px;background:#0b2217;overflow:hidden}
-#frClock i{display:block;height:100%;background:#78f0a0}
-#frClock.low i{background:#ff6b6b}
-#frClock.low b{color:#ffd0d0}
 .fr-turn{font:900 20px Inter,system-ui;color:#fff;text-shadow:0 1px 3px #000a}
 .fr-turn.you{font-size:26px;color:#ffd84d;text-shadow:0 2px #0b2217}
 #frForm{display:flex;gap:8px;padding:8px;border-radius:14px;background:#102f21;border:1.5px solid #a4cdb0;box-shadow:0 2px #39684a}
@@ -55,9 +50,278 @@ html #fmRoom{padding-top:56px}                /* clears the fixed Back button */
 .join-code.on{display:block}
 .join-code b{display:block;font:900 22px/1.15 Inter,system-ui}
 .join-code span{display:block;margin-top:4px;font:800 14px/1.3 Inter,system-ui}
-.join-box{cursor:default;padding:14px 14px 10px}
-.join-box div{display:flex;gap:8px;margin-top:10px}
-.join-box input{flex:1;min-width:0;min-height:52px;border:0;border-radius:12px;background:#fff;color:#0f3322;text-align:center;text-transform:uppercase;letter-spacing:6px;font:900 24px Inter,system-ui;text-shadow:none}
+.join-box{cursor:default;padding:11px}
+.join-box.on{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px 10px}
+.join-box b{max-width:108px;padding-left:3px;font-size:16px;line-height:1.1;text-align:left}
+.join-box div{display:flex;gap:8px}
+.join-box input{flex:1;min-width:0;min-height:42px;border:0;border-radius:11px;background:#fff;color:#0f3322;text-align:center;text-transform:uppercase;letter-spacing:4px;font:900 18px Inter,system-ui;text-shadow:none}
 .join-box input::placeholder{color:#7d9a8a}
-.join-box div button{min-height:52px;padding:0 24px;border-radius:12px;border:1px solid #b2d6be;background:#102d1d;color:#fff;font:900 18px Inter,system-ui;box-shadow:0 4px #072015;cursor:pointer}
-.join-box .join-own{background:none;border:0;box-shadow:none;color:#fff;font:850 14px Inter,system-ui;text-decoration:underline;margin-top:8px;padding:6px;cursor:pointer}
+.join-box div button{min-height:42px;padding:0 17px;border-radius:11px;border:1px solid #b2d6be;background:#102d1d;color:#fff;font:900 16px Inter,system-ui;box-shadow:0 3px #072015;cursor:pointer}
+.join-box .join-own{grid-column:1/-1;display:block;width:100%;min-height:44px;border:0;border-radius:11px;background:#fff;color:#0f3322;font:900 18px Inter,system-ui;box-shadow:0 4px #0c4d2c;text-shadow:none;cursor:pointer}
+
+/* ── lobby: choosing a game ── */
+.fr-question strong{display:block;font:900 64px/1.1 Inter,system-ui;color:#fff}
+#frChips .fr-row{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;background:#fff;color:#113524;box-shadow:0 3px #709780;font:900 17px Inter,system-ui;text-align:left}
+#frChips .fr-row span{flex:1;min-width:0;overflow-wrap:anywhere}
+#frChips .fr-row b{font-size:22px}
+#frChips .fr-row em{font:800 13px Inter,system-ui;font-style:normal;color:#29563b;min-width:76px;text-align:right}
+#frChips .fr-row.won{background:#ffd84d}
+#frChips .fr-squad{grid-column:1/-1;padding:10px 14px;border-radius:12px;background:#fff;color:#113524;box-shadow:0 3px #709780;text-align:left}
+.fr-squad b,.fr-squad span{display:flex;justify-content:space-between;gap:10px}
+.fr-squad b{font:900 17px Inter,system-ui}
+.fr-squad em,.fr-squad i{font-style:normal}
+.fr-squad span{margin-top:4px;font:800 15px Inter,system-ui;color:#29563b}
+
+/* ── lobby: the host chooses, everyone watches ── */
+.fr-people{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}
+.fr-people span{display:flex;align-items:center;gap:7px;padding:9px 14px;border-radius:12px;background:#fff;color:#0f3322;font:900 16px Inter,system-ui;box-shadow:0 3px #709780;overflow-wrap:anywhere}
+.fr-people u{text-decoration:none;font-size:12px;color:#1f7a46}
+.fr-setup{display:flex;flex-direction:column;align-items:center;gap:12px}
+.fr-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.fr-opts button{min-height:52px;padding:8px;border-radius:12px;border:1px solid #b2d6be;background:#122e22;color:#fff;font:850 14px/1.25 Inter,system-ui;cursor:pointer;overflow-wrap:anywhere}
+.fr-opts button.on{background:#fff;color:#0f3322;border-color:#fff;box-shadow:0 3px #1e5135}
+.fr-setup button:disabled{cursor:default}
+#fmRoom .fm-result b{text-transform:uppercase}
+#frChips .fr-row.hidden{justify-content:center;background:#102d1dcc;color:#fff;box-shadow:none}
+#frChips .fr-row.hidden span{flex:none}
+#frChips .fr-row.missed{opacity:.72}
+/* games answered mostly by buttons keep them above the typing box */
+#fmRoom[data-playing="auc"] #frActions{order:1}
+#fmRoom[data-playing="auc"] #frForm{order:2}
+#fmRoom[data-playing="auc"] #frNote{order:3}
+#fmRoom[data-playing="auc"] #frChips{order:4}
+
+/* Starting XI: the box sits above the pitch so it stays in view with the keyboard up */
+#fmRoom[data-playing="sxi"] #frPanel{order:1}
+#fmRoom[data-playing="sxi"] #frActions{order:2}
+#fmRoom[data-playing="sxi"] #frChips{order:3}
+.fr-pitch{margin:0 auto}
+#fmRoom .fr-pitch .sxi-pos.sxi-revealed .sxi-pos-dot{width:46px!important;height:50px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#fmRoom .fr-pitch .sxi-pos.sxi-revealed .sxi-pos-dot svg{width:46px;height:50px;display:block;filter:drop-shadow(0 3px 3px #0008)}
+#fmRoom .fr-pitch .sxi-pos-name{display:block;font:900 12px/1.2 Inter,system-ui;color:#fff}
+#fmRoom .fr-pitch .sxi-pos.mine .sxi-pos-name{color:#ffd84d!important}
+#fmRoom .fr-pitch .sxi-pos.missed{opacity:.6}
+.fr-lives{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font:850 14px Inter,system-ui;color:#fff}
+.fr-lives span{display:flex;align-items:center;gap:3px}
+.fr-lives i{display:inline-flex}
+.fr-lives i svg{width:16px;height:15px}
+.fr-lives i.lost{opacity:.22}
+#frChips .fr-row u{text-decoration:none;min-width:22px;font:900 15px Inter,system-ui;opacity:.75}
+#frChips .fr-row small{display:block;font:800 12px Inter,system-ui;color:#29563b}
+#fmRoom[data-playing="t10"] #frActions{order:2}
+#fmRoom[data-playing="t10"] #frChips{order:1}
+
+/* ── making a lobby ── */
+.fr-yesno{width:min(100%,300px)}
+.fr-yesno button{font-size:16px}
+.fr-count{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;width:min(100%,300px)}
+.fr-count button{min-height:48px;padding:0;border-radius:11px;border:1px solid #b2d6be;background:#122e22;color:#fff;font:900 19px Inter,system-ui;cursor:pointer}
+.fr-count button.on{background:#fff;color:#0f3322;border-color:#fff;box-shadow:0 3px #1e5135}
+#fmRoom .fr-count[hidden],#fmRoom .fr-problem[hidden]{display:none}
+
+/* ── choosing a game: the same photo cards as the Multiplayer page ── */
+.fr-games{width:100%}
+#fmRoom .fr-games .game-pick-card,#fmRoom .fr-chosen{display:flex;flex-direction:column;width:100%;padding:0;color:#fff;font:inherit;text-align:left}
+html.pitchB #fmRoom .fr-games .game-pick-card,html.pitchB #fmRoom .fr-chosen{border:2px solid #b2d6be;box-shadow:0 4px #0b281c}
+#fmRoom .game-pick-card .game-pick-content{flex:1;width:100%}
+#fmRoom .fr-games .fr-random{grid-column:1/-1}
+html.pitchB #fmRoom .fr-games .fr-random{min-height:110px !important}
+#fmRoom .fr-games .game-pick-card:disabled{cursor:default}
+html.pitchB #fmRoom .fr-games .game-pick-card:disabled:hover{transform:none !important}
+html.pitchB #fmRoom .fr-games .game-pick-card:disabled .game-pick-content::after,
+html.pitchB #fmRoom .fr-chosen .game-pick-content::after{display:none !important}
+#fmRoom .fr-chosen{cursor:default;width:min(100%,360px)}
+html.pitchB #fmRoom .fr-chosen:hover{transform:none !important}
+@media(min-width:760px){#fmRoom[data-stage="games"]{max-width:760px}}
+
+/* ── playing: the same pieces as the pass-and-play games ── */
+#frClock{display:flex;justify-content:center}
+#frClock .eg-timer-ring,#frClock .eg-timer-svg{width:70px;height:70px}
+#frClock .eg-timer-num{font:900 24px Inter,system-ui;color:#fff}
+#fmRoom .eg-ne-title{font-size:clamp(28px,8.4vw,40px);line-height:1.1;margin:0}
+html.pitchB #fmRoom .cw-round-tag{margin:0;font:900 13px/1.3 Inter,system-ui;letter-spacing:1px;color:#fff !important;text-shadow:0 1px 3px #000a}
+#fmRoom .cw-score-strip{margin:0;gap:12px}
+#fmRoom .cw-score-name{background:none;padding:2px 0;border-radius:0;border-bottom:3px solid transparent;font:900 17px Inter,system-ui;color:var(--seat);text-shadow:0 1px 3px #000a;min-width:0;overflow-wrap:anywhere}
+#fmRoom .cw-score-name.turn{border-color:#fff}
+#fmRoom .cw-score-num{font:900 38px/1 Inter,system-ui}
+.fr-score span{color:var(--seat,#e8fff0)}
+#fmRoom .fr-turnbar{width:100%;box-sizing:border-box;justify-content:center;flex-wrap:wrap;gap:4px 12px;margin:0;padding:8px 14px;border-radius:12px;border:3px solid #b2d6be;background:#122e22;color:#fff}
+#fmRoom .fr-turnbar.mine{border-color:#fff;background:#c4f0d4;color:#0b2c1b}
+#fmRoom .fr-turnbar .who{font:900 24px/1.1 Inter,system-ui;letter-spacing:0;overflow-wrap:anywhere}
+#fmRoom .fr-turnbar .what{font:900 14px/1.2 Inter,system-ui;letter-spacing:0}
+#fmRoom .cw-question-card{box-sizing:border-box;margin:0;padding:20px 16px}
+#fmRoom .cw-question-player{font:900 clamp(24px,7vw,32px)/1.1 Inter,system-ui;margin:0}
+#fmRoom .cw-question-stat{font:900 14px/1.3 Inter,system-ui;letter-spacing:1px;margin-top:8px}
+html.pitchB #fmRoom .cw-reveal-answer{margin:0;font:900 13px Inter,system-ui;color:#fff !important}
+#fmRoom .cw-reveal-num{font:900 72px/1 Inter,system-ui;margin:0}
+#fmRoom .cw-reveal-row{flex-wrap:wrap;margin:0;gap:10px}
+#fmRoom .cw-guess-card{flex:1 1 40%;box-sizing:border-box;padding:12px 8px}
+#fmRoom .cw-guess-name{font:900 16px Inter,system-ui;color:var(--seat);overflow-wrap:anywhere}
+html.pitchB #fmRoom .cw-guess-diff{font:800 13px Inter,system-ui;color:#d2efdc !important}
+#fmRoom .cw-round-result{margin:0;font:900 22px/1.2 Inter,system-ui;text-shadow:0 1px 3px #000a}
+#fmRoom .cw-end-title{font:900 clamp(30px,9vw,44px)/1.05 Inter,system-ui;margin:0}
+html.pitchB #fmRoom .cw-end-sub{margin:0;font:850 15px Inter,system-ui;color:#fff !important}
+
+/* Closest Wins: question, clock, number, lock in */
+#fmRoom.closest>*{order:3}
+#fmRoom.closest .fr-top,#fmRoom.closest #frHead{order:0}
+#fmRoom.closest #frPanel{order:1}
+#fmRoom.closest #frClock{order:2}
+#fmRoom.closest #frForm{align-items:center;justify-content:center;gap:10px;padding:0;background:none;border:0;box-shadow:none}
+#fmRoom.closest #frInput{flex:none;box-sizing:border-box;width:140px;min-height:62px;border:2px solid #b2d6be;border-radius:14px;background:#102d1d;text-align:center;font:900 32px Inter,system-ui}
+#fmRoom.closest #frInput:placeholder-shown{font-size:17px}
+#fmRoom.closest #frInput::placeholder{color:#a9cdb8}
+#fmRoom.closest #frForm button{min-height:62px;padding:0 22px;border-radius:14px;font:900 18px Inter,system-ui;box-shadow:0 3px 0 #57976e,0 6px 0 #1e5135,0 9px 14px #0006}
+
+/* The Auction */
+#fmRoom[data-playing="auc"] #frPanel{order:0}
+#fmRoom[data-playing="auc"] #frClock{order:1}
+html.pitchB #fmRoom.look-auc .auc-category-banner{box-sizing:border-box;width:100%;margin:0}
+html.pitchB #fmRoom.look-auc .auc-category-banner .lbl{font:850 12px Inter,system-ui;color:#fff !important}
+html.pitchB #fmRoom.look-auc .auc-category-banner .val{font-size:22px;line-height:1.1;overflow-wrap:anywhere}
+html.pitchB #fmRoom.look-auc .auc-coin-row{margin:0 !important}
+html.pitchB #fmRoom.look-auc .auc-coin-row.many{flex-wrap:wrap;justify-content:center;gap:10px 6px !important}
+html.pitchB #fmRoom.look-auc .many .auc-coin-side{flex:0 0 23%;width:23%}
+html.pitchB #fmRoom.look-auc .many .auc-coin-amt{width:66px;height:58px;margin-top:2px;padding-top:23px !important;font-size:21px !important}
+html.pitchB #fmRoom.look-auc .crowd .auc-coin-amt{width:52px;height:46px;padding-top:18px !important;font-size:17px !important}
+html.pitchB #fmRoom.look-auc .many .auc-coin-name{font-size:14px !important}
+html.pitchB #fmRoom.look-auc .auc-coin-side .auc-coin-name{font:900 16px Inter,system-ui !important;color:var(--seat) !important;text-shadow:0 1px 3px #000a;overflow-wrap:anywhere}
+html.pitchB #fmRoom.look-auc .auc-squad-line{font:800 12px/1.3 Inter,system-ui;color:#fff !important;text-shadow:0 1px 3px #000a}
+#fmRoom.look-auc .auc-squad-line b{display:block;font-weight:900}
+html.pitchB #fmRoom.look-auc .auc-player-avatar{width:66px;height:66px}
+html.pitchB #fmRoom.look-auc .cw-question-card{padding:6px 14px !important}
+html.pitchB #fmRoom.look-auc .auc-category-banner{padding:7px 12px}
+#fmRoom.look-auc,#fmRoom.look-auc :is(#frHead,#frPanel){gap:8px}
+#fmRoom.look-auc .fr-turnbar{padding:5px 14px}
+#fmRoom.look-auc #frNote:empty{display:none}
+/* the clock sits beside the high bid, so the buttons stay on a phone screen */
+#fmRoom.look-auc #frClock{height:58px;margin-top:-66px;justify-content:flex-end;pointer-events:none}
+#fmRoom.look-auc #frClock .eg-timer-ring,#fmRoom.look-auc #frClock .eg-timer-svg{width:58px;height:58px}
+#fmRoom.look-auc .auc-highbid-box{box-sizing:border-box;min-height:58px !important}
+html.pitchB #fmRoom.look-auc .cw-question-player{font-size:25px}
+html.pitchB #fmRoom.look-auc .auc-player-meta{font:800 14px Inter,system-ui;color:#d2efdc !important}
+#fmRoom.look-auc .auc-reveal-stat{margin-top:4px;font:900 20px Inter,system-ui}
+html.pitchB #fmRoom.look-auc .auc-highbid-box{min-height:58px;margin:0;padding:0 !important}
+html.pitchB #fmRoom.look-auc .auc-highbid-label{font:850 13px Inter,system-ui;letter-spacing:0;color:#fff !important}
+html.pitchB #fmRoom.look-auc .auc-highbid-val{font-family:Inter,system-ui;font-weight:900;color:#ffde70 !important;text-shadow:0 2px 4px #000a}
+html.pitchB #fmRoom.look-auc .auc-hb-who{color:#fff !important}
+#fmRoom .auc-action-row{max-width:none}
+html.pitchB #fmRoom .auc-action-row button{min-height:58px;margin:0;font:900 20px Inter,system-ui;letter-spacing:0}
+html.pitchB #fmRoom .auc-pass-action-btn{background:linear-gradient(165deg,#ea6b78,#a51f34) !important;border-color:#ffb9c1 !important;color:#fff !important;box-shadow:0 4px #651120 !important}
+#fmRoom .auc-squad-final{flex-wrap:wrap;margin:0}
+#fmRoom .auc-squad-col{flex:1 1 40%;box-sizing:border-box}
+html.pitchB #fmRoom.look-auc .auc-squad-col-name{font:900 18px Inter,system-ui;color:var(--seat) !important;overflow-wrap:anywhere}
+#fmRoom .auc-squad-player-row{font:800 15px Inter,system-ui;border-color:#b7e5ca40;text-align:left}
+
+/* Journeyman and Top 10 lists run the full width */
+#fmRoom:is(.look-jm,.look-t10) #frChips{display:flex;flex-direction:column;align-items:stretch}
+#fmRoom .jm-player-name{font:900 clamp(28px,7.8vw,42px)/1.05 Inter,system-ui;text-shadow:0 3px 7px #0008;margin:0}
+html.pitchB #fmRoom .jm-hint{margin:0;font:850 15px Inter,system-ui;color:#fff !important;text-shadow:0 1px 3px #000a}
+html.pitchB #fmRoom.look-jm #frChips .jm-club{margin:0 !important;text-align:left}
+#fmRoom .jm-loan-tag{margin-left:6px;font-size:13px}
+#fmRoom .t10-slot{text-align:left}
+html.pitchB #fmRoom.look-t10 #frChips .t10-slot.found{border-left:6px solid var(--seat) !important}
+.fr-by{font:850 13px Inter,system-ui;color:#29563b;white-space:nowrap}
+.t10-slot.revealed .fr-by{color:#b6d1c1}
+
+/* category cards in the setup screen */
+.fr-opts.cards{grid-template-columns:1fr}
+.fr-opts button.gc-btn{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:3px solid #fff;text-align:left;font-family:Inter,system-ui}
+.fr-opts button.gc-btn.on{background:#c4f0d4;border-color:#fff;color:#0b2c1b}
+.fr-opts .gc-ic{width:auto;min-width:34px}
+.fr-opts .gc-tx b{color:inherit}
+.fr-opts .gc-tx small{font-size:13px;color:#d2efdc}
+.fr-opts button.gc-btn.on small,.fr-opts button.gc-btn:hover small{color:#29563b}
+@media(min-width:760px){#fmRoom[data-stage="setup"]{max-width:760px}.fr-opts.cards{grid-template-columns:1fr 1fr}}
+
+/* ── setup: Random is the obvious pick, categories open underneath ── */
+.fr-pick{width:min(100%,300px);box-sizing:border-box;padding:13px 14px;border-radius:14px;background:#fff;color:#0f3322;box-shadow:0 4px #709780}
+.fr-pick b{display:block;font:900 26px/1.1 Inter,system-ui;overflow-wrap:anywhere}
+.fr-pick small{display:block;margin-top:4px;font:850 14px/1.3 Inter,system-ui;color:#29563b}
+.fr-settings{width:min(100%,300px)}
+#fmRoom .fr-settings[hidden]{display:none}
+.fr-settings .fr-modes{margin-top:8px}
+.fr-settings small{display:block;margin-top:3px;font:800 12px/1.2 Inter,system-ui;color:#d2efdc}
+.fr-settings .on small{color:#29563b}
+
+/* ── the question about counting, and its row in Settings ── */
+.st-ask{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:900;width:min(calc(100% - 24px),420px);box-sizing:border-box;max-height:70vh;overflow:auto;padding:16px;border-radius:18px;background:#fff;color:#0f3322;text-align:center;box-shadow:0 5px #709780,0 14px 34px rgba(0,20,10,.45)}
+.st-ask[hidden]{display:none}
+.st-ask>b{display:block;font:900 20px/1.2 Inter,system-ui}
+.st-ask p{margin:6px 0 12px;font:750 15px/1.4 Inter,system-ui}
+.st-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st-two .fm-btn{width:100%;min-height:48px;padding:6px;font-size:16px}
+.st-more{margin-top:12px;padding:4px;border:0;background:none;color:inherit;font:850 14px Inter,system-ui;text-decoration:underline;cursor:pointer}
+.st-list{display:grid;gap:4px;margin-top:8px;text-align:left;font:700 14px/1.4 Inter,system-ui}
+.st-list b{margin-top:8px;font-weight:900}
+html.pitchB .st-row{align-items:flex-start;color:#eaffed}
+.st-row .st-more{margin-top:6px;padding:4px 0}
+.st-row .var-toggle{box-sizing:content-box;padding:0;border:0;flex:none}
+
+/* ── the games that came from 1 Player ── */
+@keyframes rmClear{from{filter:blur(22px)}to{filter:blur(0)}}
+.rm-badge{width:min(46vw,190px);aspect-ratio:1;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:16px;border-radius:24px;border:3px solid #e6fff0;background:radial-gradient(circle at 50% 35%,#fff,#e4f4ea);box-shadow:0 6px 0 #57976e,0 11px 0 #1e5135,0 18px 24px #0008;overflow:hidden}
+.rm-badge img{max-width:100%;max-height:100%;object-fit:contain}
+.rm-answer{font:italic 900 clamp(28px,8vw,40px)/1.1 'Anton',Inter,sans-serif;color:#fff;text-shadow:0 3px 0 #173e29,0 6px 10px #0008;text-transform:uppercase}
+.rm-hint{min-height:22px;font:900 18px Inter,system-ui;color:#ffe27a;text-shadow:0 1px 3px #000a}
+.rm-tries{font:850 16px Inter,system-ui;color:#fff;text-shadow:0 1px 3px #000a}
+.rm-worth{font:850 17px Inter,system-ui;color:#fff;text-shadow:0 1px 3px #000a}
+.rm-worth b{font:italic 900 30px 'Anton',Inter,sans-serif;color:#ffe27a;margin:0 3px}
+.rm-move{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
+.rm-move span{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.rm-move img{width:58px;height:58px;object-fit:contain}
+.rm-move small{font:800 14px/1.2 Inter,system-ui;color:#eafff1}
+.rm-move i{font:900 26px Inter,system-ui;color:#9ce1b6}
+.rm-picks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.rm-picks span{padding:8px 14px;border-radius:12px;background:#a5243a;color:#fff;font:850 15px Inter,system-ui;box-shadow:0 3px 0 #5d0d1f}
+.rm-picks span.ok{background:#c4f0d4;color:#0b2c1b;box-shadow:0 3px 0 #57976e}
+.rm-picks b{margin-left:7px;font-weight:900}
+.cp-rows{width:100%;display:flex;flex-direction:column;gap:7px}
+.cp-row{display:flex;align-items:center;gap:12px;box-sizing:border-box;min-height:52px;padding:7px 14px;border-radius:14px;border:2px solid #bbdcc5;background:linear-gradient(145deg,#214d37,#102d21);box-shadow:0 3px 0 #0f3a22;text-align:left;color:#fff}
+.cp-row i{width:18px;font:900 16px Inter,system-ui;color:#cfe9db;text-align:center}
+.cp-row img,.cp-dot{width:34px;height:34px;object-fit:contain;flex-shrink:0}
+.cp-dot{display:flex;align-items:center;justify-content:center;font:900 20px Inter,system-ui;color:#cfe9db}
+.cp-row b{display:block;font:900 18px/1.15 Inter,system-ui}
+.cp-row small{font:800 13px Inter,system-ui;color:#dff5e7}
+.cp-row.off{min-height:36px;background:#17382a;border-color:#5f8a70;box-shadow:none;padding-block:0}
+.fr-pic{width:52px;height:40px;object-fit:cover;border-radius:8px;border:1px solid #bbdcc5}
+.fr-opts .gc-ic img:not(.gi){max-width:52px;max-height:40px;object-fit:contain}
+.fr-names{display:flex;flex-direction:column;gap:12px;width:100%;max-width:440px;margin-bottom:6px}
+.fr-names input{width:100%;box-sizing:border-box;margin:0}
+#fmRoom .fr-pass{display:flex;padding:20px 0}
+#fmRoom .fr-turnbar[style*="--seat"] .who{color:#0b2c1b}
+.hol-look{width:100%}
+.hol-look .arena{display:flex;align-items:stretch;justify-content:center;gap:8px;width:100%;max-width:none;margin:0}
+.hol-look .pcard{flex:1 1 0;width:auto;min-width:0;padding:12px 8px}
+.hol-look .vs{align-self:center;padding:0;flex-shrink:0}
+.hol-look .btns{margin-top:10px}
+#fmRoom .hol-look .btn{width:100%;min-height:50px}
+#frPassList,#frPassList .fr-opts{width:100%}
+.rm-flag{font-size:44px;line-height:1}
+.fr-opts .rm-flag{font-size:32px}
+/* Career Path: the answer box stays above the list of clubs */
+#fmRoom[data-playing="cp"][data-phase="cp_guess"] #frForm{order:1}
+#fmRoom[data-playing="cp"][data-phase="cp_guess"] #frActions{order:2}
+#fmRoom[data-playing="cp"][data-phase="cp_guess"] #frPanel{order:3}
+#fmRoom[data-playing="cp"][data-phase="cp_guess"] #frHead{gap:8px}
+/* one phone: Next stays in view */
+#fmRoom.onephone[data-phase$="_reveal"] #frActions{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 28px));z-index:5}
+#fmRoom.onephone[data-phase$="_reveal"]{padding-bottom:100px}
+.hol-look :is(.ppos,.pnat){font-weight:800;font-size:14px;color:#dff5e7}
+.hol-look .stat-lbl{font-weight:850;font-size:13px;letter-spacing:.5px;color:#fff}
+#fmRoom.onephone.closest[data-phase="cw_reveal"] #frPanel{gap:8px}
+#fmRoom.onephone.closest .cw-reveal-num{font-size:clamp(40px,12vw,56px);line-height:1.05;margin:0}
+#fmRoom.onephone.closest[data-phase="cw_reveal"] .cw-question-card{padding-block:12px}
+#fmRoom.onephone.closest[data-phase="cw_reveal"] .rm-move{margin-top:8px}
+#fmRoom.onephone.closest[data-phase="cw_reveal"] .rm-move img{width:44px;height:44px}
+
+/* games that cannot be played with these people or these eras */
+#fmRoom .fr-games .fr-off{position:relative}
+#fmRoom .fr-games .fr-off>:not(.fr-why){filter:grayscale(1) brightness(.55)}
+.fr-why{position:absolute;left:8px;right:8px;top:42%;z-index:4;padding:9px 6px;border-radius:10px;background:#0b2c1b;border:1px solid #b2d6be;color:#fff;font:900 15px/1.2 Inter,system-ui;text-align:center}
+/* adding people to a one-phone game */
+.fr-more{display:flex;gap:8px;width:100%;max-width:440px}
+.fr-more .fm-btn{flex:1}
+#fmRoom #frPassList[hidden]{display:none}
+#frEraSay{margin-top:8px;text-align:center}
+#fmRoom[data-stage="setup"] .fr-setup{width:min(100%,440px)}

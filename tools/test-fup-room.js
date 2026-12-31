@@ -143,7 +143,9 @@ test('match ends at five goals, then rematch starts level', () => {
   assert.equal(s.scores.x, 5);
   assert.equal(s.result.winner, 'x');
   r.say(t + 10, 'y', 'start', { keys:['a','b','c'], seed:9 });
-  s = r.at(t + 11);
+  assert.equal(r.at(t + 11).phase, 'over');                 // only the host restarts
+  r.say(t + 12, 'x', 'start', { keys:['a','b','c'], seed:9 });
+  s = r.at(t + 13);
   assert.deepEqual(s.scores, { x:0, y:0 });
   assert.equal(s.round, 1);
 });
